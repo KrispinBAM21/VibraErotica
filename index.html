@@ -4570,6 +4570,57 @@ html body main #catalogGrid .qty-row .stock-out{flex:1;text-align:center;font-si
 #vibraLegalFooter .vibra-legal-links button svg{display:none}
 #vibraLegalFooter .vibra-legal-warning{flex-basis:100%;margin:0}
 #vibraLegalFooter .vibra-legal-rights{flex-basis:100%;margin:0;font-size:.72rem;color:var(--muted)}
+/* NUEVO (rediseño v2): correcciones tras la revisión en vivo de Anahi. */
+
+/* ---------- Cabecera: una sola fila, sin envoltorio ni recorte ---------- */
+.topbar .container.header{max-width:1440px;flex-wrap:nowrap!important;height:64px}
+.topbar .header .brand{flex:0 0 auto;margin-right:0;min-width:0}
+.topbar .header .brand-copy h1{white-space:nowrap}
+.topbar .header .brand-copy p{white-space:nowrap}
+#v12HomeNav{flex:0 1 auto;min-width:0;margin-inline:auto}
+#v12HomeNav .chip{padding:5px 10px;font-size:.7rem;gap:5px}
+#v12HomeNav .chip svg{width:13px;height:13px}
+.topbar .header .icon-btn{flex:none}
+.topbar .header #themeBtn{padding:5px 10px}
+.topbar .header #adminBtn,.topbar .header #customerAccountBtn{padding:5px 10px}
+@media(max-width:1200px){
+  .topbar .header #themeBtn .theme-switch-label{display:none}
+  .topbar .header #customerAccountBtn span{display:none}
+  .topbar .header #customerAccountBtn{padding:5px 8px}
+}
+@media(max-width:900px){#v12HomeNav{display:none}}
+
+/* ---------- Hero: copia y botones por encima de las siluetas ---------- */
+.hero-card .ve-hero-copy,.hero-card .ve-hero-actions{position:relative;z-index:2}
+.hero-card .vibra-custom-figures{z-index:0}
+
+/* ---------- Ubicación: dos columnas reales (controles / mapa) ---------- */
+@media(min-width:1041px){
+  html body #foodDeliveryPlanner>.section-card:first-child{display:grid!important;grid-template-columns:minmax(0,5fr) minmax(0,7fr)!important;gap:14px 24px!important;align-items:stretch!important}
+  html body #foodDeliveryPlanner>.section-card:first-child>.ve-location-heading{grid-column:1!important;grid-row:1!important}
+  html body #foodDeliveryPlanner>.section-card:first-child>#foodSavedAddresses{grid-column:1!important;grid-row:2!important}
+  html body #foodDeliveryPlanner>.section-card:first-child>.address-picker-row{grid-column:1!important;grid-row:3!important}
+  html body #foodDeliveryPlanner>.section-card:first-child>#foodPublicMap{grid-column:2!important;grid-row:1/span 4!important;min-height:260px!important;height:100%!important}
+  html body #foodDeliveryPlanner>.section-card:first-child>p.small{grid-column:1!important;grid-row:4!important}
+}
+@media(max-width:1040px){
+  html body #foodDeliveryPlanner>.section-card:first-child{display:grid;grid-template-columns:minmax(0,1fr)}
+  html body #foodDeliveryPlanner>.section-card:first-child>#foodPublicMap{grid-column:1;grid-row:auto;min-height:224px}
+}
+
+/* ---------- Reputación: layout vertical en la tarjeta de 4 columnas ---------- */
+#veHomeRow #v15Experience{display:block;min-width:0}
+#veHomeRow #v15Experience .v17-experience-toggle{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;padding:18px}
+#veHomeRow #v15Experience .ve-reputation-copy{min-width:0;width:100%}
+#veHomeRow #v15Experience .ve-reputation-copy h3{max-width:none!important;white-space:normal}
+#veHomeRow #v15Experience .ve-reputation-copy p{white-space:normal}
+#veHomeRow #v15Experience .v17-experience-chevron{display:none}
+#veHomeRow #v15Experience .v17-experience-panel{display:block!important}
+#veHomeRow #v15Experience .v17-experience-panel>div{display:block!important}
+#veHomeRow #v15Experience .v17-experience-inner{display:flex!important;flex-direction:column;align-items:stretch;gap:12px;padding:0 18px 18px}
+#veHomeRow #v15Experience .v17-experience-summary{width:100%}
+#veHomeRow #v15Experience .v17-experience-actions{display:grid!important;grid-template-columns:1fr 1fr!important;width:100%}
+#veHomeRow #v15Experience .v17-experience-actions .btn{min-width:0;justify-content:center}
 </style>
 </head>
 <body>
