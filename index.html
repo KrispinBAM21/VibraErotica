@@ -9015,7 +9015,7 @@ async function community(action,payload={}){
  if(!supabaseClient)throw Error('Conectando con Supabase.');
  const target=['review','reviews','summary'].includes(action)?'vibra_reviews_oct2026':'catalog_community';const {data,error}=await supabaseClient.rpc(target,{p_action:action,p_payload:payload});if(error)throw error;return data;
 }
-let summary={followers:0,following:false,scores:{overall:0,service:0,food:0,reviews:0}};
+window.summary={followers:0,following:false,scores:{overall:0,service:0,food:0,reviews:0}};
 async function refreshExperience(){
  // MODIFICADO: actualizar con el renderizador vigente de reputación.
  try{summary=await community('summary',{})||summary}catch{}
