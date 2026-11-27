@@ -5036,6 +5036,28 @@ html body .admin-table td{border-color:var(--border)}
 html body :is(#vibraLegalFooter,#adminModal .section-card,#catalogGrid .card){border-color:var(--border);border-radius:16px}
 html body :is(.btn,.ve-hero-btn){border-radius:12px}
 @media(min-width:1024px){html body #adminTabs{width:220px;max-width:220px;flex-shrink:0}}
+
+html body .topbar .header :is(#vibraFavoritesBtn,#myOrdersBtn),html body #central-dropdown-menu [hidden]{display:none!important}
+html body .topbar .header .ve-utility-dock #themeBtn{order:1}
+html body .topbar .header .ve-utility-dock #vibraLocateBtn{order:2}
+html body .topbar .header .ve-utility-dock #notificationsBtn{order:3}
+html body .topbar .header .ve-utility-dock #adminBtn{order:4}
+html body .topbar .header #cartBtn,html body main #catalogGrid .product-card .qty-row .btn[data-inc],html body main #catalogGrid #vibraServiceCatalog .ve-service-actions [data-vibra-book]{background:var(--brand-600)!important;color:white!important;box-shadow:none!important}
+html body main #catalogGrid .product-card .ve-media-actions .ve-card-favorite{position:static!important;inset:auto!important;margin:0!important}
+html body main #catalogGrid .product-card .ve-card-social{border-top:1px solid var(--border);padding-top:8px;justify-content:space-between}
+html body main #catalogGrid .product-card .ve-card-social button{min-height:32px!important;border-radius:8px!important;background:transparent!important;box-shadow:none!important;padding:2px 0!important}
+html body main #catalogGrid .product-card .qty-row .btn[data-inc] svg,html body main #catalogGrid #vibraServiceCatalog .ve-service-actions button svg{display:none!important}
+html body main #catalogGrid #vibraServiceCatalog .ve-service-actions{display:grid!important;grid-template-columns:max-content minmax(0,1fr)!important;gap:8px!important;margin-top:auto}
+html body main #catalogGrid #vibraServiceCatalog .ve-service-actions .vsm-media-button{display:none!important}
+html body main #catalogGrid #vibraServiceCatalog .ve-service-actions .ve-service-details{order:-1;background:var(--brand-50)!important;color:var(--text)!important;border:1px solid var(--border)!important}
+html body main #catalogGrid #vibraServiceCatalog .ve-service-actions button{border-radius:12px!important;padding:8px 12px!important;font:600 .8rem/1.2 var(--font)!important;min-height:36px}
+.ve-service-dialog{width:min(360px,90vw);background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:24px}.ve-service-dialog::backdrop{background:#19091499}.ve-service-dialog button{background:var(--brand-600);color:white;border:0;border-radius:12px;padding:10px 18px}
+@media(min-width:1024px){html body main #catalogGrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:20px!important}html body :is(main,.topbar)>.container,html body main .hero>.container{max-width:1280px!important;width:100%;padding-inline:32px;box-sizing:border-box}}
+html body main #catalogGrid :is(.product-card,.vibra-service-card) .ve-card-media{height:224px!important;min-height:0!important;aspect-ratio:auto!important;overflow:hidden}
+html body main #catalogGrid .product-card .ve-card-media .product-visual{height:100%!important;aspect-ratio:auto!important;padding:16px!important}
+html body main #catalogGrid .product-card .product-visual img{object-fit:contain!important}
+html body main #catalogGrid .vibra-service-card .ve-card-media :is(.vsm-view-trigger,.vibra-service-photo){height:100%!important;width:100%!important;object-fit:contain!important}
+@media(max-width:699px){html body main #catalogGrid :is(.ve-card-social button,.ve-service-actions button){min-height:44px!important}}
 </style></head>
 <body>
 <div class="topbar"><div class="container header">
@@ -11469,11 +11491,26 @@ function updateServices(){
     const action=c.querySelector('button[data-p]'),id=action?.dataset.p||'';
     const img=c.querySelector('img'),title=c.querySelector('h3')?.textContent||'Servicio',desc=c.querySelector('.v9staff p')?.textContent||'';
     const ps=[...c.querySelectorAll('p')].map(x=>x.textContent).filter(Boolean);
-    return `<article class="vibra-service-card ve-reference-card"><div class="ve-card-media">${img?`<img class="vibra-service-photo" src="${escText(img.getAttribute('src'))}" alt="${escText(title)}">`:`<div class="vibra-service-photo" style="display:grid;place-items:center;color:var(--primary)">${typeof UI!=='undefined'?UI.business:''}</div>`}</div><div class="vibra-service-content"><h3>${escText(title)}</h3><div class="ve-service-info"><p>${escText(desc)}</p>${ps.slice(1,3).map(x=>`<p>${escText(x)}</p>`).join('')}</div></div><div class="ve-service-actions"><button class="btn" data-vibra-book="${escText(id)}">${veReserveCardIcon()}<span>Reservar</span></button></div></article>`;
+    return `<article class="vibra-service-card ve-reference-card"><div class="ve-card-media">${img?`<img class="vibra-service-photo" src="${escText(img.getAttribute('src'))}" alt="${escText(title)}">`:`<div class="vibra-service-photo" style="display:grid;place-items:center;color:var(--primary)">${typeof UI!=='undefined'?UI.business:''}</div>`}</div><div class="vibra-service-content"><h3>${escText(title)}</h3><div class="ve-service-info"><p>${escText(desc)}</p>${ps.slice(1,3).map(x=>`<p>${escText(x)}</p>`).join('')}</div></div><div class="ve-service-actions"><button type="button" class="ve-service-details">Ver servicio</button><button class="btn" data-vibra-book="${escText(id)}">${veReserveCardIcon()}<span>Reservar</span></button></div></article>`;
   }).join(''):'';
   if(html!==lastServices||(html&&!wrap.childElementCount)){wrap.innerHTML=html;lastServices=html;}
   wrap.hidden=!html;
   if(html){grid.querySelectorAll(':scope > .section-card').forEach(n=>{if(n.textContent.includes('No hay productos para mostrar'))n.style.display='none'});}
+  wrap.querySelectorAll('.ve-service-details').forEach(button=>button.onclick=()=>{
+    const card=button.closest('.vibra-service-card');
+    const gallery=card.querySelector('.vsm-media-button');
+    if(gallery){gallery.click();return}
+    const dialog=document.createElement('dialog');
+    dialog.className='ve-service-dialog';
+    const content=card.querySelector('.vibra-service-content').cloneNode(true);
+    const name=content.querySelector('h3');
+    dialog.setAttribute('aria-label',name?.textContent||'Detalle del servicio');
+    const close=document.createElement('button');
+    close.type='button';close.textContent='Cerrar';close.onclick=()=>dialog.close();
+    dialog.append(content,close);document.body.append(dialog);
+    dialog.addEventListener('close',()=>{dialog.remove();button.focus()},{once:true});
+    dialog.showModal();
+  });
   wrap.querySelectorAll('[data-vibra-book]').forEach(b=>b.onclick=()=>{
     const real=[...source.querySelectorAll('button[data-p]')].find(x=>x.dataset.p===b.dataset.vibraBook);
     if(real){window.veServiceDuration=b.veDuration||null;delete b.veDuration;real.click();$('#v9Modalities')?.scrollIntoView({behavior:'smooth',block:'center'});}
@@ -11614,7 +11651,7 @@ for(const [button,action] of [[like,'like'],[fav,'favorite']]){button.onclick=as
 q('#vsmShowComments').onclick=()=>{comments.hidden=!comments.hidden};q('#vsmSendComment').onclick=async()=>{const text=textarea.value.trim();if(!text)return;const b=q('#vsmSendComment');b.disabled=true;msg.textContent='Publicando…';try{await feedback('comment',{text});textarea.value='';msg.textContent='Opinión publicada';await renderFeedback()}catch(e){msg.textContent=e.message}finally{b.disabled=false}};
 renderFeedback();
 drawGallery();}
-function enhanceCards(){qa('#vibraServiceCatalog .vibra-service-card').forEach(card=>{const id=q('[data-vibra-book]',card)?.dataset.vibraBook;if(!id)return;const linkedIds=new Set(serviceLinks.filter(link=>link.practitioner_id===id).map(link=>link.service_id));const s=allServices.find(service=>service.active!==false&&linkedIds.has(service.id));let price=q('.vsm-price',card);if(s&&!price){price=document.createElement('p');price.className='vsm-price';q('.vibra-service-content',card)?.append(price);}if(price&&s)price.textContent=`${s.name} · Tarifa: $${Number(s.hourly_price).toLocaleString('es-MX',{minimumFractionDigits:2})} MXN`;
+function enhanceCards(){qa('#vibraServiceCatalog .vibra-service-card').forEach(card=>{const id=q('[data-vibra-book]',card)?.dataset.vibraBook;if(!id)return;const linkedIds=new Set(serviceLinks.filter(link=>link.practitioner_id===id).map(link=>link.service_id));const s=allServices.find(service=>service.active!==false&&linkedIds.has(service.id));let price=q('.vsm-price',card);if(s&&!price){price=document.createElement('p');price.className='vsm-price';q('.vibra-service-content',card)?.append(price);}if(price&&s&&price.dataset.tariff!==JSON.stringify([s.name,s.hourly_price])){price.dataset.tariff=JSON.stringify([s.name,s.hourly_price]);price.textContent=`${s.name} · Tarifa: $${Number(s.hourly_price).toLocaleString('es-MX',{minimumFractionDigits:2})} MXN`;}
  // NUEVO: opciones reales de duración y reacción del profesional.
  const book=q('[data-vibra-book]',card), footer=q('.ve-service-actions',card);
  // MODIFICADO: eliminar opciones obsoletas si se despublica el servicio.
@@ -15233,7 +15270,7 @@ async function loadTripDestinations(root){
        El sitio tiene 6 (tema, radar, favoritos, notificaciones, admin, mis
        pedidos); el diseño muestra 4, pero los 6 son funcionales y no se pueden
        quitar. Van todos en la misma píldora para que el encabezado quede limpio. */
-    var DOCK_IDS=['themeBtn','vibraLocateBtn','vibraFavoritesBtn','notificationsBtn','adminBtn','myOrdersBtn'];
+    var DOCK_IDS=['themeBtn','vibraLocateBtn','notificationsBtn','adminBtn'];
     function ensureDockButtons(){
       var dock=document.querySelector('.ve-utility-dock');
       if(!dock)return;
@@ -15297,6 +15334,13 @@ async function loadTripDestinations(root){
       var sep=document.createElement('div');
       sep.className='ve-nav-sep';
       menu.appendChild(sep);
+      for(const [id,label] of [['vibraFavoritesBtn','Favoritos'],['myOrdersBtn','Mis pedidos']]){
+        const entry=document.createElement('button');
+        entry.type='button';entry.className='ve-nav-link';entry.setAttribute('role','menuitem');
+        entry.dataset.headerAction=id;entry.textContent=label;
+        entry.onclick=()=>{closeMenu();document.getElementById(id)?.click()};
+        menu.append(entry);
+      }
       var more=document.createElement('button');
       more.type='button';
       more.className='ve-nav-link';
@@ -15313,6 +15357,10 @@ async function loadTripDestinations(root){
       var open=false;
       window.veDropdownOpen=function(){return open;};
       function openMenu(){
+        for(const entry of menu.querySelectorAll('[data-header-action]')){
+          const target=document.getElementById(entry.dataset.headerAction);
+          entry.hidden=!target||target.hidden||target.style.display==='none';
+        }
         menu.classList.remove('closed');menu.classList.add('open');open=true;
         moreBtn.setAttribute('aria-expanded','true');
       }
@@ -15798,7 +15846,7 @@ async function loadTripDestinations(root){
     return null;
   }
   function enhanceCard(card){
-    if(card._veCardDone)return;
+    if(card._veCardDone||!card.querySelector('.v12-social-row'))return;
     card._veCardDone=true;
     var id=cardId(card);
     var media=card.querySelector('.ve-card-media')||card.querySelector('.product-visual');
@@ -15815,53 +15863,10 @@ async function loadTripDestinations(root){
         media.appendChild(pill);
       }
     }
-    /* Botón Guardar (marcador) junto al favorito, en la imagen. Distinto de Favorito. */
-    var actions=card.querySelector('.ve-media-actions');
-    if(!actions){
-      actions=document.createElement('div');
-      actions.className='ve-media-actions';
-      media.appendChild(actions);
-    }
-    if(id&&!actions.querySelector('[data-ve-save]')){
-      var save=document.createElement('button');
-      save.type='button';
-      save.className='ve-card-save';
-      save.dataset.veSave=String(id);
-      save.setAttribute('aria-label','Guardar');
-      save.setAttribute('aria-pressed',String(isSaved(id)));
-      if(isSaved(id))save.classList.add('is-saved');
-      save.innerHTML=ICONS.bookmark;
-      save.addEventListener('click',function(e){
-        e.preventDefault();e.stopPropagation();
-        toggleSave(id,save);
-      });
-      actions.appendChild(save);
-    }
-    /* Fila Me gusta + Guardar (debajo de la meta). */
     var body=card.querySelector('.product-body');
-    var metaRow=card.querySelector('.meta');
-    if(body&&metaRow&&!card.querySelector('.ve-card-social')){
-      var row=document.createElement('div');
-      row.className='ve-card-social';
-      /* Me gusta: usa el botón social existente si lo hay; si no, muestra el conteo 0. */
-      var likeBtn=card.querySelector('.v12-social-btn.like');
-      var likeCount=0;
-      if(likeBtn){
-        var s=likeBtn.querySelector('span');
-        if(s)likeCount=parseInt((s.textContent||'').replace(/[^0-9]/g,''),10)||0;
-      }
-      var like=document.createElement('button');
-      like.type='button';
-      like.setAttribute('aria-label','Me gusta');
-      like.innerHTML=ICONS.heart+'<span>'+likeCount+'</span>';
-      like.addEventListener('click',function(){
-        if(likeBtn){likeBtn.click();setTimeout(function(){
-          var s2=likeBtn.querySelector('span');
-          var n=s2?parseInt((s2.textContent||'').replace(/[^0-9]/g,''),10)||0:likeCount;
-          like.querySelector('span').textContent=n;
-        },400);}
-      });
-      row.appendChild(like);
+    var row=body?.querySelector('.v12-social-row');
+    if(row&&!row.classList.contains('ve-card-social')){
+      row.classList.add('ve-card-social');
       if(id){
         var g=document.createElement('button');
         g.type='button';
@@ -15872,7 +15877,7 @@ async function loadTripDestinations(root){
         g.addEventListener('click',function(){toggleSave(id,g);});
         row.appendChild(g);
       }
-      metaRow.after(row);
+
     }
     /* "Solo en local" si el producto es solo en local (por categoría o stock local). */
     var meta2=card.querySelector('.meta');
