@@ -5058,6 +5058,59 @@ html body main #catalogGrid .product-card .ve-card-media .product-visual{height:
 html body main #catalogGrid .product-card .product-visual img{object-fit:contain!important}
 html body main #catalogGrid .vibra-service-card .ve-card-media :is(.vsm-view-trigger,.vibra-service-photo){height:100%!important;width:100%!important;object-fit:contain!important}
 @media(max-width:699px){html body main #catalogGrid :is(.ve-card-social button,.ve-service-actions button){min-height:44px!important}}
+
+@layer referenciaPublica {
+
+  @media(max-width:899px){#veHomeRow>:is(#v15Experience,#viPublicWrap){grid-column:1!important;max-width:100%!important;width:100%!important}}
+  #catalogGrid .ve-card-media>.v11-unit-badge{position:absolute!important;left:12px!important;bottom:12px!important;z-index:2;background:var(--surface)!important;color:var(--text)!important;border:1px solid var(--border)!important;border-radius:999px!important;padding:4px 10px!important;font:500 11px/1.3 var(--font)!important}
+  #catalogGrid .ve-card-media>.v11-unit-badge svg{display:none!important}
+  #catalogGrid .price,#foodDeliveryPlanner .ve-location-heading h2,#catalogGrid .ve-service-like,#catalogGrid .ve-service-times button{color:var(--read-accent)!important}
+  #catalogGrid .ve-service-times button{border:1px solid var(--border)!important;background:var(--brand-50)!important}
+  #foodDeliveryPlanner .section-card,#v15Experience{min-width:0!important}
+  :where(.drawer,.modal) .btn:not(.secondary,.ghost,.danger,[disabled]){background:var(--brand-600)!important;color:var(--ui-on-action)!important;box-shadow:none!important}
+  :where(.drawer,.modal) .btn:is(.secondary,.ghost){background:var(--brand-50)!important;color:var(--read-accent)!important;border-color:var(--border)!important}
+  #v15Experience .ve-reputation-copy h3{font:700 14px/1.35 var(--font)!important;text-transform:none!important}
+  #v15Experience .ve-reputation-copy p{font:400 12px/1.5 var(--font)!important}
+  #veCatalogCount{color:var(--read-accent)!important;background:var(--brand-50)!important;border-color:var(--border)!important}
+  #catalogGrid [data-ve-tab-hidden],#catalogGrid [hidden],#central-dropdown-menu [hidden],.topbar :is(#vibraFavoritesBtn,#myOrdersBtn),.topbar [hidden]{display:none!important}
+  body{--font:Inter,system-ui,sans-serif!important;--primary:var(--brand-600)!important;--secondary:var(--text)!important;--accent:var(--brand-100)!important;--ui-on-action:var(--ref-custom-on-primary,#fff)!important}
+  .topbar,main,#vibraLegalFooter,.modal,.drawer{font-family:var(--font)!important}
+  .topbar{background:color-mix(in srgb,var(--surface) 94%,transparent)!important}
+  .topbar .ve-utility-dock{background:var(--page)!important;border:1px solid var(--border)!important;box-shadow:none!important}
+  .topbar .icon-btn,.ve-tab-arrow,.ve-tabs-track .ve-tab{color:var(--muted)!important;text-shadow:none!important}
+  .topbar .ve-utility-dock .icon-btn{background:transparent!important;box-shadow:none!important}
+  #customerAccountBtn,.ve-service-details,.ve-view-btn,#veSavedBtn,.ve-hero-btn-light{background:var(--brand-50)!important;color:var(--read-accent)!important;border-color:var(--border)!important;box-shadow:none!important}
+  #cartBtn,#foodSearchDestination,#productViewerAdd,#v17Rate,#v15RateBusiness,#catalogGrid [data-vibra-book],#catalogGrid .btn[data-inc],#categoryChips .chip.active,#viPublicWrap .ve-tab.active-pill{background:var(--brand-600)!important;color:var(--ui-on-action)!important;box-shadow:none!important;border-color:var(--brand-600)!important}
+  #cartBtn .badge-count{position:static!important;background:transparent!important;border:0!important;color:inherit!important;box-shadow:none!important}
+  :is(#cartBtn,#foodSearchDestination,#productViewerAdd,#v17Rate,#v15RateBusiness,[data-vibra-book],.btn[data-inc]) :is(span,svg){color:inherit!important}
+  #veHomeRow #viPublicWrap,#v15Experience,#foodDeliveryPlanner>.section-card,#catalogGrid .ve-reference-card{background:var(--surface)!important;color:var(--text)!important;border:1px solid var(--border)!important;border-radius:16px!important;box-shadow:0 1px 2px #220a120a!important}
+  #viPublicWrap .vi-filter-panel{background:transparent!important;border:0!important;box-shadow:none!important}
+  #viPublicWrap .vi-filter-header{display:none!important}
+  #viPublicWrap .ve-filters-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;flex-wrap:wrap}
+  #viPublicWrap .ve-tabs-wrap{min-width:0;flex:1 1 250px;max-width:100%}
+  #veHomeRow :is(h2,h3,label),#catalogGrid :is(h3,.product-name),#foodDeliveryPlanner .field{color:var(--text)!important}
+  #veHomeRow :is(p,.small),#foodDeliveryPlanner :is(p,.small),#catalogGrid :is(.desc,.meta,.ve-service-info){color:var(--muted)!important}
+  #veHomeRow :is(input,select),#foodDeliveryPlanner :is(input,select),#foodPublicMap :is(.ve-map-topbtn,.vibra-public-layers,.ve-locator-badge,.leaflet-control-zoom a){background:var(--surface)!important;color:var(--text)!important;border-color:var(--border)!important}
+  #foodDeliveryPlanner .leaflet-tile-pane{filter:none!important;opacity:1!important}
+  .hero .hero-card{background:radial-gradient(at top right,#ffffff12,transparent 56%),linear-gradient(90deg,var(--brand-900),var(--brand-700) 56%,var(--brand-600))!important}
+  .hero :is(#heroText,#heroTitle,.ve-hero-badge,.ve-hero-btn-ghost){color:white!important}
+  #catalogGrid .ve-reference-card{overflow:hidden!important}
+  #catalogGrid .vibra-service-content{display:flex!important;flex-direction:column!important;position:relative;padding:16px!important;gap:6px!important}
+  #catalogGrid .vibra-service-content h3{padding-inline-end:64px;font:700 14px/1.35 var(--font)!important}
+  #catalogGrid .vsm-price{order:-1;font:600 12px/1.35 var(--font)!important;color:var(--read-accent)!important}
+  #catalogGrid .vibra-service-content h3{order:-2}
+  #catalogGrid .vsm-price strong{position:absolute;top:16px;right:16px;font-size:14px}
+  #catalogGrid .ve-service-info p:empty{display:none}
+  #catalogGrid :is(.ve-service-details,.ve-view-btn){background:var(--page)!important;color:var(--text)!important;box-shadow:none!important}
+  #catalogGrid .ve-service-actions{padding:12px 16px 16px!important}
+  #catalogGrid .product-card .ve-card-media,#catalogGrid .vibra-service-photo{background:var(--page)!important}
+  #catalogGrid .vibra-service-photo{object-fit:cover!important}
+  .ve-reputation-rating,#v17Follow,#v15Follow{background:var(--brand-50)!important;color:var(--read-accent)!important}
+  #v17KnowBusiness,#veViewOpinions,#v15ViewOpinions{background:var(--surface)!important;color:var(--text)!important;border:1px solid var(--border)!important;box-shadow:none!important}
+  #v15Experience :is(.v15-experience-actions,.v17-experience-actions) button svg{display:none!important}
+  @media(min-width:900px){#veHomeRow{display:grid!important;grid-template-columns:minmax(0,2.05fr) minmax(0,1fr)!important;gap:20px!important}}
+  @media(max-width:899px){#veHomeRow{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px!important}}
+}
 </style></head>
 <body>
 <div class="topbar"><div class="container header">
@@ -8415,7 +8468,7 @@ renderCatalog=function(){
     const label=v11SaleLabel(p);
     if(label && !card.querySelector('.v11-unit-badge')){
       const meta=card.querySelector('.meta')||card.querySelector('.product-body');
-      meta?.insertAdjacentHTML('beforeend',`<span class="v11-unit-badge">${UI.orders||UI.receipt}<span>${esc(label)}</span></span>`);
+      (card.querySelector('.ve-card-media')||meta)?.insertAdjacentHTML('beforeend',`<span class="v11-unit-badge">${UI.orders||UI.receipt}<span>${esc(label)}</span></span>`);
     }
   });
 };
@@ -11483,7 +11536,12 @@ function updateServices(){
   const wrap=serviceWrap||document.createElement('section');
   if(!serviceWrap){serviceWrap=wrap;wrap.id='vibraServiceCatalog';wrap.className='vibra-services-inline'}
   if(wrap.parentElement!==grid)grid.append(wrap);
-  const cards=[...source.querySelectorAll('article[data-p],article.v9site')];
+  const byPractitioner=new Map();
+  for(const article of source.querySelectorAll('article[data-p],article.v9site')){
+    const id=article.querySelector('button[data-p]')?.dataset.p;
+    if(id&&!byPractitioner.has(id))byPractitioner.set(id,article);
+  }
+  const cards=Array.from(byPractitioner.values());
   const category=typeof currentCategory==='string'?currentCategory:'Todos';
   const term=($('#searchInput')?.value||'').trim().toLowerCase();
   const show=category==='Todos'||/masaje|masajista|servicio|bienestar|profesional/i.test(category);
@@ -11651,7 +11709,10 @@ for(const [button,action] of [[like,'like'],[fav,'favorite']]){button.onclick=as
 q('#vsmShowComments').onclick=()=>{comments.hidden=!comments.hidden};q('#vsmSendComment').onclick=async()=>{const text=textarea.value.trim();if(!text)return;const b=q('#vsmSendComment');b.disabled=true;msg.textContent='Publicando…';try{await feedback('comment',{text});textarea.value='';msg.textContent='Opinión publicada';await renderFeedback()}catch(e){msg.textContent=e.message}finally{b.disabled=false}};
 renderFeedback();
 drawGallery();}
-function enhanceCards(){qa('#vibraServiceCatalog .vibra-service-card').forEach(card=>{const id=q('[data-vibra-book]',card)?.dataset.vibraBook;if(!id)return;const linkedIds=new Set(serviceLinks.filter(link=>link.practitioner_id===id).map(link=>link.service_id));const s=allServices.find(service=>service.active!==false&&linkedIds.has(service.id));let price=q('.vsm-price',card);if(s&&!price){price=document.createElement('p');price.className='vsm-price';q('.vibra-service-content',card)?.append(price);}if(price&&s&&price.dataset.tariff!==JSON.stringify([s.name,s.hourly_price])){price.dataset.tariff=JSON.stringify([s.name,s.hourly_price]);price.textContent=`${s.name} · Tarifa: $${Number(s.hourly_price).toLocaleString('es-MX',{minimumFractionDigits:2})} MXN`;}
+function enhanceCards(){qa('#vibraServiceCatalog .vibra-service-card').forEach(card=>{const id=q('[data-vibra-book]',card)?.dataset.vibraBook;if(!id)return;const linkedIds=new Set(serviceLinks.filter(link=>link.practitioner_id===id).map(link=>link.service_id));const s=allServices.find(service=>service.active!==false&&linkedIds.has(service.id));let price=q('.vsm-price',card);if(s&&!price){price=document.createElement('p');price.className='vsm-price';q('.vibra-service-content',card)?.append(price);}if(price&&s&&price.dataset.tariff!==JSON.stringify([s.name,s.hourly_price])){price.dataset.tariff=JSON.stringify([s.name,s.hourly_price]);const title=document.createElement('span'),amount=document.createElement('strong');
+ title.textContent=s.name+' · MXN';
+ amount.textContent=Number(s.hourly_price).toLocaleString('es-MX',{style:'currency',currency:'MXN'});
+ price.replaceChildren(title,amount);}
  // NUEVO: opciones reales de duración y reacción del profesional.
  const book=q('[data-vibra-book]',card), footer=q('.ve-service-actions',card);
  // MODIFICADO: eliminar opciones obsoletas si se despublica el servicio.
@@ -15276,7 +15337,7 @@ async function loadTripDestinations(root){
       if(!dock)return;
       /* Solo reordenar si el orden actual difiere del deseado; si no, cada
          appendChild dispara el MutationObserver y es un bucle infinito. */
-      var current=Array.prototype.slice.call(dock.querySelectorAll('.icon-btn')).map(function(b){return b.id;});
+      var current=Array.from(dock.querySelectorAll('.icon-btn'),b=>b.id).filter(id=>DOCK_IDS.includes(id));
       var desired=DOCK_IDS.filter(function(id){return document.getElementById(id);});
       var same=current.length===desired.length;
       if(same){
@@ -15551,7 +15612,7 @@ async function loadTripDestinations(root){
       });
       var order=[btns.rate,btns.follow,btns.know,btns.opinions].filter(Boolean);
       /* Solo reordenar si el orden actual difiere (si no, el MutationObserver entra en bucle). */
-      var current=Array.prototype.slice.call(actions.querySelectorAll('button'));
+      var current=Array.from(actions.querySelectorAll('button')).filter(b=>order.includes(b));
       var same=current.length===order.length;
       if(same){
         for(var i=0;i<order.length;i++){if(current[i]!==order[i]){same=false;break;}}
@@ -15632,7 +15693,7 @@ async function loadTripDestinations(root){
     prev.addEventListener('click',function(){track.scrollBy({left:-220,behavior:'smooth'});});
     next.addEventListener('click',function(){track.scrollBy({left:220,behavior:'smooth'});});
     tabsWrap.appendChild(prev);tabsWrap.appendChild(track);tabsWrap.appendChild(next);
-    head.after(tabsWrap);
+    head.appendChild(tabsWrap);
     /* Flechas al carrusel de categorías (la base ya las mueve al panel). */
     var cats=document.getElementById('categoryChips');
     if(cats&&!cats.closest('.ve-cats-wrap')){
@@ -15688,7 +15749,7 @@ async function loadTripDestinations(root){
     tabApplying=true;
     try{
       /* Mostrar todas primero. */
-      cards.forEach(function(c){c.style.display='';});
+      cards.forEach(function(c){c.removeAttribute('data-ve-tab-hidden');});
       var show=cards;
       if(activeTab==='servicios'){
         show=cards.filter(function(c){
@@ -15710,18 +15771,9 @@ async function loadTripDestinations(root){
         show=show.slice().sort(function(a,b){return cardLikes(b)-cardLikes(a);});
       }
       /* Ocultar las que no pasan el filtro. */
-      cards.forEach(function(c){c.style.display=show.indexOf(c)>=0?'':'none';});
-      /* Reordenar solo si el orden actual difiere del deseado. */
-      var current=Array.prototype.slice.call(grid.children).filter(function(el){
-        return show.indexOf(el)>=0;
-      });
-      var same=current.length===show.length;
-      if(same){
-        for(var i=0;i<show.length;i++){if(current[i]!==show[i]){same=false;break;}}
-      }
-      if(!same){
-        show.forEach(function(c){grid.appendChild(c);});
-      }
+      cards.forEach(function(c){c.toggleAttribute('data-ve-tab-hidden',!show.includes(c));});
+      // Mantener los servicios dentro del contenedor que actualiza sus tarifas y reservas.
+      show.forEach(function(card,index){card.style.order=String(index);});
     }finally{
       tabApplying=false;
     }
@@ -15755,7 +15807,7 @@ async function loadTripDestinations(root){
     if(!grid||grid._veTabObs)return;
     grid._veTabObs=true;
     var obs=new MutationObserver(function(){applyTabFilter();});
-    obs.observe(grid,{childList:true});
+    obs.observe(grid,{childList:true,subtree:true});
   }
   var tries=0;
   function setup(){
@@ -15851,18 +15903,6 @@ async function loadTripDestinations(root){
     var id=cardId(card);
     var media=card.querySelector('.ve-card-media')||card.querySelector('.product-visual');
     if(!media)return;
-    /* Píldora de tipo sobre la imagen (abajo a la izquierda). */
-    if(!card.querySelector('.ve-type-pill')){
-      var meta=card.querySelector('.meta span');
-      var cat=meta?meta.textContent.trim():'';
-      if(cat){
-        var pill=document.createElement('span');
-        pill.className='ve-type-pill';
-        pill.innerHTML=ICONS.tag+'<span></span>';
-        pill.querySelector('span').textContent=cat;
-        media.appendChild(pill);
-      }
-    }
     var body=card.querySelector('.product-body');
     var row=body?.querySelector('.v12-social-row');
     if(row&&!row.classList.contains('ve-card-social')){
@@ -15888,46 +15928,6 @@ async function loadTripDestinations(root){
         lo.className='ve-local-only';
         lo.textContent='Solo en local';
         meta2.appendChild(lo);
-      }
-    }
-    /* Selector de duración en tarjetas de servicio (30/60/90).
-       Un servicio es: .vibra-service-card, o tiene selector de duración en el
-       modal de reserva, o tiene botón "Reservar" (los servicios independientes
-       se pintan como .product-card con botón Reservar, sin .qty-row). */
-    var isService=card.classList.contains('vibra-service-card')
-      ||card.querySelector('[data-res-options="duration"]')
-      ||Array.prototype.some.call(card.querySelectorAll('button'),function(b){
-          return (b.textContent||'').trim().toLowerCase().indexOf('reservar')===0;
-        });
-    if(isService){
-      if(!card.querySelector('.ve-duration-row')){
-        var dur=document.createElement('div');
-        dur.className='ve-duration-row';
-        ['30 min','60 min','90 min'].forEach(function(label,i){
-          var b=document.createElement('button');
-          b.type='button';
-          b.textContent=label;
-          if(i===0)b.classList.add('active');
-          b.addEventListener('click',function(){
-            dur.querySelectorAll('button').forEach(function(x){x.classList.remove('active');});
-            b.classList.add('active');
-            card.dataset.veDuration=label;
-          });
-          dur.appendChild(b);
-        });
-        var target=card.querySelector('.qty-row')||card.querySelector('.product-body');
-        if(target)target.before(dur);
-      }
-      if(!card.querySelector('.ve-service-status')){
-        var st=document.createElement('div');
-        st.className='ve-service-status';
-        st.innerHTML='<span class="ve-available">Disponible hoy</span><span>Atención con cita</span>';
-        /* Sin .qty-row (servicios independientes), va tras la fila de duración. */
-        var q=card.querySelector('.qty-row');
-        var drow=card.querySelector('.ve-duration-row');
-        if(q)q.before(st);
-        else if(drow)drow.after(st);
-        else if(card.querySelector('.product-body'))card.querySelector('.product-body').appendChild(st);
       }
     }
   }
