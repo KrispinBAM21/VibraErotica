@@ -4571,6 +4571,113 @@ html body main #catalogGrid .qty-row .stock-out{flex:1;text-align:center;font-si
 #vibraLegalFooter .vibra-legal-warning{flex-basis:100%;margin:0}
 #vibraLegalFooter .vibra-legal-rights{flex-basis:100%;margin:0;font-size:.72rem;color:var(--muted)}
 </style>
+<style id="ve-rediseno-fase1">
+/* NUEVO (rediseño integral Fase 1): paleta derivada + encabezado + hero. */
+/* CORRECCIÓN: este archivo usa !important en todo lo que compite con el CSS
+   existente, porque el CSS del sitio usa !important de forma generalizada y
+   sin él las reglas nuevas pierden aunque tengan mayor especificidad. */
+/* La paleta se deriva de las variables existentes. La fuente es el primario
+   EFECTIVO: en main/.topbar --primary es var(--ref-custom-primary,
+   var(--ref-action)) y --ref-action es var(--ui-action) = #961747 (vino).
+   NO se usa var(--primary) aquí porque en :root --primary es #e50091 (un
+   respaldo magenta brillante) y las variables definidas en :root lo
+   resolverían a ese valor, dando magenta en vez de vino. Al usar
+   var(--ref-custom-primary, var(--ui-action)) el resultado por defecto es
+   vino como en el diseño, y si admin cambia el primario personalizado la
+   paleta lo sigue. */
+:root{
+  --ve-wine-50:color-mix(in srgb,var(--ref-custom-primary,var(--ui-action)) 7%,white);
+  --ve-wine-100:color-mix(in srgb,var(--ref-custom-primary,var(--ui-action)) 12%,white);
+  --ve-wine-200:color-mix(in srgb,var(--ref-custom-primary,var(--ui-action)) 22%,white);
+  --ve-wine-600:color-mix(in srgb,var(--ref-custom-primary,var(--ui-action)) 90%,black);
+  --ve-wine-700:color-mix(in srgb,var(--ref-custom-primary,var(--ui-action)) 78%,black);
+  --ve-wine-800:color-mix(in srgb,var(--ref-custom-primary,var(--ui-action)) 64%,black);
+  --ve-wine-900:color-mix(in srgb,var(--ref-custom-primary,var(--ui-action)) 50%,black);
+  --ve-rose-50:color-mix(in srgb,var(--primary) 3%,white);
+  --ve-rose-100:color-mix(in srgb,var(--primary) 6%,white);
+  --ve-rose-200:color-mix(in srgb,var(--primary) 11%,white);
+  --ve-rose-800:color-mix(in srgb,var(--secondary) 75%,white);
+  --ve-rose-900:var(--secondary);
+}
+body.dark-mode{
+  --ve-wine-50:color-mix(in srgb,var(--ref-custom-primary,var(--ui-action)) 16%,#171014);
+  --ve-wine-100:color-mix(in srgb,var(--ref-custom-primary,var(--ui-action)) 24%,#21161b);
+  --ve-wine-200:color-mix(in srgb,var(--ref-custom-primary,var(--ui-action)) 34%,#332028);
+  --ve-wine-600:color-mix(in srgb,var(--ref-custom-primary,var(--ui-action)) 82%,white);
+  --ve-wine-700:color-mix(in srgb,var(--ref-custom-primary,var(--ui-action)) 74%,white);
+  --ve-wine-800:color-mix(in srgb,var(--ref-custom-primary,var(--ui-action)) 62%,white);
+  --ve-wine-900:color-mix(in srgb,var(--ref-custom-primary,var(--ui-action)) 48%,white);
+  --ve-rose-50:#171014;
+  --ve-rose-100:#21161b;
+  --ve-rose-200:#332028;
+  --ve-rose-800:#e8d5db;
+  --ve-rose-900:#f3e8ec;
+}
+/* ---------- Encabezado: fijo con vidrio ---------- */
+html body .topbar{position:sticky!important;top:0!important;z-index:50!important;background:color-mix(in srgb,var(--card) 85%,transparent)!important;-webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important;border-bottom:1px solid var(--ve-rose-200)!important;box-shadow:0 1px 2px rgba(0,0,0,.04)!important}
+html body .topbar .container.header{max-width:1280px!important;height:56px!important;padding-left:16px!important;padding-right:16px!important;gap:12px!important;flex-wrap:nowrap!important}
+@media(min-width:640px){html body .topbar .container.header{height:64px!important;padding-left:24px!important;padding-right:24px!important}}
+html body .topbar .header .brand{gap:10px!important;min-width:0!important}
+html body .topbar .header #brandLogo{width:36px!important;height:36px!important;border-radius:12px!important;flex:none!important}
+html body .topbar .header #brandName{font-size:1rem!important;font-weight:800!important;letter-spacing:-.02em!important;color:var(--ve-rose-900)!important;white-space:nowrap!important}
+html body .topbar .header #brandTagline{font-size:11px!important;font-weight:500!important;color:var(--muted)!important;white-space:nowrap!important}
+/* Dock de utilidades: una sola píldora con tema, radar, notificaciones y admin */
+html body .topbar .header .ve-utility-dock{display:flex!important;align-items:center!important;gap:2px!important;padding:4px!important;border-radius:999px!important;background:color-mix(in srgb,var(--ve-rose-50) 90%,transparent)!important;border:1px solid var(--ve-rose-200)!important;flex:none!important;order:34!important}
+html body .topbar .header .ve-utility-dock .icon-btn{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;border-radius:999px!important;padding:0!important;border:0!important;background:transparent!important;color:var(--muted)!important;flex:none!important}
+html body .topbar .header .ve-utility-dock .icon-btn:hover{color:var(--ve-wine-700)!important;background:var(--card)!important;box-shadow:0 1px 2px rgba(0,0,0,.06)!important}
+html body .topbar .header .ve-utility-dock .icon-btn svg{width:16px!important;height:16px!important}
+html body .topbar .header .ve-utility-dock #adminBtn{color:var(--ve-wine-700)!important}
+/* Mi cuenta: píldora clara (como el diseño); carrito: píldora vino */
+html body .topbar .header #customerAccountBtn{display:inline-flex!important;align-items:center!important;gap:6px!important;height:36px!important;min-height:36px!important;padding:5px 14px!important;border-radius:999px!important;background:var(--ve-wine-50)!important;color:var(--ve-wine-700)!important;border:1px solid var(--ve-wine-200)!important;font-size:.75rem!important;font-weight:600!important;white-space:nowrap!important;width:auto!important}
+html body .topbar .header #customerAccountBtn:hover{background:var(--ve-wine-100)!important;border-color:var(--ve-wine-200)!important}
+html body .topbar .header #cartBtn{display:inline-flex!important;align-items:center!important;gap:6px!important;height:36px!important;min-height:36px!important;width:auto!important;min-width:0!important;padding:5px 14px!important;border-radius:999px!important;background:var(--ve-wine-600)!important;color:#fff!important;border:0!important;font-size:.75rem!important;font-weight:700!important}
+html body .topbar .header #cartBtn:hover{background:var(--ve-wine-700)!important}
+html body .topbar .header #cartBtn .badge-count{position:static!important;display:inline-grid!important;place-items:center!important;min-width:18px!important;height:18px!important;padding:0 4px!important;border-radius:999px!important;background:rgba(255,255,255,.22)!important;color:#fff!important;font-size:.7rem!important;font-weight:700!important}
+@media(max-width:639px){html body .topbar .header #customerAccountBtn{display:none!important}}
+/* Hamburguesa: círculo con borde (abre el desplegable de navegación) */
+html body .topbar .header #v18MoreButton{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;border-radius:999px!important;border:1px solid var(--ve-rose-200)!important;background:transparent!important;color:var(--muted)!important;padding:0!important;display:inline-grid!important;place-items:center!important;flex:none!important}
+html body .topbar .header #v18MoreButton:hover{color:var(--ve-wine-700)!important;background:var(--ve-rose-50)!important}
+html body .topbar .header #v18MoreButton svg{width:16px!important;height:16px!important}
+/* Nav anterior: se oculta (sus enlaces viven ahora en el desplegable) */
+html body .topbar #v12HomeNav{display:none!important}
+/* ---------- Menú desplegable flotante (navegación) ---------- */
+html body .topbar .header #nav-dropdown-container{position:relative!important;flex:none!important;order:39!important}
+html body .topbar .header .dropdown-panel{position:absolute!important;top:calc(100% + 10px)!important;right:0!important;min-width:248px!important;padding:6px!important;border-radius:16px!important;background:var(--card)!important;border:1px solid var(--ve-rose-200)!important;box-shadow:0 18px 40px -12px rgba(66,9,27,.28),0 4px 12px rgba(0,0,0,.06)!important;z-index:60!important;transform-origin:top right!important;transition:opacity .2s cubic-bezier(.16,1,.3,1),transform .2s cubic-bezier(.16,1,.3,1),visibility .2s ease!important}
+html body .topbar .header .dropdown-panel.open{opacity:1!important;visibility:visible!important;transform:translateY(0) scale(1)!important;pointer-events:auto!important}
+html body .topbar .header .dropdown-panel.closed{opacity:0!important;visibility:hidden!important;transform:translateY(-8px) scale(.95)!important;pointer-events:none!important}
+html body .topbar .header .dropdown-panel a,html body .topbar .header .dropdown-panel button.ve-nav-link{display:flex!important;align-items:center!important;gap:10px!important;width:100%!important;padding:10px 12px!important;border:0!important;border-radius:10px!important;background:transparent!important;color:var(--text)!important;font-size:.85rem!important;font-weight:600!important;text-align:left!important;text-decoration:none!important;cursor:pointer!important}
+html body .topbar .header .dropdown-panel a:hover,html body .topbar .header .dropdown-panel button.ve-nav-link:hover{background:var(--ve-wine-50)!important;color:var(--ve-wine-700)!important}
+html body .topbar .header .dropdown-panel a svg,html body .topbar .header .dropdown-panel button.ve-nav-link svg{width:16px!important;height:16px!important;flex:none!important;color:var(--muted)!important}
+html body .topbar .header .dropdown-panel a:hover svg,html body .topbar .header .dropdown-panel button.ve-nav-link:hover svg{color:var(--ve-wine-700)!important}
+html body .topbar .header .dropdown-panel .ve-nav-sep{height:1px!important;margin:6px 8px!important;background:var(--ve-rose-200)!important}
+html body .topbar .header .dropdown-panel a.ve-nav-active{color:var(--ve-wine-700)!important;background:var(--ve-wine-50)!important}
+/* ---------- Hero: degradado vino + siluetas adaptadas ---------- */
+html body main .hero{padding:24px 0 0!important}
+html body main .hero .container{max-width:1280px!important}
+html body main .hero .hero-card{position:relative!important;overflow:hidden!important;border-radius:16px!important;background:linear-gradient(to right,var(--ve-wine-900),var(--ve-wine-700) 55%,var(--ve-wine-600))!important;color:#fff!important;box-shadow:0 1px 2px rgba(0,0,0,.06)!important;padding:24px!important;min-height:0!important}
+@media(min-width:640px){html body main .hero .hero-card{padding:28px 32px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important}}
+html body main .hero .hero-card::before{content:""!important;position:absolute!important;inset:0!important;background:radial-gradient(circle at top right,rgba(253,242,246,.22),transparent 55%)!important;pointer-events:none!important}
+html body main .hero .ve-hero-copy,html body main .hero .ve-hero-actions{position:relative!important;z-index:2!important}
+html body main .hero .ve-hero-badge{display:inline-flex!important;align-items:center!important;gap:8px!important;padding:2px 10px!important;border-radius:999px!important;background:rgba(255,255,255,.15)!important;color:#fdf2f6!important;font-size:11px!important;font-weight:500!important;margin-bottom:8px!important;-webkit-backdrop-filter:blur(4px)!important;backdrop-filter:blur(4px)!important}
+html body main .hero .ve-hero-dot{width:6px!important;height:6px!important;border-radius:999px!important;background:#fda4af!important;flex:none!important}
+html body main .hero #heroTitle{color:#fff!important;font-size:1.5rem!important;font-weight:800!important;letter-spacing:-.02em!important}
+@media(min-width:640px){html body main .hero #heroTitle{font-size:1.875rem!important}}
+html body main .hero #heroText{color:#fce7f0!important;font-size:.875rem!important;margin-top:4px!important}
+html body main .hero .ve-hero-actions{display:flex!important;gap:12px!important;flex:none!important;margin-top:16px!important}
+@media(min-width:640px){html body main .hero .ve-hero-actions{margin-top:0!important}}
+@media(max-width:639px){html body main .hero .ve-hero-actions{flex-direction:column!important}}
+html body main .hero .ve-hero-btn{padding:8px 16px!important;border-radius:12px!important;font-size:.75rem!important;font-weight:600!important;text-decoration:none!important;text-align:center!important;transition:background-color .2s ease,transform .2s ease!important}
+html body main .hero .ve-hero-btn-light{background:#fff!important;color:var(--ve-wine-800)!important;box-shadow:0 1px 2px rgba(0,0,0,.08)!important}
+html body main .hero .ve-hero-btn-light:hover{background:var(--ve-wine-50)!important}
+html body main .hero .ve-hero-btn-ghost{background:rgba(88,12,36,.6)!important;color:#fff!important;border:1px solid rgba(255,255,255,.2)!important}
+html body main .hero .ve-hero-btn-ghost:hover{background:var(--ve-wine-800)!important}
+/* Siluetas adaptadas: marca de agua clara y sutil sobre el degradado (no se quitan).
+   El filtro va en la figura (no solo en el svg) para que cubra svg e img. */
+html body main .hero .hero-card .vibra-custom-figures{position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;overflow:hidden!important}
+html body main .hero .hero-card .vibra-custom-figure{opacity:.16!important;pointer-events:none!important;filter:brightness(0) invert(1)!important}
+html body main .hero .hero-card .vibra-custom-figure svg,html body main .hero .hero-card .vibra-custom-figure img{width:100%!important;height:100%!important}
+
+</style>
 </head>
 <body>
 <div class="topbar"><div class="container header">
@@ -4584,7 +4691,7 @@ html body main #catalogGrid .qty-row .stock-out{flex:1;text-align:center;font-si
   <button class="icon-btn cart-btn" id="cartBtn" aria-label="Carrito"><span class="badge-count" id="cartCount">0</span></button>
 </div></div>
 <main>
-  <section class="hero"><div class="container"><div class="hero-card"><div class="ve-hero-copy"><div class="ve-hero-badge"><span class="ve-hero-dot"></span>Manzanillo, Colima · Atención discreta</div><h2 id="heroTitle">VibraErótica</h2><p id="heroText">Explora productos para adultos, conoce nuestro espacio y consulta nuestros servicios.</p></div><div class="ve-hero-actions"><a class="ve-hero-btn ve-hero-btn-light" href="#veCatalogHeading">Explorar catálogo</a><a class="ve-hero-btn ve-hero-btn-ghost" href="#foodDeliveryPlanner">Cómo llegar</a></div></div></div></section>
+  <section class="hero"><div class="container"><div class="hero-card"><div class="ve-hero-copy"><div class="ve-hero-badge"><span class="ve-hero-dot"></span>Manzanillo, Colima · Atención discreta</div><h2 id="heroTitle">VibraErótica</h2><p id="heroText">Explora productos para adultos, conoce nuestro espacio y consulta nuestros servicios exclusivos.</p></div><div class="ve-hero-actions"><a class="ve-hero-btn ve-hero-btn-light" href="#veCatalogHeading">Explorar catálogo</a><a class="ve-hero-btn ve-hero-btn-ghost" href="#foodDeliveryPlanner">Cómo llegar</a></div></div></div></section>
 
   <section class="container controls">
     <div class="search-wrap" id="searchWrap"><input id="searchInput" placeholder="Buscar productos" /></div>
@@ -14718,5 +14825,140 @@ async function loadTripDestinations(root){
   }
   setTimeout(function(){try{window.dispatchEvent(new Event('resize'));}catch(e){}},600);
 })();
+</script>
+<script>
+/* NUEVO (rediseño integral Fase 1): dock de utilidades + menú desplegable + hero. */
+(function(){
+  var ICONS={
+    home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5 9.5V21h14V9.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+    clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01" stroke-linecap="round"/></svg>',
+    pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17.657 16.657 13.414 20.9a2 2 0 0 1-2.827 0l-4.244-4.243a8 8 0 1 1 11.314 0Z" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="11" r="3"/></svg>',
+    dots:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>'
+  };
+  var NAV_LINKS=[
+    {label:'Inicio',icon:ICONS.home},
+    {label:'Categorías',icon:ICONS.grid},
+    {label:'Por tiempo',icon:ICONS.clock},
+    {label:'Catálogo completo',icon:ICONS.list},
+    {label:'Ubicación del local',icon:ICONS.pin}
+  ];
+  function clickNavChip(label){
+    var nav=document.getElementById('v12HomeNav');
+    if(nav){
+      var chips=Array.prototype.slice.call(nav.querySelectorAll('.chip'));
+      var chip=null;
+      for(var i=0;i<chips.length;i++){
+        if(chips[i].textContent.trim().toLowerCase()===label.toLowerCase()){chip=chips[i];break;}
+      }
+      if(chip){chip.click();return true;}
+    }
+    return false;
+  }
+  function fallbackNav(label){
+    if(label==='Inicio'){window.scrollTo({top:0,behavior:'smooth'});return;}
+    if(label==='Ubicación del local'){var el=document.getElementById('foodDeliveryPlanner');if(el)el.scrollIntoView({behavior:'smooth'});return;}
+    if(label==='Catálogo completo'){var g=document.getElementById('catalogGrid');if(g)g.scrollIntoView({behavior:'smooth'});return;}
+  }
+  var tries=0;
+  function setup(){
+    tries++;
+    var header=document.querySelector('.topbar .header');
+    var themeBtn=document.getElementById('themeBtn');
+    var moreBtn=document.getElementById('v18MoreButton');
+    if(!header||!themeBtn||!moreBtn){
+      if(tries<20)setTimeout(setup,200);
+      return;
+    }
+    /* --- Dock de utilidades: agrupar tema, radar, notificaciones y admin --- */
+    if(!document.querySelector('.ve-utility-dock')){
+      var dock=document.createElement('div');
+      dock.className='ve-utility-dock';
+      var ids=['themeBtn','vibraLocateBtn','notificationsBtn','adminBtn'];
+      /* Insertar el dock vacío donde estaba el primer botón, y LUEGO mover los
+         botones dentro (si se mueven antes, el ancla deja de ser hija del header). */
+      var firstBtn=null;
+      for(var i=0;i<ids.length;i++){
+        var fb=document.getElementById(ids[i]);
+        if(fb){firstBtn=fb;break;}
+      }
+      if(firstBtn&&firstBtn.parentNode)firstBtn.parentNode.insertBefore(dock,firstBtn);
+      else if(header)header.insertBefore(dock,header.children[1]||null);
+      for(var j=0;j<ids.length;j++){
+        var b=document.getElementById(ids[j]);
+        if(b)dock.appendChild(b);
+      }
+    }
+    /* --- Menú desplegable de navegación (fiel al code.html) --- */
+    if(!document.getElementById('nav-dropdown-container')){
+      var container=document.createElement('div');
+      container.id='nav-dropdown-container';
+      var menu=document.createElement('div');
+      menu.id='central-dropdown-menu';
+      menu.className='dropdown-panel closed';
+      menu.setAttribute('role','menu');
+      NAV_LINKS.forEach(function(item){
+        var a=document.createElement('a');
+        a.href='#';
+        a.setAttribute('role','menuitem');
+        a.innerHTML=item.icon+'<span></span>';
+        a.querySelector('span').textContent=item.label;
+        a.addEventListener('click',function(e){
+          e.preventDefault();
+          closeMenu();
+          if(!clickNavChip(item.label))fallbackNav(item.label);
+        });
+        menu.appendChild(a);
+      });
+      var sep=document.createElement('div');
+      sep.className='ve-nav-sep';
+      menu.appendChild(sep);
+      var more=document.createElement('button');
+      more.type='button';
+      more.className='ve-nav-link';
+      more.setAttribute('role','menuitem');
+      more.innerHTML=ICONS.dots+'<span></span>';
+      more.querySelector('span').textContent='Más opciones';
+      more.addEventListener('click',function(){
+        closeMenu();
+        if(typeof window.v12OpenMore==='function')window.v12OpenMore();
+      });
+      menu.appendChild(more);
+      container.appendChild(menu);
+      header.appendChild(container);
+      var open=false;
+      window.veDropdownOpen=function(){return open;};
+      function openMenu(){
+        menu.classList.remove('closed');menu.classList.add('open');open=true;
+        moreBtn.setAttribute('aria-expanded','true');
+      }
+      function closeMenu(){
+        menu.classList.remove('open');menu.classList.add('closed');open=false;
+        moreBtn.setAttribute('aria-expanded','false');
+      }
+      /* La hamburguesa abre el desplegable (el code.html la usa como disparador).
+         El menú "Más" (v12MoreModal) sigue accesible desde "Más opciones" dentro del desplegable. */
+      moreBtn.onclick=function(e){e.stopPropagation();if(open)closeMenu();else openMenu();};
+      moreBtn.setAttribute('aria-haspopup','true');
+      moreBtn.setAttribute('aria-expanded','false');
+      moreBtn.setAttribute('aria-controls','central-dropdown-menu');
+      document.addEventListener('click',function(e){
+        if(open&&container&&!container.contains(e.target)&&e.target!==moreBtn)closeMenu();
+      });
+      document.addEventListener('keydown',function(e){
+        if(e.key==='Escape'&&open){closeMenu();moreBtn.focus();}
+      });
+    }
+    /* --- Hero: subtítulo del diseño --- */
+    var heroText=document.getElementById('heroText');
+    if(heroText&&heroText.textContent.indexOf('exclusivos')===-1){
+      heroText.textContent='Explora productos para adultos, conoce nuestro espacio y consulta nuestros servicios exclusivos.';
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setup();});
+  else setup();
+})();
+
 </script>
 </html>
