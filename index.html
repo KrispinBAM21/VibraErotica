@@ -4629,10 +4629,16 @@ html body .topbar .header #brandTagline{font-size:11px!important;font-weight:500
 html body .topbar .header .ve-utility-dock{display:flex!important;align-items:center!important;gap:2px!important;padding:4px!important;border-radius:999px!important;background:var(--ve-rose-100)!important;border:1px solid var(--ve-rose-200)!important;flex:none!important;order:34!important;box-shadow:0 1px 2px rgba(0,0,0,.05)!important}
 html body .topbar .header .ve-utility-dock .icon-btn{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;border-radius:999px!important;padding:0!important;border:0!important;background:transparent!important;color:#3d2c35!important;flex:none!important}
 /* Color por ID (especificidad mayor que la regla de la base
-   `body:not(.dark-mode) :is(.btn.secondary,.icon-btn){color:#fff}` que dejaba
-   los iconos blancos/pálidos sobre la píldora clara). El SVG usa currentColor. */
-html body .topbar .header .ve-utility-dock #themeBtn,html body .topbar .header .ve-utility-dock #vibraLocateBtn,html body .topbar .header .ve-utility-dock #vibraFavoritesBtn,html body .topbar .header .ve-utility-dock #notificationsBtn,html body .topbar .header .ve-utility-dock #adminBtn,html body .topbar .header .ve-utility-dock #myOrdersBtn{color:#3d2c35!important;background:transparent!important}
+   `html body :is(.btn:not(.secondary)...)` (0,5,2) que dejaba los iconos
+   blancos/pálidos sobre la píldora clara). El diseño usa gris-600 (#4b5563)
+   para tema/ubicación/notificaciones y vino-700 para admin. El SVG usa currentColor. */
+html body .topbar .header .ve-utility-dock #themeBtn,html body .topbar .header .ve-utility-dock #vibraLocateBtn,html body .topbar .header .ve-utility-dock #notificationsBtn{color:#4b5563!important;background:transparent!important}
+html body .topbar .header .ve-utility-dock #adminBtn{color:var(--ve-wine-700)!important;background:transparent!important}
 html body .topbar .header .ve-utility-dock .icon-btn svg{stroke:currentColor!important;fill:none!important}
+/* Favoritos y Mis reservaciones NO van en el dock del diseño; viven en el
+   desplegable de la hamburguesa. Se ocultan del encabezado (su función sigue
+   accesible desde el menú; el clic por JS sigue funcionando aunque estén ocultos). */
+html body .topbar .header #vibraFavoritesBtn,html body .topbar .header #myOrdersBtn{display:none!important}
 html body .topbar .header .ve-utility-dock .icon-btn:hover{color:var(--ve-wine-700)!important;background:var(--card)!important;box-shadow:0 1px 2px rgba(0,0,0,.06)!important}
 html body .topbar .header .ve-utility-dock .icon-btn svg{width:16px!important;height:16px!important}
 /* El botón de tema trae una etiqueta de texto ("Predeterminado") que no va en el dock: solo el icono */
@@ -4686,10 +4692,10 @@ html body main .hero .ve-hero-btn-light{background:#fff!important;color:var(--ve
 html body main .hero .ve-hero-btn-light:hover{background:var(--ve-wine-50)!important}
 html body main .hero .ve-hero-btn-ghost{background:rgba(88,12,36,.6)!important;color:#fff!important;border:1px solid rgba(255,255,255,.2)!important}
 html body main .hero .ve-hero-btn-ghost:hover{background:var(--ve-wine-800)!important}
-/* Siluetas adaptadas: marca de agua clara y sutil sobre el degradado (no se quitan).
-   El filtro va en la figura (no solo en el svg) para que cubra svg e img. */
+/* Siluetas adaptadas: se conservan como figuras NEGRAS sobre el degradado vino
+   (no blancas, no se quitan). El filtro va en la figura (no solo en el svg) para que cubra svg e img. */
 html body main .hero .hero-card .vibra-custom-figures{position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;overflow:hidden!important}
-html body main .hero .hero-card .vibra-custom-figure{opacity:.16!important;pointer-events:none!important;filter:brightness(0) invert(1)!important}
+html body main .hero .hero-card .vibra-custom-figure{opacity:.38!important;pointer-events:none!important;filter:brightness(0)!important}
 html body main .hero .hero-card .vibra-custom-figure svg,html body main .hero .hero-card .vibra-custom-figure img{width:100%!important;height:100%!important}
 
 </style>
@@ -4798,11 +4804,12 @@ html body main #viPublicWrap .ve-filters-title h2 svg{width:18px!important;heigh
 html body main #viPublicWrap .ve-filters-title p{margin:2px 0 0!important;font-size:.75rem!important;color:var(--muted)!important}
 /* Carrusel de pestañas */
 html body main #viPublicWrap .ve-tabs-wrap{display:flex!important;align-items:center!important;gap:8px!important;margin-bottom:12px!important}
-html body main #viPublicWrap .ve-tabs-track{display:flex!important;gap:6px!important;overflow-x:auto!important;scrollbar-width:none!important;flex:1!important;min-width:0!important;scroll-behavior:smooth!important;-webkit-overflow-scrolling:touch!important}
+html body main #viPublicWrap .ve-tabs-track{display:flex!important;gap:6px!important;overflow-x:auto!important;scrollbar-width:none!important;flex:1!important;min-width:0!important;scroll-behavior:smooth!important;-webkit-overflow-scrolling:touch!important;cursor:grab!important;touch-action:pan-x!important;user-select:none!important}
+html body main #viPublicWrap .ve-tabs-track:active{cursor:grabbing!important}
 html body main #viPublicWrap .ve-tabs-track::-webkit-scrollbar{display:none!important}
-html body main #viPublicWrap .ve-tab{flex:none!important;min-height:36px!important;padding:6px 14px!important;border-radius:999px!important;border:1px solid var(--ve-rose-200)!important;background:var(--card)!important;color:var(--text)!important;font-size:.75rem!important;font-weight:600!important;white-space:nowrap!important;cursor:pointer!important;transition:background-color .2s ease,color .2s ease,transform .2s ease!important}
+html body main #viPublicWrap .ve-tab{flex:none!important;min-height:28px!important;padding:4px 12px!important;border-radius:8px!important;border:1px solid var(--ve-rose-200)!important;background:#f7f3f4!important;color:#4b5563!important;font-size:.75rem!important;font-weight:500!important;white-space:nowrap!important;cursor:pointer!important;transition:background-color .2s ease,color .2s ease,transform .2s ease!important}
 html body main #viPublicWrap .ve-tab:hover{background:var(--ve-wine-50)!important;color:var(--ve-wine-700)!important}
-html body main #viPublicWrap .ve-tab.active-pill{background:var(--ve-wine-600)!important;color:#fff!important;border-color:var(--ve-wine-600)!important;box-shadow:0 1px 2px rgba(0,0,0,.15)!important}
+html body main #viPublicWrap .ve-tab.active-pill{background:var(--ve-wine-600)!important;color:#fff!important;border-color:var(--ve-wine-600)!important;box-shadow:0 1px 2px rgba(0,0,0,.15)!important;font-weight:600!important}
 html body main #viPublicWrap .ve-tab-arrow{flex:none!important;width:32px!important;height:32px!important;min-width:32px!important;border-radius:999px!important;border:1px solid var(--ve-rose-200)!important;background:var(--card)!important;color:var(--muted)!important;display:grid!important;place-items:center!important;cursor:pointer!important}
 html body main #viPublicWrap .ve-tab-arrow:hover{color:var(--ve-wine-700)!important;background:var(--ve-wine-50)!important}
 html body main #viPublicWrap .ve-tab-arrow svg{width:16px!important;height:16px!important}
@@ -4815,13 +4822,14 @@ html body main #viPublicWrap .vi-filter-panel .vi-fields{display:grid!important;
 @media(max-width:640px){html body main #viPublicWrap .vi-filter-panel .vi-fields{grid-template-columns:minmax(0,1fr)!important}}
 html body main #viPublicWrap .vi-filter-panel .vi-field{min-width:0!important}
 html body main #viPublicWrap .vi-filter-panel .vi-field label{font-size:.68rem!important;font-weight:700!important;letter-spacing:.04em!important;text-transform:uppercase!important;color:var(--muted)!important;display:block!important;margin-bottom:6px!important}
-html body main #viPublicWrap .vi-filter-panel .vi-field select{width:100%!important;min-width:0!important;min-height:44px!important;border-radius:12px!important;border:1px solid var(--ve-rose-200)!important;background:var(--card)!important;color:var(--text)!important;font-size:.8rem!important;padding:8px 12px!important;text-overflow:ellipsis!important}
+html body main #viPublicWrap .vi-filter-panel .vi-field select{width:100%!important;min-width:0!important;min-height:40px!important;border-radius:12px!important;border:1px solid var(--ve-rose-200)!important;background:var(--card)!important;color:var(--text)!important;font-size:.75rem!important;padding:8px 12px!important;text-overflow:ellipsis!important}
 /* Búsqueda + categorías: la base ya las mueve a .ve-filter-search. */
 html body main #viPublicWrap .ve-filter-search{grid-column:1/-1!important;display:flex!important;gap:12px!important;align-items:center!important;flex-wrap:wrap!important}
 html body main #viPublicWrap .ve-filter-search .search-wrap{flex:1 1 220px!important;min-width:0!important}
 html body main #viPublicWrap .ve-filter-search #searchInput{width:100%!important;min-width:0!important;min-height:44px!important;border-radius:12px!important;border:1px solid var(--ve-rose-200)!important;background:var(--card)!important;color:var(--text)!important;font-size:.85rem!important;padding:8px 12px 8px 36px!important}
 html body main #viPublicWrap .ve-cats-wrap{display:flex!important;align-items:center!important;gap:8px!important;flex:1 1 280px!important;min-width:0!important}
-html body main #viPublicWrap .ve-cats-track{display:flex!important;gap:6px!important;overflow-x:auto!important;scrollbar-width:none!important;flex:1!important;min-width:0!important;scroll-behavior:smooth!important}
+html body main #viPublicWrap .ve-cats-track{display:flex!important;gap:6px!important;overflow-x:auto!important;scrollbar-width:none!important;flex:1!important;min-width:0!important;scroll-behavior:smooth!important;cursor:grab!important;touch-action:pan-x!important;user-select:none!important}
+html body main #viPublicWrap .ve-cats-track:active{cursor:grabbing!important}
 html body main #viPublicWrap .ve-cats-track::-webkit-scrollbar{display:none!important}
 html body main #viPublicWrap .ve-cats-track .chip{flex:none!important}
 html body main #viPublicWrap .ve-cat-arrow{flex:none!important;width:32px!important;height:32px!important;min-width:32px!important;border-radius:999px!important;border:1px solid var(--ve-rose-200)!important;background:var(--card)!important;color:var(--muted)!important;display:grid!important;place-items:center!important;cursor:pointer!important}
@@ -4889,23 +4897,26 @@ html body main #catalogGrid .product-card .desc{margin:0!important;font-size:.8r
 html body main #catalogGrid .product-card .meta{display:flex!important;align-items:center!important;gap:8px!important;font-size:.72rem!important;color:var(--muted)!important;flex-wrap:wrap!important}
 html body main #catalogGrid .product-card .meta .ve-local-only{color:var(--ve-wine-700)!important;font-weight:700!important;display:inline-flex!important;align-items:center!important;gap:4px!important}
 html body main #catalogGrid .product-card .meta .ve-local-only::before{content:""!important;width:6px!important;height:6px!important;border-radius:999px!important;background:var(--ve-wine-600)!important}
-/* Fila Me gusta + Guardar */
-html body main #catalogGrid .product-card .ve-card-social{display:flex!important;align-items:center!important;gap:16px!important;font-size:.75rem!important;color:var(--muted)!important}
+/* Fila Me gusta + Guardar (diseño: mt-2.5 pt-2 border-t border-gray-100) */
+html body main #catalogGrid .product-card .ve-card-social{display:flex!important;align-items:center!important;gap:16px!important;font-size:.75rem!important;color:var(--muted)!important;margin-top:4px!important;padding-top:8px!important;border-top:1px solid #f3f4f6!important}
 html body main #catalogGrid .product-card .ve-card-social button{display:inline-flex!important;align-items:center!important;gap:5px!important;background:none!important;border:0!important;color:var(--muted)!important;font-size:.75rem!important;font-weight:600!important;cursor:pointer!important;padding:4px 0!important}
 html body main #catalogGrid .product-card .ve-card-social button svg{width:15px!important;height:15px!important}
 html body main #catalogGrid .product-card .ve-card-social button:hover{color:var(--ve-wine-700)!important}
 html body main #catalogGrid .product-card .ve-card-social button.is-saved{color:var(--ve-wine-700)!important}
-/* Fila Ver + Añadir / Reservar */
-html body main #catalogGrid .product-card .qty-row{display:flex!important;gap:8px!important;align-items:center!important;margin-top:auto!important}
-html body main #catalogGrid .product-card .qty-row .ve-view-btn{flex:none!important;min-height:44px!important;border-radius:12px!important;background:var(--ve-wine-50)!important;color:var(--ve-wine-700)!important;border:1px solid var(--ve-wine-200)!important;font-size:.78rem!important;font-weight:600!important;padding:8px 14px!important;cursor:pointer!important}
-html body main #catalogGrid .product-card .qty-row .ve-view-btn:hover{background:var(--ve-wine-100)!important}
-html body main #catalogGrid .product-card .qty-row .btn{flex:1!important;min-height:44px!important;border-radius:12px!important;background:var(--ve-wine-600)!important;color:#fff!important;border:1px solid var(--ve-wine-600)!important;font-size:.8rem!important;font-weight:700!important;padding:8px 14px!important;cursor:pointer!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important}
+/* Fila Ver + Añadir / Reservar (diseño: pt-3 border-t border-gray-100; "Ver"
+   es bg-rosewood-50 + text-gray-700 sin borde; "Añadir/Reservar" es vino sin
+   borde; ambos rounded-xl, py-2, text-xs, ~36 px de alto). */
+html body main #catalogGrid .product-card .qty-row{display:flex!important;gap:8px!important;align-items:center!important;margin-top:auto!important;padding-top:12px!important;border-top:1px solid #f3f4f6!important}
+html body main #catalogGrid .product-card .qty-row .ve-view-btn{flex:none!important;min-height:36px!important;border-radius:12px!important;background:#f7f3f4!important;color:#374151!important;border:0!important;font-size:.75rem!important;font-weight:600!important;padding:8px 12px!important;cursor:pointer!important}
+html body main #catalogGrid .product-card .qty-row .ve-view-btn:hover{background:#f1e8ea!important}
+html body main #catalogGrid .product-card .qty-row .btn{flex:1!important;min-height:36px!important;border-radius:12px!important;background:var(--ve-wine-600)!important;color:#fff!important;border:0!important;font-size:.75rem!important;font-weight:700!important;padding:8px 12px!important;cursor:pointer!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important}
 html body main #catalogGrid .product-card .qty-row .btn:hover{background:var(--ve-wine-700)!important}
 html body main #catalogGrid .product-card .qty-row .btn:disabled{opacity:.55!important;cursor:not-allowed!important}
 html body main #catalogGrid .product-card .qty-control{display:none!important}
-/* Selector de duración en tarjetas de servicio (30/60/90) */
+/* Selector de duración en tarjetas de servicio (diseño: px-2.5 py-1 rounded-lg
+   text-[11px] bg-rosewood-50 text-gray-700 border border-rosewood-200). */
 html body main #catalogGrid .ve-duration-row{display:flex!important;gap:6px!important}
-html body main #catalogGrid .ve-duration-row button{flex:1!important;min-height:36px!important;border-radius:10px!important;border:1px solid var(--ve-rose-200)!important;background:var(--card)!important;color:var(--text)!important;font-size:.75rem!important;font-weight:600!important;cursor:pointer!important}
+html body main #catalogGrid .ve-duration-row button{flex:1!important;min-height:28px!important;border-radius:8px!important;border:1px solid var(--ve-rose-200)!important;background:#f7f3f4!important;color:#374151!important;font-size:.68rem!important;font-weight:600!important;padding:4px 10px!important;cursor:pointer!important}
 html body main #catalogGrid .ve-duration-row button.active{background:var(--ve-wine-600)!important;color:#fff!important;border-color:var(--ve-wine-600)!important}
 html body main #catalogGrid .ve-service-status{display:flex!important;align-items:center!important;justify-content:space-between!important;font-size:.72rem!important;color:var(--muted)!important}
 html body main #catalogGrid .ve-service-status .ve-available{color:var(--ve-wine-700)!important;font-weight:700!important;display:inline-flex!important;align-items:center!important;gap:5px!important}
@@ -15144,6 +15155,8 @@ async function loadTripDestinations(root){
     clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01" stroke-linecap="round"/></svg>',
     pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17.657 16.657 13.414 20.9a2 2 0 0 1-2.827 0l-4.244-4.243a8 8 0 1 1 11.314 0Z" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="11" r="3"/></svg>',
+    bookmark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" stroke-linejoin="round"/></svg>',
+    receipt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h14a1 1 0 0 1 1 1v16l-2-1.5L16 20l-2-1.5L12 20l-2-1.5L8 20l-2-1.5L4 20V4a1 1 0 0 1 1-1z" stroke-linejoin="round"/><path d="M9 8h6M9 12h6" stroke-linecap="round"/></svg>',
     dots:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>'
   };
   var NAV_LINKS=[
@@ -15180,11 +15193,11 @@ async function loadTripDestinations(root){
       if(tries<20)setTimeout(setup,200);
       return;
     }
-    /* --- Dock de utilidades: agrupa TODOS los botones de acción del encabezado.
-       El sitio tiene 6 (tema, radar, favoritos, notificaciones, admin, mis
-       pedidos); el diseño muestra 4, pero los 6 son funcionales y no se pueden
-       quitar. Van todos en la misma píldora para que el encabezado quede limpio. */
-    var DOCK_IDS=['themeBtn','vibraLocateBtn','vibraFavoritesBtn','notificationsBtn','adminBtn','myOrdersBtn'];
+    /* --- Dock de utilidades: SOLO los 4 iconos del diseño, en su orden
+       (tema, ubicación, notificaciones, admin). El diseño no trae Favoritos ni
+       Mis reservaciones en el encabezado; esos dos siguen funcionales desde el
+       menú desplegable de la hamburguesa (ver abajo), no se eliminan. */
+    var DOCK_IDS=['themeBtn','vibraLocateBtn','notificationsBtn','adminBtn'];
     function ensureDockButtons(){
       var dock=document.querySelector('.ve-utility-dock');
       if(!dock)return;
@@ -15248,6 +15261,31 @@ async function loadTripDestinations(root){
       var sep=document.createElement('div');
       sep.className='ve-nav-sep';
       menu.appendChild(sep);
+      /* Favoritos y Mis reservaciones: no van en el dock del diseño, pero son
+         funcionales y viven aquí, en el desplegable. */
+      var favBtn=document.createElement('button');
+      favBtn.type='button';
+      favBtn.className='ve-nav-link';
+      favBtn.setAttribute('role','menuitem');
+      favBtn.innerHTML=ICONS.bookmark+'<span></span>';
+      favBtn.querySelector('span').textContent='Favoritos';
+      favBtn.addEventListener('click',function(){
+        closeMenu();
+        if(typeof window.v12OpenFavorites==='function')window.v12OpenFavorites();
+        else{var b=document.getElementById('vibraFavoritesBtn');if(b)b.click();}
+      });
+      menu.appendChild(favBtn);
+      var ordBtn=document.createElement('button');
+      ordBtn.type='button';
+      ordBtn.className='ve-nav-link';
+      ordBtn.setAttribute('role','menuitem');
+      ordBtn.innerHTML=ICONS.receipt+'<span></span>';
+      ordBtn.querySelector('span').textContent='Mis reservaciones';
+      ordBtn.addEventListener('click',function(){
+        closeMenu();
+        var b=document.getElementById('myOrdersBtn');if(b)b.click();
+      });
+      menu.appendChild(ordBtn);
       var more=document.createElement('button');
       more.type='button';
       more.className='ve-nav-link';
@@ -15428,7 +15466,31 @@ async function loadTripDestinations(root){
     right:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>'
   };
-  /* --- Corrección preexistente: openRateBusinessModal vive en otro IIFE --- */
+  /* --- Deslizar (drag-to-scroll) como el diseño: el usuario arrastra el
+     carrusel con el mouse o el dedo para desplazarlo, además de las flechas.
+     Un clic simple (sin arrastre) sigue activando la pestaña/categoría. --- */
+  function makeDragScroll(track){
+    if(!track||track.dataset.veDrag==='1')return;
+    track.dataset.veDrag='1';
+    var down=false,startX=0,startLeft=0,moved=false;
+    track.addEventListener('pointerdown',function(e){
+      down=true;moved=false;startX=e.clientX;startLeft=track.scrollLeft;
+      track.setPointerCapture&&track.setPointerCapture(e.pointerId);
+    });
+    track.addEventListener('pointermove',function(e){
+      if(!down)return;
+      var dx=e.clientX-startX;
+      if(Math.abs(dx)>6)moved=true;
+      track.scrollLeft=startLeft-dx;
+    });
+    function endDrag(){down=false;}
+    track.addEventListener('pointerup',endDrag);
+    track.addEventListener('pointercancel',endDrag);
+    /* Si hubo arrastre, no disparar el clic de la pestaña/categoría. */
+    track.addEventListener('click',function(e){
+      if(moved){e.preventDefault();e.stopPropagation();moved=false;}
+    },true);
+  }
   function exposeRate(){
     try{
       if(typeof window.openRateBusinessModal!=='function'&&typeof openRateBusinessModal==='function'){
@@ -15534,6 +15596,7 @@ async function loadTripDestinations(root){
     next.innerHTML=ICONS.right;
     prev.addEventListener('click',function(){track.scrollBy({left:-220,behavior:'smooth'});});
     next.addEventListener('click',function(){track.scrollBy({left:220,behavior:'smooth'});});
+    makeDragScroll(track);
     tabsWrap.appendChild(prev);tabsWrap.appendChild(track);tabsWrap.appendChild(next);
     head.after(tabsWrap);
     /* Flechas al carrusel de categorías (la base ya las mueve al panel). */
@@ -15554,6 +15617,7 @@ async function loadTripDestinations(root){
       ctrack.appendChild(cats);
       cprev.addEventListener('click',function(){ctrack.scrollBy({left:-220,behavior:'smooth'});});
       cnext.addEventListener('click',function(){ctrack.scrollBy({left:220,behavior:'smooth'});});
+      makeDragScroll(ctrack);
       catsWrap.appendChild(cprev);catsWrap.appendChild(ctrack);catsWrap.appendChild(cnext);
       /* Centrar la píldora activa de categorías al pintar. */
       var obs=new MutationObserver(function(){
