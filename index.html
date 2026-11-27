@@ -4740,14 +4740,14 @@ html body #foodDeliveryPlanner #foodPublicMap .ve-map-locate{position:absolute!i
 html body #foodDeliveryPlanner #foodPublicMap .ve-map-locate:hover{background:var(--ve-wine-50)!important}
 html body #foodDeliveryPlanner #foodPublicMap .ve-map-locate svg{width:18px!important;height:18px!important}
 /* Botón superior del mapa: pantalla completa */
-html body #foodDeliveryPlanner #foodPublicMap .ve-map-topbtn{position:absolute!important;z-index:500!important;top:10px!important;display:inline-flex!important;align-items:center!important;gap:6px!important;min-height:32px!important;border-radius:999px!important;background:#fff!important;border:1px solid var(--ve-rose-200)!important;box-shadow:0 1px 4px rgba(0,0,0,.12)!important;color:var(--text)!important;font-size:.72rem!important;font-weight:600!important;padding:4px 12px!important;cursor:pointer!important}
+html body #foodDeliveryPlanner #foodPublicMap .ve-map-topbtn{position:absolute!important;z-index:500!important;top:10px!important;display:inline-flex!important;align-items:center!important;gap:6px!important;min-height:32px!important;border-radius:999px!important;background:#fff!important;border:1px solid var(--ve-rose-200)!important;box-shadow:0 1px 4px rgba(0,0,0,.12)!important;color:var(--text)!important;font-size:.72rem!important;font-weight:600!important;padding:4px 12px!important;cursor:pointer!important;white-space:nowrap!important}
 html body #foodDeliveryPlanner #foodPublicMap .ve-map-topbtn:hover{background:var(--ve-wine-50)!important;color:var(--ve-wine-700)!important}
 html body #foodDeliveryPlanner #foodPublicMap .ve-map-topbtn svg{width:14px!important;height:14px!important}
 html body #foodDeliveryPlanner #foodPublicMap .ve-map-fullscreen{right:10px!important}
 /* Control de capas Leaflet existente: se reutiliza como el botón "Capas" del
    diseño. Se reposiciona a la izquierda del botón de pantalla completa y su
    resumen se estila como píldora blanca. Al abrirlo muestra los estilos de mapa. */
-html body #foodDeliveryPlanner #foodPublicMap .vibra-public-layers{position:absolute!important;top:10px!important;right:132px!important;z-index:500!important;min-width:0!important;background:#fff!important;border:1px solid var(--ve-rose-200)!important;border-radius:999px!important;box-shadow:0 1px 4px rgba(0,0,0,.12)!important;overflow:visible!important}
+html body #foodDeliveryPlanner #foodPublicMap .vibra-public-layers{position:absolute!important;top:10px!important;right:150px!important;z-index:500!important;min-width:0!important;background:#fff!important;border:1px solid var(--ve-rose-200)!important;border-radius:999px!important;box-shadow:0 1px 4px rgba(0,0,0,.12)!important;overflow:visible!important}
 html body #foodDeliveryPlanner #foodPublicMap .vibra-public-layers summary{display:flex!important;align-items:center!important;gap:6px!important;min-height:32px!important;padding:4px 12px!important;list-style:none!important;cursor:pointer!important;color:var(--text)!important;font-size:.72rem!important;font-weight:600!important;border-radius:999px!important}
 html body #foodDeliveryPlanner #foodPublicMap .vibra-public-layers summary::-webkit-details-marker{display:none!important}
 html body #foodDeliveryPlanner #foodPublicMap .vibra-public-layers summary:hover{background:var(--ve-wine-50)!important;color:var(--ve-wine-700)!important}
@@ -4792,9 +4792,12 @@ html body main #viPublicWrap .ve-tab-arrow{flex:none!important;width:32px!import
 html body main #viPublicWrap .ve-tab-arrow:hover{color:var(--ve-wine-700)!important;background:var(--ve-wine-50)!important}
 html body main #viPublicWrap .ve-tab-arrow svg{width:16px!important;height:16px!important}
 /* Selectores Estado / Municipio / Tipo: la base ya los tiene en .vi-field
-   dentro de .vi-filter-panel. Aquí se ponen en 3 columnas. */
-html body main #viPublicWrap .vi-filter-panel{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
-@media(max-width:640px){html body main #viPublicWrap .vi-filter-panel{grid-template-columns:minmax(0,1fr)!important}}
+   dentro de .vi-fields (NO en .vi-filter-panel, que es solo el contenedor).
+   .vi-fields es la cuadrícula de 3 columnas. */
+html body main #viPublicWrap .vi-filter-panel{display:block!important}
+html body main #viPublicWrap .vi-filter-header{display:none!important}
+html body main #viPublicWrap .vi-filter-panel .vi-fields{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+@media(max-width:640px){html body main #viPublicWrap .vi-filter-panel .vi-fields{grid-template-columns:minmax(0,1fr)!important}}
 html body main #viPublicWrap .vi-filter-panel .vi-field{min-width:0!important}
 html body main #viPublicWrap .vi-filter-panel .vi-field label{font-size:.68rem!important;font-weight:700!important;letter-spacing:.04em!important;text-transform:uppercase!important;color:var(--muted)!important;display:block!important;margin-bottom:6px!important}
 html body main #viPublicWrap .vi-filter-panel .vi-field select{width:100%!important;min-height:44px!important;border-radius:12px!important;border:1px solid var(--ve-rose-200)!important;background:var(--card)!important;color:var(--text)!important;font-size:.8rem!important;padding:8px 12px!important}
@@ -4810,7 +4813,10 @@ html body main #viPublicWrap .ve-cat-arrow{flex:none!important;width:32px!import
 html body main #viPublicWrap .ve-cat-arrow:hover{color:var(--ve-wine-700)!important;background:var(--ve-wine-50)!important}
 html body main #viPublicWrap .ve-cat-arrow svg{width:16px!important;height:16px!important}
 /* ---------- Reputación: plana, 2x2 ---------- */
-html body main #v15Experience{grid-column:2!important;background:var(--card)!important;border:1px solid var(--ve-rose-200)!important;border-radius:16px!important;box-shadow:0 1px 2px rgba(0,0,0,.04)!important;padding:16px 20px!important;margin:0!important}
+/* display:block anula la cuadrícula interna de la base (1.18fr + 430px mínimo)
+   que desbordaba la columna de 4fr y se solapaba con los filtros. Los hijos
+   (copy, valoración, acciones 2x2) se apilan en vertical. */
+html body main #v15Experience{display:block!important;grid-template-columns:none!important;grid-column:2!important;background:var(--card)!important;border:1px solid var(--ve-rose-200)!important;border-radius:16px!important;box-shadow:0 1px 2px rgba(0,0,0,.04)!important;padding:16px 20px!important;margin:0!important;min-width:0!important;overflow:hidden!important}
 html body main #v15Experience .ve-reputation-copy h3{margin:0!important;font-size:1rem!important;font-weight:800!important;color:var(--text)!important}
 html body main #v15Experience .ve-reputation-copy p{margin:2px 0 12px!important;font-size:.75rem!important;color:var(--muted)!important;line-height:1.5!important}
 html body main #v15Experience .v15-rating-summary,html body main #v15Experience .ve-reputation-rating{display:flex!important;align-items:center!important;gap:10px!important;background:var(--ve-wine-50)!important;border:1px solid var(--ve-rose-200)!important;border-radius:12px!important;padding:12px 14px!important;margin-bottom:12px!important}
@@ -15651,6 +15657,19 @@ async function loadTripDestinations(root){
       var robs=new MutationObserver(function(){flattenReputation();});
       robs.observe(rep,{childList:true,subtree:true});
     }
+    /* renderPublic() re-escribe #viPublicWrap.innerHTML (borra el título y las
+       pestañas) cada vez que se repinta el catálogo. Observador PERSISTENTE:
+       re-añadir título y pestañas tras cada repintado. La guarda de
+       ensureFiltersCard (retorna si ya existe .ve-filters-head) evita bucles. */
+    var wrap2=document.getElementById('viPublicWrap');
+    if(wrap2&&!wrap2._veWrapObs){
+      wrap2._veWrapObs=true;
+      var wobs=new MutationObserver(function(){
+        ensureHomeRow();
+        ensureFiltersCard();
+      });
+      wobs.observe(wrap2,{childList:true});
+    }
     if(tries<25)setTimeout(setup,400);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setup();});
@@ -15799,8 +15818,16 @@ async function loadTripDestinations(root){
         meta2.appendChild(lo);
       }
     }
-    /* Selector de duración en tarjetas de servicio (30/60/90). */
-    if(card.classList.contains('vibra-service-card')||card.querySelector('[data-res-options="duration"]')){
+    /* Selector de duración en tarjetas de servicio (30/60/90).
+       Un servicio es: .vibra-service-card, o tiene selector de duración en el
+       modal de reserva, o tiene botón "Reservar" (los servicios independientes
+       se pintan como .product-card con botón Reservar, sin .qty-row). */
+    var isService=card.classList.contains('vibra-service-card')
+      ||card.querySelector('[data-res-options="duration"]')
+      ||Array.prototype.some.call(card.querySelectorAll('button'),function(b){
+          return (b.textContent||'').trim().toLowerCase().indexOf('reservar')===0;
+        });
+    if(isService){
       if(!card.querySelector('.ve-duration-row')){
         var dur=document.createElement('div');
         dur.className='ve-duration-row';
@@ -15823,8 +15850,12 @@ async function loadTripDestinations(root){
         var st=document.createElement('div');
         st.className='ve-service-status';
         st.innerHTML='<span class="ve-available">Disponible hoy</span><span>Atención con cita</span>';
+        /* Sin .qty-row (servicios independientes), va tras la fila de duración. */
         var q=card.querySelector('.qty-row');
+        var drow=card.querySelector('.ve-duration-row');
         if(q)q.before(st);
+        else if(drow)drow.after(st);
+        else if(card.querySelector('.product-body'))card.querySelector('.product-body').appendChild(st);
       }
     }
   }
