@@ -5162,6 +5162,40 @@ html body .topbar .header #vibraFavoritesBtn,
 html body .topbar .header #myOrdersBtn{display:none!important}
 
 </style>
+<style id="ve-rediseno-fase7">
+/* NUEVO (rediseño integral Fase 7 / Corrección 6): apartados solo si existen
+   en admin, fila de búsqueda y chips en una sola fila, y orden de botones
+   flotantes exacto del code.html. Selectores html body ... con !important,
+   como en las fases anteriores: el CSS del sitio usa !important de forma
+   generalizada y sin él las reglas nuevas pierden. */
+/* A. Fila de búsqueda + chips en UNA sola fila, como el code.html: la búsqueda
+   a la izquierda, la píldora fija "Todos", y el resto de categorías en un
+   carrusel horizontal con arrastre (sin envolver en varias filas). Corrige la
+   regla de la Fase 6 (#categoryChips con flex-wrap:wrap), que apilaba los
+   chips en una columna estrecha junto a la búsqueda. */
+html body main #viPublicWrap .ve-filter-search{flex-wrap:nowrap!important}
+html body main #viPublicWrap #categoryChips{flex-wrap:nowrap!important}
+html body main #viPublicWrap .ve-cats-track{overflow-x:auto!important}
+/* La píldora fija "Todos" fuera del carrusel, como el code.html (el JS de la
+   Fase 7 mueve ahí el chip "Todos"; conserva sus clases y su handler). */
+html body main #viPublicWrap #veTodosFixed{flex:none!important;display:flex!important;align-items:center!important}
+html body main #viPublicWrap #veTodosFixed .chip{flex:none!important}
+/* B. Tarjetas ocultas por la pestaña "Novedades" (solo productos nuevos). */
+html body main #catalogGrid [data-ve7-hidden]{display:none!important}
+/* C. Estrella de Favorito en tarjetas de servicio: mismo tamaño y aspecto que
+   el Guardar flotante, en fila dentro de .ve-media-actions. La regla base la
+   pone absoluta (top 12px, right 12px), lo que la sacaba de la fila; aquí se
+   devuelve al flujo, como ya hace la Fase 5 para productos. */
+html body main #catalogGrid .vibra-service-card .ve-media-actions .ve-card-favorite{position:static!important;inset:auto!important;margin:0!important;width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;border-radius:999px!important;background:rgba(255,255,255,.92)!important;border:1px solid rgba(0,0,0,.06)!important;box-shadow:0 1px 3px rgba(0,0,0,.15)!important;color:var(--muted)!important;display:grid!important;place-items:center!important;cursor:pointer!important;padding:0!important}
+html body main #catalogGrid .vibra-service-card .ve-media-actions .ve-card-favorite svg{width:16px!important;height:16px!important}
+html body main #catalogGrid .vibra-service-card .ve-media-actions .ve-card-favorite.active{color:var(--ve-wine-600)!important}
+html body main #catalogGrid .vibra-service-card .ve-media-actions .ve-card-favorite.active svg{fill:currentColor!important}
+/* D. Refuerzo: la estrella de producto dentro de .ve-media-actions siempre en
+   fila (el orden visual debe ser el del DOM: producto [estrella, marcador],
+   servicio [marcador, estrella]). */
+html body main #catalogGrid .product-card .ve-media-actions .ve-card-favorite{position:static!important;inset:auto!important;margin:0!important}
+
+</style>
 </head>
 <body>
 <div class="topbar"><div class="container header">
@@ -16241,6 +16275,324 @@ async function loadTripDestinations(root){
       new MutationObserver(function(){guardDock();}).observe(header,{childList:true,subtree:true});
     }
     if(tries<25)setTimeout(setup,400);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setup();});
+  else setup();
+})();
+
+</script>
+<script>
+/* NUEVO (rediseño integral Fase 7 / Corrección 6).
+   (A) Apartados solo si existen: las pestañas del catálogo (Categorías, Por
+   tiempo, Servicios especiales, Novedades, Ofertas y combos, Populares,
+   Valorados) se crearon desde el diseño, pero su contenido vive en admin.
+   Regla de Anahi: si un apartado no fue creado desde admin, no se coloca.
+   Cada pestaña se muestra solo cuando su contenido existe en los datos vivos
+   (ofertas activas, servicios publicados, productos nuevos, likes, opiniones)
+   y se vuelve a evaluar en cada repintado del catálogo, porque los datos
+   llegan de Supabase después de pintar. Si la pestaña activa desaparece, se
+   vuelve a "Categorías". "Novedades" además filtra de verdad: solo muestra
+   los productos nuevos (creados en los últimos 30 días o marcados como
+   nuevos), no el catálogo invertido.
+   (B) Fila de filtros: búsqueda + "Todos" fijo + resto de categorías en un
+   carrusel de una sola fila con arrastre, como el code.html. La Fase 6 dejó
+   #categoryChips con flex-wrap:wrap y los chips se apilaban en una columna
+   estrecha junto a la búsqueda. El chip "Todos" se mueve fuera del carrusel
+   a una posición fija (conserva data-cat, así el handler global del documento
+   lo sigue atendiendo) y se re-coloca en cada repintado de categorías.
+   También se corrige el placeholder a "Buscar productos o terapeutas...".
+   (C) Orden de botones flotantes según el code.html: producto
+   [estrella, marcador], servicio [marcador, estrella]. El orden se refuerza
+   en cada pasada (no solo al crear el botón), porque cualquier script que
+   re-inserte la estrella la mueve al final. Las tarjetas de servicio no
+   tenían estrella: se añade una funcional con el mismo backend que el visor
+   (RPC vibra_service_feedback, acción 'favorite'/'read' sobre el mismo
+   supabaseClient global); sin Supabase queda inactiva y al pulsarla avisa
+   igual que la píldora "Me gusta" del servicio. */
+(function(){
+  'use strict';
+  var STAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" stroke-linejoin="round"/></svg>';
+  var NEW_DAYS=30;
+  var lastVe7Tab=null;
+  var lastFallback=0;
+  /* ---------- utilidades ---------- */
+  function gridCards(){
+    return Array.prototype.slice.call(document.querySelectorAll('#catalogGrid .product-card, #catalogGrid .vibra-service-card'));
+  }
+  function cardId(card){
+    var v=card.querySelector('[data-view-product]');
+    if(v)return v.getAttribute('data-view-product');
+    var b=card.querySelector('[data-vibra-book]');
+    if(b)return b.getAttribute('data-vibra-book');
+    var inc=card.querySelector('[data-inc]');
+    if(inc)return inc.getAttribute('data-inc');
+    var dec=card.querySelector('[data-dec]');
+    if(dec)return dec.getAttribute('data-dec');
+    return null;
+  }
+  function isServiceCard(card){
+    if(card.classList.contains('vibra-service-card'))return true;
+    if(card.querySelector('.ve-service-like'))return true;
+    var view=card.querySelector('[data-ve-view]');
+    if(view&&(view.textContent||'').trim()==='Ver servicio')return true;
+    return false;
+  }
+  function cardLikes(card){
+    var s=card.querySelector('.v12-social-btn.like span')||card.querySelector('.ve-service-like span');
+    if(!s)return 0;
+    var n=parseInt((s.textContent||'').replace(/[^0-9]/g,''),10);
+    return isNaN(n)?0:n;
+  }
+  function activeTabKey(){
+    var b=document.querySelector('#viPublicWrap .ve-tab.active-pill');
+    return b?b.dataset.veTab:null;
+  }
+  /* ---------- (A) puertas de cada apartado ---------- */
+  function offerActive(o,now){
+    if(!o)return false;
+    var okStart=!o.starts_at||new Date(o.starts_at).getTime()<=now;
+    var okEnd=!o.ends_at||new Date(o.ends_at).getTime()>now;
+    return okStart&&okEnd;
+  }
+  function hasActiveOffers(){
+    try{
+      var offers=(typeof foodOffers!=='undefined'&&Array.isArray(foodOffers))?foodOffers:[];
+      var off=(typeof offerClockOffset==='number')?offerClockOffset:0;
+      var now=Date.now()+off;
+      return offers.some(function(o){
+        if(!o)return false;
+        var ids=o.product_ids||o.productIds||[];
+        return ids.length>0&&offerActive(o,now);
+      });
+    }catch(e){return false;}
+  }
+  function hasServices(){
+    try{
+      var src=document.querySelectorAll('#v9Professionals article[data-p], #v9Professionals article.v9site');
+      if(src.length>0)return true;
+    }catch(e){}
+    return gridCards().some(function(c){
+      return c.classList.contains('vibra-service-card')||/masaje|servicio/i.test(c.textContent||'');
+    });
+  }
+  function isNewProduct(p){
+    if(!p)return false;
+    if(p.is_new===true||p.isNew===true||p.nuevo===true||p.featured===true)return true;
+    var c=p.created_at||p.createdAt||null;
+    if(!c)return false;
+    var t=new Date(c).getTime();
+    if(isNaN(t))return false;
+    var now=Date.now();
+    return t<=now+86400000&&(now-t)<=NEW_DAYS*86400000;
+  }
+  function productById(id){
+    try{
+      if(typeof state==='undefined'||!state||!Array.isArray(state.products))return null;
+      for(var i=0;i<state.products.length;i++){
+        if(String(state.products[i].id)===String(id))return state.products[i];
+      }
+    }catch(e){}
+    return null;
+  }
+  function hasNewProducts(){
+    try{
+      if(typeof state==='undefined'||!state||!Array.isArray(state.products))return false;
+      return state.products.some(function(p){return p&&p.active!==false&&isNewProduct(p);});
+    }catch(e){return false;}
+  }
+  function tabVisible(key){
+    if(key==='categorias')return true;
+    if(key==='tiempo'||key==='ofertas')return hasActiveOffers();
+    if(key==='servicios')return hasServices();
+    if(key==='novedades')return hasNewProducts();
+    if(key==='populares')return gridCards().some(function(c){return cardLikes(c)>0;});
+    if(key==='valorados')return !!document.querySelector('#catalogGrid .v12-tag');
+    return true;
+  }
+  function updateTabs(){
+    var tabs=document.querySelectorAll('#viPublicWrap .ve-tab');
+    if(!tabs.length)return;
+    var activeHidden=false;
+    tabs.forEach(function(b){
+      var show=tabVisible(b.dataset.veTab);
+      b.style.display=show?'':'none';
+      if(!show&&b.classList.contains('active-pill'))activeHidden=true;
+    });
+    /* Si la pestaña activa dejó de existir, volver a "Categorías". */
+    if(activeHidden){
+      var now=Date.now();
+      if(now-lastFallback<300)return;
+      var cat=document.querySelector('#viPublicWrap .ve-tab[data-ve-tab="categorias"]');
+      if(cat){
+        lastFallback=now;
+        try{cat.click();}catch(e){}
+      }
+    }
+  }
+  function applyNovedades(){
+    var active=activeTabKey();
+    var cards=gridCards();
+    if(active==='novedades'){
+      var news=[];
+      cards.forEach(function(c){
+        var p=productById(cardId(c));
+        var isNew=p?isNewProduct(p):false;
+        c.toggleAttribute('data-ve7-hidden',!isNew);
+        if(isNew){
+          var t=0;
+          var raw=p.created_at||p.createdAt||null;
+          if(raw)t=new Date(raw).getTime()||0;
+          news.push({card:c,t:t});
+        }
+      });
+      news.sort(function(a,b){return b.t-a.t;});
+      news.forEach(function(n,i){n.card.style.order=String(i);});
+    }else if(lastVe7Tab==='novedades'){
+      /* Al salir de Novedades, quitar el filtro y el orden por fecha. */
+      cards.forEach(function(c){
+        c.removeAttribute('data-ve7-hidden');
+        c.style.order='';
+      });
+    }
+    lastVe7Tab=active;
+  }
+  /* ---------- (B) "Todos" fijo + placeholder ---------- */
+  function ensureTodosFixed(){
+    var search=document.querySelector('#viPublicWrap .ve-filter-search');
+    var catsWrap=document.querySelector('#viPublicWrap .ve-cats-wrap');
+    var cats=document.getElementById('categoryChips');
+    if(!search||!catsWrap||!cats)return;
+    var slot=document.getElementById('veTodosFixed');
+    if(!slot){
+      slot=document.createElement('div');
+      slot.id='veTodosFixed';
+      search.insertBefore(slot,catsWrap);
+    }
+    var todos=null;
+    Array.prototype.slice.call(cats.querySelectorAll('.chip')).forEach(function(ch){
+      var cat=ch.dataset.cat||(ch.textContent||'').trim();
+      if(cat.toLowerCase()==='todos')todos=ch;
+    });
+    if(todos&&todos.parentNode!==slot){
+      var old=slot.querySelector('.chip');
+      if(old&&old!==todos)old.remove();
+      slot.appendChild(todos);
+    }
+  }
+  function fixPlaceholder(){
+    var si=document.getElementById('searchInput');
+    if(si&&si.placeholder!=='Buscar productos o terapeutas...')si.placeholder='Buscar productos o terapeutas...';
+  }
+  /* ---------- (C) estrella de servicio + orden ---------- */
+  function supaClient(){
+    try{return (typeof supabaseClient!=='undefined')?supabaseClient:null;}
+    catch(e){return null;}
+  }
+  function refreshServiceFavorite(id,btn){
+    var client=supaClient();
+    if(!client)return;
+    client.rpc('vibra_service_feedback',{p_action:'read',p_practitioner_id:String(id),p_payload:{}}).then(function(r){
+      if(r&&r.error)return;
+      var fav=!!(r&&r.data&&r.data.favorited);
+      btn.classList.toggle('active',fav);
+      btn.setAttribute('aria-pressed',String(fav));
+    }).catch(function(){});
+  }
+  function toggleServiceFavorite(id,btn){
+    var client=supaClient();
+    if(!client){
+      if(typeof window.toast==='function')window.toast('Sin conexión a Supabase','error');
+      return;
+    }
+    btn.disabled=true;
+    client.rpc('vibra_service_feedback',{p_action:'favorite',p_practitioner_id:String(id),p_payload:{}}).then(function(r){
+      if(r&&r.error)throw r.error;
+      return refreshServiceFavorite(id,btn);
+    }).then(function(){
+      if(typeof window.toast==='function')window.toast(btn.classList.contains('active')?'Producto guardado en Favoritos.':'Producto retirado de Favoritos.','ok');
+    }).catch(function(err){
+      if(typeof window.toast==='function')window.toast((err&&err.message)||'No se pudo guardar en Favoritos.','error');
+    }).finally(function(){btn.disabled=false;});
+  }
+  function ensureServiceFavorite(card){
+    if(!card.classList.contains('vibra-service-card'))return;
+    var media=card.querySelector('.ve-media-actions');
+    if(!media)return;
+    if(media.querySelector('[data-v12-favorite], .ve-card-favorite'))return;
+    var id=cardId(card);
+    if(!id)return;
+    var b=document.createElement('button');
+    b.type='button';
+    b.className='v12-social-btn favorite ve-card-favorite ve-service-favorite';
+    b.dataset.veServiceFav=String(id);
+    b.setAttribute('aria-label','Favorito');
+    b.setAttribute('aria-pressed','false');
+    b.innerHTML=STAR;
+    b.addEventListener('click',function(ev){
+      ev.preventDefault();
+      ev.stopPropagation();
+      toggleServiceFavorite(id,b);
+    });
+    media.appendChild(b);
+    refreshServiceFavorite(id,b);
+  }
+  function enforceCardOrder(card){
+    var media=card.querySelector('.ve-media-actions');
+    if(!media)return;
+    var fav=media.querySelector('[data-v12-favorite], .ve-card-favorite');
+    var save=media.querySelector('[data-ve-save]');
+    if(!fav||!save)return;
+    if(isServiceCard(card)){
+      /* Servicio: [marcador, estrella]. */
+      if(save.nextSibling!==fav)media.insertBefore(save,fav);
+    }else{
+      /* Producto: [estrella, marcador]. */
+      if(fav.nextSibling!==save)media.appendChild(save);
+    }
+  }
+  function enhanceCards(){
+    gridCards().forEach(function(card){
+      try{ensureServiceFavorite(card);}catch(e){}
+      try{enforceCardOrder(card);}catch(e){}
+    });
+  }
+  function updateAll(){
+    try{updateTabs();}catch(e){}
+    try{applyNovedades();}catch(e){}
+    try{ensureTodosFixed();}catch(e){}
+    try{fixPlaceholder();}catch(e){}
+    enhanceCards();
+  }
+  function observeAll(){
+    var grid=document.getElementById('catalogGrid');
+    if(grid&&!grid._ve7Obs){
+      grid._ve7Obs=true;
+      new MutationObserver(function(){updateAll();}).observe(grid,{childList:true,subtree:true});
+    }
+    var wrap=document.getElementById('viPublicWrap');
+    if(wrap&&!wrap._ve7Obs){
+      wrap._ve7Obs=true;
+      new MutationObserver(function(){updateTabs();ensureTodosFixed();}).observe(wrap,{childList:true,subtree:true});
+    }
+    var cats=document.getElementById('categoryChips');
+    if(cats&&!cats._ve7Obs){
+      cats._ve7Obs=true;
+      new MutationObserver(function(){ensureTodosFixed();}).observe(cats,{childList:true});
+    }
+  }
+  /* Re-evaluar al cambiar de pestaña: el filtro de la Fase 3 corre antes
+     (su handler está en el botón) y este listener de documento corre después. */
+  document.addEventListener('click',function(e){
+    if(e.target&&e.target.closest&&e.target.closest('#viPublicWrap .ve-tab')){
+      setTimeout(function(){updateAll();},0);
+    }
+  },false);
+  var tries=0;
+  function setup(){
+    tries++;
+    try{updateAll();}catch(e){}
+    observeAll();
+    if(tries<30)setTimeout(setup,400);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setup();});
   else setup();
