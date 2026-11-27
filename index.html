@@ -10987,6 +10987,10 @@ html body #vsmGallery :is(.vsm-close,.vsm-actions button,.vsm-viewer-interact bu
   border:1px solid var(--vsm-border)!important;border-radius:999px;
   transition:background-color .16s ease,border-color .16s ease,color .16s ease;
 }
+/* NUEVO: tamaño y trazo de los SVG del visor (ver nota del Bloque 16 en patch.py) */
+#vsmGallery .vsm-close svg{width:20px!important;height:20px!important;flex:none;fill:none!important;stroke:currentColor!important;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#vsmGallery .vsm-actions button{display:inline-flex!important;align-items:center;justify-content:center;gap:6px}
+#vsmGallery .vsm-actions button svg{width:18px!important;height:18px!important;flex:none;fill:none!important;stroke:currentColor!important;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 html body #vsmGallery :is(.vsm-viewer-interact button[data-active="1"],.vibra-compact-service-tabs button[aria-pressed=true]){
   background:var(--vsm-action)!important;color:#fff!important;border-color:var(--vsm-action)!important;
 }
