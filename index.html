@@ -5059,6 +5059,53 @@ html body main #catalogGrid .product-card .product-visual img{object-fit:contain
 html body main #catalogGrid .vibra-service-card .ve-card-media :is(.vsm-view-trigger,.vibra-service-photo){height:100%!important;width:100%!important;object-fit:contain!important}
 @media(max-width:699px){html body main #catalogGrid :is(.ve-card-social button,.ve-service-actions button){min-height:44px!important}}
 
+@layer catalogoReferencia, referenciaPublica;
+
+@layer catalogoReferencia {
+ #veHomeRow{--ve-main:#881337;--ve-label:#455268;--ve-line:#e6d8dd;--ve-field:#fff;--ve-panel:#fff;--ve-soft:#faf7f8;--ve-ink:#1b1115}
+ body.dark-mode #veHomeRow{--ve-main:#a61c44;--ve-label:#e8d5db;--ve-line:#573441;--ve-field:#291b22;--ve-panel:#21161b;--ve-soft:#301c26;--ve-ink:#f3e8ec}
+ #veHomeRow{font:400 12px/1.4 Inter,system-ui,sans-serif!important;align-items:stretch!important}
+ #veHomeRow>:is(#viPublicWrap,#v15Experience){padding:20px!important;background:var(--ve-panel)!important;border:1px solid var(--ve-line)!important;align-self:stretch!important;min-height:0!important;height:auto!important;margin:0!important}
+ #viPublicWrap .ve-filters-head{display:grid!important;grid-template-columns:minmax(0,.85fr) minmax(0,1.2fr)!important;gap:12px!important;padding:0 0 14px!important;border-bottom:1px solid var(--ve-line)!important;margin:0!important}
+ #veHomeRow :is(.ve-filters-title h2,.ve-reputation-copy h3){font:700 14px/1.3 Inter,system-ui,sans-serif!important;letter-spacing:normal!important;color:var(--ve-ink)!important;display:flex!important;align-items:center!important;gap:8px!important;margin:0!important}
+ #viPublicWrap .ve-filters-title h2 svg{width:24px!important;height:24px!important;padding:5px!important;background:var(--ve-main)!important;color:white!important;border-radius:7px!important;box-sizing:border-box}
+ #veHomeRow :is(.ve-filters-title p,.ve-reputation-copy p){font:400 12px/1.45 Inter,system-ui,sans-serif!important;color:var(--ve-label)!important;margin:4px 0 0!important}
+ #viPublicWrap .ve-tabs-wrap{display:flex!important;position:relative!important;gap:8px!important;align-items:center!important;width:100%!important;margin:0!important}
+ #viPublicWrap .ve-tabs-track,#viPublicWrap #categoryChips{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-start!important;overflow-x:auto!important;scrollbar-width:none;gap:5px!important;min-width:0!important}
+ #viPublicWrap .ve-tab,#viPublicWrap #categoryChips button{flex:0 0 auto!important;width:auto!important;height:26px!important;min-height:26px!important;padding:0 10px!important;border-radius:8px!important;background:var(--ve-soft)!important;color:var(--ve-label)!important;border:1px solid var(--ve-line)!important;box-shadow:none!important;font:500 12px/1 Inter,system-ui,sans-serif!important;white-space:nowrap!important}
+ #viPublicWrap :is(.ve-tab.active-pill,#categoryChips .chip.active){background:var(--ve-main)!important;color:#fff!important;border-color:var(--ve-main)!important}
+ #viPublicWrap .ve-tab-arrow,#viPublicWrap .ve-cat-arrow{width:26px!important;height:26px!important;min-width:26px!important;min-height:26px!important;padding:4px!important;background:var(--ve-field)!important;color:var(--ve-label)!important;border:1px solid var(--ve-line)!important}
+ #viPublicWrap .ve-tab-arrow:disabled{display:none!important}
+ #viPublicWrap .vi-filter-panel{margin:0!important;padding:16px 0 0!important;display:block!important}
+ #viPublicWrap .vi-fields{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;margin:0!important;padding:0!important}
+ #viPublicWrap .vi-field label{display:block!important;font:600 11px/1.4 Inter,system-ui,sans-serif!important;text-transform:none!important;letter-spacing:normal!important;color:var(--ve-label)!important;margin:0 0 4px!important}
+ #viPublicWrap .vi-field select,#viPublicWrap #searchInput{background-color:var(--ve-field)!important;color:var(--ve-label)!important;border:1px solid var(--ve-line)!important;height:34px!important;min-height:34px!important;font:400 12px/1.4 Inter,system-ui,sans-serif!important;border-radius:12px!important;width:100%!important}
+ #viPublicWrap .ve-filter-search{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px!important;margin:20px 0 0!important;padding:0!important;border:0!important;align-items:center!important}
+ #viPublicWrap .ve-cats-wrap{display:flex!important;align-items:center!important;width:100%!important;gap:5px!important}
+ #viPublicWrap .ve-cats-track{min-width:0!important;flex:1!important;overflow:hidden!important}
+ #viPublicWrap #categoryChips{width:100%!important;max-width:100%!important;padding:3px 0!important}
+ #viPublicWrap #categoryChips .chip{border-radius:999px!important}#viPublicWrap #categoryChips .chip svg{display:none!important}
+ #viPublicWrap .ve-cats-wrap>[data-cat="Todos"]{position:static!important;flex:none!important;min-width:0!important;min-height:28px!important;height:28px!important;padding:0 12px!important;border:1px solid var(--ve-line)!important;border-radius:999px!important;background:var(--ve-soft)!important;color:var(--ve-label)!important;font:600 12px/1 Inter,system-ui,sans-serif!important}
+ #viPublicWrap .ve-cats-wrap>[data-cat="Todos"].active{background:var(--ve-main)!important;color:white!important}
+ #viPublicWrap .ve-cats-wrap>[data-cat="Todos"] svg{display:none!important}
+ #v15Experience :is(.v17-experience-inner,.v17-experience-panel,.v17-experience-toggle){padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+ #v15Experience .v17-experience-chevron{display:none!important}
+ #v15Experience .ve-reputation-rating{padding:12px!important;margin:14px 0!important;border-radius:12px!important;background:var(--ve-soft)!important}
+ #v15Experience :is(.v15-experience-actions,.v17-experience-actions){gap:8px!important}
+ #v15Experience :is(.v15-experience-actions,.v17-experience-actions) button{font:600 12px/1.2 Inter,system-ui,sans-serif!important;min-height:30px!important;height:auto!important;padding:6px 10px!important}
+ #v15Experience :is(#v15RateBusiness,#v17Rate){background:var(--ve-main)!important;color:white!important}
+ #catalogGrid[data-timed-view] #vibraServiceCatalog{display:none!important}
+ #catalogGrid .ve-card-social{display:flex!important;justify-content:space-between!important;align-items:center!important}
+ #catalogGrid .ve-card-social .like{display:inline-flex!important;visibility:visible!important;opacity:1!important;position:static!important;color:var(--read-accent)!important}
+ #catalogGrid .ve-media-actions{position:absolute!important;top:12px!important;right:12px!important;left:auto!important;display:flex!important;gap:6px!important;z-index:4!important}
+ #catalogGrid .ve-media-actions button{position:static!important;display:inline-flex!important;align-items:center;justify-content:center;width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;margin:0!important;padding:6px!important;border-radius:50%!important;background:var(--surface)!important;color:var(--muted)!important;border:1px solid var(--border)!important}
+ #catalogGrid .ve-media-actions button svg,#catalogGrid .ve-service-like svg{width:15px!important;height:15px!important;stroke:currentColor!important}
+ #catalogGrid .ve-media-actions [aria-pressed=true] svg{fill:currentColor!important}
+ #catalogGrid .ve-service-like{display:inline-flex!important;align-items:center!important;gap:5px!important;position:absolute!important;inset:auto auto 12px 12px!important;z-index:3!important;min-height:26px!important;padding:4px 10px!important;border-radius:999px!important;background:var(--surface)!important;color:var(--read-accent)!important;font:600 11px/1.2 Inter,system-ui,sans-serif!important}
+ #catalogGrid .ve-service-like span{display:inline!important}
+ @media(max-width:740px){#viPublicWrap .ve-filters-head,#viPublicWrap .ve-filter-search{grid-template-columns:minmax(0,1fr)!important}#viPublicWrap .vi-fields{grid-template-columns:minmax(0,1fr)!important}#viPublicWrap .vi-field select,#viPublicWrap #searchInput{min-height:44px!important}}
+}
+
 @layer referenciaPublica {
 
   @media(max-width:899px){#veHomeRow>:is(#v15Experience,#viPublicWrap){grid-column:1!important;max-width:100%!important;width:100%!important}}
@@ -6675,7 +6722,7 @@ async function confirmOrder(){
 /* ==============================
    EVENTS & INIT
 ============================== */
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.cat){currentCategory=b.dataset.cat;renderCategories();renderCatalog()}if(b.dataset.inc)changeQty(b.dataset.inc,1);if(b.dataset.dec)changeQty(b.dataset.dec,-1);if(b.dataset.remove){delete state.cart[b.dataset.remove];save();renderCart();renderCatalog()}if(b.dataset.closeDrawer!==undefined)closeDrawer();if(b.dataset.closeModal)closeModal(b.dataset.closeModal);if(b.dataset.copy){navigator.clipboard.writeText(b.dataset.copy).then(()=>{const n=document.getElementById('copy_'+b.dataset.copyId);n?.classList.add('show');setTimeout(()=>n?.classList.remove('show'),1600)}).catch(()=>toast('No se pudo copiar.','error'))}if(b.dataset.tab)renderAdminPane(b.dataset.tab)});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.cat){if(b.dataset.cat==='Todos')document.dispatchEvent(new Event('ve-reset-catalog'));else{document.dispatchEvent(new Event('ve-exit-timed-view'));currentCategory=b.dataset.cat;renderCategories();renderCatalog()}}if(b.dataset.inc)changeQty(b.dataset.inc,1);if(b.dataset.dec)changeQty(b.dataset.dec,-1);if(b.dataset.remove){delete state.cart[b.dataset.remove];save();renderCart();renderCatalog()}if(b.dataset.closeDrawer!==undefined)closeDrawer();if(b.dataset.closeModal)closeModal(b.dataset.closeModal);if(b.dataset.copy){navigator.clipboard.writeText(b.dataset.copy).then(()=>{const n=document.getElementById('copy_'+b.dataset.copyId);n?.classList.add('show');setTimeout(()=>n?.classList.remove('show'),1600)}).catch(()=>toast('No se pudo copiar.','error'))}if(b.dataset.tab)renderAdminPane(b.dataset.tab)});
 document.getElementById('searchInput').addEventListener('input',e=>{searchTerm=e.target.value;renderCatalog()});document.getElementById('cartBtn').onclick=openDrawer;document.getElementById('themeBtn').onclick=togglePublicTheme;document.getElementById('adminBtn').onclick=openAdmin;document.getElementById('pinSubmit').onclick=checkPin;document.getElementById('adminEmailInput').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('adminPasswordInput').focus()});document.getElementById('adminPasswordInput').addEventListener('keydown',e=>{if(e.key==='Enter')checkPin()});document.getElementById('overlay').onclick=()=>{closeDrawer();document.querySelectorAll('.modal.show').forEach(m=>closeModal(m.id))};document.getElementById('whatsappFab').onclick=()=>window.open(`https://wa.me/${state.config.whatsapp}?text=${encodeURIComponent(`Hola, quiero información de ${state.config.businessName}.`)}`,'_blank');
 applyDesign();renderHeader();renderCategories();renderCatalog();
 setTimeout(async()=>{
@@ -8656,6 +8703,7 @@ const V12I={
 };
 
 let v12View='home';
+document.addEventListener('ve-exit-timed-view',()=>{v12View='home';});
 let v12SocialStats={};
 let v12SocialReady=false;
 let v12Rating=0; 
@@ -8746,6 +8794,7 @@ function v12HomeNav(){
     // NUEVO: desplazamiento a las secciones reales, con destino de foco.
     if(id==='catalog'||id==='location'){
       if(id==='catalog'){
+        document.dispatchEvent(new Event('ve-reset-catalog'));
         v12View='home';
         host.querySelectorAll('[data-v12-view]').forEach(item=>item.classList.toggle('active',item===b));
         renderCatalog();
@@ -8770,6 +8819,7 @@ function v12ActiveOfferIds(){
 function v12ApplyView(){
   const grid=document.getElementById('catalogGrid');if(!grid)return;
   const cards=[...grid.querySelectorAll('.product-card')];
+  grid.toggleAttribute('data-timed-view',v12View==='timed');
   if(v12View==='timed'){
     const allowed=v12ActiveOfferIds();
     cards.forEach(card=>{
@@ -11704,7 +11754,7 @@ const box=q('#vsmProfileInfo');if(box){box.replaceChildren();for(const [label,va
 const social=q('#vsmProfileSocial');if(social){social.replaceChildren();const links=p?.social_links||{};for(const name of ['instagram','facebook','tiktok']){let href=links[name];if(typeof href!=='string'||!/^https:\/\//i.test(href))continue;const a=document.createElement('a');a.href=href;a.rel='noopener noreferrer';a.target='_blank';a.innerHTML='<span>'+name[0].toUpperCase()+name.slice(1)+'</span>'+'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'+(name==='instagram'?'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>':name==='facebook'?'<path d="M14 21v-8h3l.5-4H14V7c0-1 .5-1.5 1.5-1.5H18V2h-3c-3 0-5 2-5 5v2H7v4h3v8"/>':'<path d="M14 3v11a5 5 0 1 1-5-5M14 4c1 3 3 5 6 5"/>')+'</svg>';social.append(a)}}
 const like=q('#vsmLike'),fav=q('#vsmFavorite'),count=q('#vsmLikes'),msg=q('#vsmCommentStatus'),textarea=q('#vsmCommentText'),comments=q('#vsmComments');
 const feedback=async(action,payload={})=>{const client=db();if(!client)throw Error('Sin conexión a Supabase');const {data,error}=await client.rpc('vibra_service_feedback',{p_action:action,p_practitioner_id:id,p_payload:payload});if(error)throw error;return data||{}};
-const renderFeedback=async()=>{try{const result=await feedback('read');count.textContent=String(result.likes??0);like.dataset.active=result.liked?'1':'0';fav.dataset.active=result.favorited?'1':'0';like.innerHTML=V12I.heart+'<span>Me gusta</span>';fav.innerHTML=V12I.star+'<span>Favorito</span>';like.setAttribute('aria-pressed',String(!!result.liked));fav.setAttribute('aria-pressed',String(!!result.favorited));const list=q('#vsmCommentList');if(list){list.replaceChildren();for(const c of result.comments||[]){const item=document.createElement('p');item.className='vsm-comment';item.textContent=c.text||'';list.append(item)}}}catch(e){if(msg)msg.textContent='No se pudieron cargar las interacciones: '+e.message}};
+const renderFeedback=async()=>{try{const result=await feedback('read');count.textContent=String(result.likes??0);like.dataset.active=result.liked?'1':'0';fav.dataset.active=result.favorited?'1':'0';like.innerHTML=UI.heart+'<span>Me gusta</span>';fav.innerHTML=UI.star+'<span>Favorito</span>';like.setAttribute('aria-pressed',String(!!result.liked));fav.setAttribute('aria-pressed',String(!!result.favorited));const list=q('#vsmCommentList');if(list){list.replaceChildren();for(const c of result.comments||[]){const item=document.createElement('p');item.className='vsm-comment';item.textContent=c.text||'';list.append(item)}}}catch(e){if(msg)msg.textContent='No se pudieron cargar las interacciones: '+e.message}};
 for(const [button,action] of [[like,'like'],[fav,'favorite']]){button.onclick=async()=>{button.disabled=true;try{await feedback(action);await renderFeedback()}catch(e){msg.textContent=/JWT|auth|session|logged/i.test(e.message)?'Inicia sesión para interactuar.':e.message}finally{button.disabled=false}}}
 q('#vsmShowComments').onclick=()=>{comments.hidden=!comments.hidden};q('#vsmSendComment').onclick=async()=>{const text=textarea.value.trim();if(!text)return;const b=q('#vsmSendComment');b.disabled=true;msg.textContent='Publicando…';try{await feedback('comment',{text});textarea.value='';msg.textContent='Opinión publicada';await renderFeedback()}catch(e){msg.textContent=e.message}finally{b.disabled=false}};
 renderFeedback();
@@ -11735,6 +11785,14 @@ function enhanceCards(){qa('#vibraServiceCatalog .vibra-service-card').forEach(c
   }
  }
  const mediaHost=q('.ve-card-media',card);
+ if(mediaHost&&!q('.ve-service-star',card)){
+  const actions=q('.ve-media-actions',mediaHost)||mediaHost.appendChild(document.createElement('div'));
+  actions.className='ve-media-actions';const star=document.createElement('button');star.type='button';star.className='ve-service-star';
+  star.setAttribute('aria-label','Favorito');star.innerHTML=UI.star;actions.append(star);
+  star.onclick=async()=>{star.disabled=true;try{const client=db();if(!client)throw Error('Sin conexión a Supabase');
+   for(const action of ['favorite','read']){const {error,data}=await client.rpc('vibra_service_feedback',{p_action:action,p_practitioner_id:id,p_payload:{}});if(error)throw error;if(action==='read')star.setAttribute('aria-pressed',String(!!data?.favorited))}
+  }catch(e){toast(e.message,'error')}finally{star.disabled=false}};
+ }
  if(mediaHost&&!q('.ve-service-like',card)){
   const button=document.createElement('button');button.type='button';button.className='v12-social-btn ve-service-like';button.setAttribute('aria-label','Me gusta');
   button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20 4.8 13a4.5 4.5 0 0 1 6.4-6.4l.8.8.8-.8a4.5 4.5 0 0 1 6.4 6.4z"/></svg><span>Me gusta</span>';
@@ -11747,7 +11805,7 @@ function enhanceCards(){qa('#vibraServiceCatalog .vibra-service-card').forEach(c
     const read=await client.rpc('vibra_service_feedback',{p_action:'read',p_practitioner_id:id,p_payload:{}});
     if(read.error)throw read.error;
     button.setAttribute('aria-pressed',String(!!read.data?.liked));
-    button.querySelector('span').textContent=String(Number(read.data?.likes)||0);
+    button.querySelector('span').textContent='Me gusta · '+String(Number(read.data?.likes)||0);
    }catch(err){toast(err.message,'error')}finally{button.disabled=false}
   };
   mediaHost.append(button);
@@ -12444,6 +12502,7 @@ async function toggleService(){try{const r=await api().from('vibra_independent_s
 async function deleteService(){if(!confirm('¿Eliminar tu publicación? El perfil se conservará.'))return;try{const r=await api().from('vibra_independent_services').delete().eq('user_id',user().id);if(r.error)throw r.error;publication=null;renderMineSection();await refreshPublic()}catch(e){message(e)}}
 async function refreshPublic(){const db=api();if(!db)return;const r=await db.rpc('vibra_independent_public_catalog');if(r.error){console.warn('Catálogo independiente:',r.error.message);return}active=Array.isArray(r.data)?r.data:[];renderPublic()}
 // MODIFICADO: filtros unificados en el catálogo, antes de productos y mapa; sin panel duplicado al final.
+document.addEventListener('ve-reset-regions',()=>{stateFilter='';cityFilter='';genderFilter='';renderPublic();});
 function renderPublic(){
  let wrap=$('viPublicWrap');if(!wrap){wrap=document.createElement('section');wrap.id='viPublicWrap';wrap.className='container';}
  // MODIFICADO (rediseño): filtros y reputación en una fila; la búsqueda y las categorías viven dentro de la tarjeta de filtros.
@@ -13595,6 +13654,7 @@ function vibraPointerZoom(target){
 
 // NUEVO: desplegable integrado que conserva el select como fuente del valor.
 function vibraFilterPicker(select){
+  if(select.closest('#viPublicWrap'))return;
   const existing=select.nextElementSibling;
   if(existing?.classList.contains('vibra-filter-picker')){
     existing.syncVibraPicker();
@@ -15581,6 +15641,17 @@ async function loadTripDestinations(root){
     {key:'valorados',label:'Valorados'}
   ];
   var activeTab='categorias';
+  function resetCatalogView(){
+    activeTab='categorias';document.dispatchEvent(new Event('ve-exit-timed-view'));currentCategory='Todos';searchTerm='';
+    const search=document.getElementById('searchInput');if(search)search.value='';
+    const saved=document.querySelector('#veSavedBtn[data-showing="1"]');if(saved)saved.click();
+    document.querySelectorAll('#viPublicWrap [data-ve-tab]').forEach(b=>b.classList.toggle('active-pill',b.dataset.veTab==='categorias'));
+    document.querySelectorAll('#v12HomeNav [data-v12-view]').forEach(b=>b.classList.toggle('active',b.dataset.v12View==='home'));
+    renderCategories();renderCatalog();
+    document.dispatchEvent(new Event('ve-reset-regions'));
+    applyTabFilter();
+  }
+  document.addEventListener('ve-reset-catalog',resetCatalogView);
   var ICONS={
     left:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     right:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -15659,7 +15730,7 @@ async function loadTripDestinations(root){
     head.className='ve-filters-head';
     var title=document.createElement('div');
     title.className='ve-filters-title';
-    title.innerHTML=ICONS.grid+'<h2>Explorar Catálogo y Masajistas</h2>';
+    title.innerHTML='<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" stroke-linecap="round" stroke-linejoin="round"></path></svg><h2>Explorar Catálogo y Masajistas</h2>';
     var h2=title.querySelector('h2');
     var svg=title.querySelector('svg');
     if(svg&&h2){h2.insertBefore(svg,h2.firstChild);}
@@ -15692,7 +15763,9 @@ async function loadTripDestinations(root){
     next.innerHTML=ICONS.right;
     prev.addEventListener('click',function(){track.scrollBy({left:-220,behavior:'smooth'});});
     next.addEventListener('click',function(){track.scrollBy({left:220,behavior:'smooth'});});
-    tabsWrap.appendChild(prev);tabsWrap.appendChild(track);tabsWrap.appendChild(next);
+    tabsWrap.append(track.firstElementChild,prev,track,next);
+    function syncTabArrows(){prev.disabled=track.scrollLeft<2;next.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-1;}
+    track.addEventListener('scroll',syncTabArrows,{passive:true});requestAnimationFrame(syncTabArrows);
     head.appendChild(tabsWrap);
     /* Flechas al carrusel de categorías (la base ya las mueve al panel). */
     var cats=document.getElementById('categoryChips');
@@ -15710,15 +15783,20 @@ async function loadTripDestinations(root){
       var parent=cats.parentNode;
       if(parent)parent.insertBefore(catsWrap,cats);
       ctrack.appendChild(cats);
-      cprev.addEventListener('click',function(){ctrack.scrollBy({left:-220,behavior:'smooth'});});
-      cnext.addEventListener('click',function(){ctrack.scrollBy({left:220,behavior:'smooth'});});
+      cprev.addEventListener('click',function(){cats.scrollBy({left:-220,behavior:'smooth'});});
+      cnext.addEventListener('click',function(){cats.scrollBy({left:220,behavior:'smooth'});});
       catsWrap.appendChild(cprev);catsWrap.appendChild(ctrack);catsWrap.appendChild(cnext);
-      /* Centrar la píldora activa de categorías al pintar. */
-      var obs=new MutationObserver(function(){
-        var active=cats.querySelector('.chip.active')||cats.querySelector('.active');
-        if(active&&active.scrollIntoView)active.scrollIntoView({block:'nearest',inline:'center'});
-      });
-      obs.observe(cats,{childList:true,subtree:true});
+      // El control Todos permanece accesible al desplazar el carrusel.
+      function pinAll(){
+        const all=cats.querySelector('[data-cat="Todos"]');
+        if(!all)return;
+        const previous=catsWrap.querySelector(':scope > [data-cat="Todos"]');
+        if(previous)previous.remove();
+        catsWrap.prepend(all);
+      }
+      const obs=new MutationObserver(pinAll);
+      obs.observe(cats,{childList:true});
+      pinAll();
     }
   }
   /* --- Comportamiento de las pestañas (filtra/ordena el catálogo por DOM) --- */
@@ -15779,6 +15857,8 @@ async function loadTripDestinations(root){
     }
   }
   function setActiveTab(key){
+    if(key==='categorias'){resetCatalogView();return}
+    if(key!=='tiempo'&&document.querySelector('#catalogGrid[data-timed-view]')){document.dispatchEvent(new Event('ve-exit-timed-view'));renderCatalog();}
     activeTab=key;
     document.querySelectorAll('#viPublicWrap .ve-tab').forEach(function(b){
       b.classList.toggle('active-pill',b.dataset.veTab===key);
@@ -15793,11 +15873,6 @@ async function loadTripDestinations(root){
         });
       }
       if(chip){chip.click();return;}
-    }
-    if(key==='categorias'){
-      /* Restablecer: mostrar todo. */
-      var all=document.querySelector('#categoryChips .chip');
-      if(all&&all.textContent.trim().toLowerCase()==='todos')all.click();
     }
     applyTabFilter();
   }
@@ -15898,6 +15973,16 @@ async function loadTripDestinations(root){
     return null;
   }
   function enhanceCard(card){
+    const book=card.querySelector('[data-vibra-book]');
+    const saveId=book?'service:'+book.dataset.vibraBook:cardId(card);
+    const mediaBox=card.querySelector('.ve-card-media');
+    if(saveId&&mediaBox&&!mediaBox.querySelector('[data-ve-save]')){
+      const actions=mediaBox.querySelector('.ve-media-actions')||mediaBox.appendChild(document.createElement('div'));
+      actions.classList.add('ve-media-actions');
+      const button=document.createElement('button');button.type='button';button.className='ve-card-save';
+      button.dataset.veSave=saveId;button.setAttribute('aria-label','Guardar');button.setAttribute('aria-pressed',String(isSaved(saveId)));
+      button.innerHTML=ICONS.bookmark;button.onclick=()=>toggleSave(saveId,button);actions.append(button);
+    }
     if(card._veCardDone||!card.querySelector('.v12-social-row'))return;
     card._veCardDone=true;
     var id=cardId(card);
@@ -15959,12 +16044,12 @@ async function loadTripDestinations(root){
       btn.dataset.showing='1';
       btn.firstChild.textContent='Ver todos';
       grid.querySelectorAll('.product-card, .vibra-service-card').forEach(function(c){
-        var id=cardId(c);
+        var id=c.querySelector('[data-vibra-book]')?'service:'+c.querySelector('[data-vibra-book]').dataset.vibraBook:cardId(c);
         c.style.display=(id&&saved.indexOf(String(id))>=0)?'':'none';
       });
       grid.scrollIntoView({behavior:'smooth',block:'start'});
     });
-    head.appendChild(btn);
+    const menu=document.getElementById('central-dropdown-menu');if(!menu)return;btn.setAttribute('role','menuitem');menu.appendChild(btn);
     updateSavedCount();
   }
   function observeCatalog(){
