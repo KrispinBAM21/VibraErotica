@@ -5059,7 +5059,29 @@ html body main #catalogGrid .product-card .product-visual img{object-fit:contain
 html body main #catalogGrid .vibra-service-card .ve-card-media :is(.vsm-view-trigger,.vibra-service-photo){height:100%!important;width:100%!important;object-fit:contain!important}
 @media(max-width:699px){html body main #catalogGrid :is(.ve-card-social button,.ve-service-actions button){min-height:44px!important}}
 
-@layer mobileStore, catalogoReferencia, referenciaPublica;
+@layer temaTienda, mobileStore, catalogoReferencia, referenciaPublica;
+
+@layer temaTienda {
+ body{--store-field:var(--surface);--font:var(--store-font,Inter,system-ui,sans-serif)!important}
+ body,button,input,select,textarea,.topbar,main :is(h1,h2,h3,h4,p,label,button),:is(.modal,.drawer,dialog,[role=dialog],#adminModal,.overlay) :is(h1,h2,h3,h4,h5,strong,small,p,label,button,input,select,textarea,th,td){font-family:var(--font)!important}
+ #veHomeRow,#foodDeliveryPlanner>.section-card,#v15Experience,#viPublicWrap,#veHomeRow .vibra-filter-picker,.topbar,.ve-reference-card,.modal-card,.modal-panel,.drawer-panel,dialog:not(.ve-design-preview),#adminModal .section-card,.modal-body>.section-card{background-color:var(--surface)!important;color:var(--text)!important;border-color:var(--border)!important}
+ #veHomeRow{background:transparent!important}
+ #veHomeRow>:is(#v15Experience,#viPublicWrap),.topbar,#foodDeliveryPlanner>.section-card{background-image:none!important}
+ #veHomeRow :is(.ve-tab.active-pill,.chip.active),#cartBtn,#foodSearchDestination,#v17Rate,#v15RateBusiness,#catalogGrid :is(.btn[data-inc],[data-vibra-book]),:is(.modal,.drawer,dialog,[role=dialog]) :is(.btn:not(.secondary,.ghost,.danger,.warning,.success),.tab-btn.active,[role=tab][aria-selected=true]),#adminTabs .tab-btn.active{background:var(--brand-600)!important;color:var(--store-on,#fff)!important;border-color:var(--brand-600)!important;text-shadow:none!important;box-shadow:none!important}
+ :is(.modal,.drawer,dialog,[role=dialog]) :is(.btn.secondary,.btn.ghost,.tab-btn:not(.active),[role=tab][aria-selected=false]){background:var(--brand-50)!important;color:var(--read-accent)!important;border:1px solid var(--border)!important;text-shadow:none!important;box-shadow:none!important}
+ :is(.modal,.drawer,dialog,[role=dialog]) :is(.btn,.tab-btn,[role=tab]) :is(span,svg){color:inherit!important}
+ :is(.modal,.drawer,dialog,[role=dialog]) :is(.modal-head,.drawer-head,.modal-body,.drawer-body,.section-card,.admin-table td){background-color:var(--surface)!important;color:var(--text)!important;border-color:var(--border)!important}
+ :is(.modal,.drawer,dialog,[role=dialog]) :is(.admin-table th,.modal-foot,.drawer-foot){background:var(--brand-50)!important;color:var(--read-accent)!important;border-color:var(--border)!important}
+ :is(.modal,.drawer,dialog,[role=dialog]) :is(.input,.select,textarea){background-color:var(--store-field)!important;color:var(--text)!important;border-color:var(--border)!important}
+ #veCatalogHeading h2::before{display:none!important}
+ #veCatalogHeading h2{font-size:18px!important;letter-spacing:-.025em!important}
+ #v15Experience .ve-stars svg{width:15px!important;height:15px!important;border:0!important;background:none!important;padding:0!important;box-shadow:none!important}
+ #v15Experience .ve-stars{display:inline-flex!important;gap:3px!important}
+ #foodDeliveryPlanner>.ve-route-info{padding:0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+ .ve-route-info summary{font:500 12px/1.5 var(--font);color:var(--muted);cursor:pointer;padding:6px 2px}
+ .ve-route-info details[open]{padding-bottom:10px}
+}
+
 
 @layer mobileStore {
  #foodDeliveryPlanner #foodSavedAddresses{display:block!important;grid-column:1!important;grid-row:2!important;min-width:0!important}
@@ -5701,7 +5723,7 @@ const defaults={
   map:{provider:'carto',apiKey:'',style:'voyager',attribution:'OpenStreetMap contributors, CARTO'},
   payments:[{id:'pay1',title:'Transferencia bancaria',data:'Configurar en Administración'},{id:'pay2',title:'Depósito en tienda de conveniencia',data:'Configurar en Administración'}],
   shipping:{base:35,perKm:8,margin:20,rounding:5,freeFrom:600,roundTrip:false,vehicle:'moto',fuel:'Magna',efficiency:{moto:28,auto:13,truck:9,bike:9999},fuelPrice:{Magna:24.5,Premium:26.4,'Diésel':25.9}},
-  design:{primary:'#e50091',secondary:'#27182b',accent:'#eaa9cb',text:'#232323',card:'#ffffff',siteBg:'#f7f7f9',bgType:'solid',grad1:'#f7f7f9',grad2:'#fff0e6',gradAngle:135,bgImage:'',bgOpacity:.18,pattern:true,patternOpacity:.055,iconColor:'#c62828',iconSize:72,font:'Inter',rounded:true}
+  design:{primary:'#881337',secondary:'#1b1115',accent:'#fce7f0',text:'#1b1115',card:'#ffffff',siteBg:'#faf7f8',bgType:'solid',grad1:'#f7f7f9',grad2:'#fff0e6',gradAngle:135,bgImage:'',bgOpacity:.18,pattern:true,patternOpacity:.055,iconColor:'#881337',iconSize:72,font:'Inter',rounded:true}
  },
  products:[
   {id:'ve1',name:'Lencería elegante',description:'Colección de lencería para adultos.',category:'Lencería',price:450,stock:12,icon:'gift',image:'',active:true},
@@ -5855,7 +5877,12 @@ function toast(msg,kind='info'){const el=document.createElement('div');el.classN
 /* ==============================
    THEME
 ============================== */
-function applyDesign(){const d=state.config.design,r=document.documentElement.style;r.setProperty('--primary',d.primary);r.setProperty('--secondary',d.secondary);r.setProperty('--accent',d.accent);r.setProperty('--text',d.text);r.setProperty('--card',d.card);r.setProperty('--site-bg',d.siteBg);r.setProperty('--product-icon-color',d.iconColor);r.setProperty('--product-icon-size',d.iconSize+'px');r.setProperty('--font',`'${d.font}',sans-serif`);r.setProperty('--radius',d.rounded?'18px':'4px');r.setProperty('--pattern-opacity',d.patternOpacity);document.body.classList.toggle('pattern-on',!!d.pattern);
+// A previously published cover keeps its assets and layout. Colors and font start with the reference edition.
+function storefrontDesign(design){
+ if(design?.referenceThemeEdition===1)return design;
+ return {...design,primary:'#881337',secondary:'#1b1115',accent:'#fce7f0',text:'#1b1115',card:'#ffffff',siteBg:'#faf7f8',font:'Inter',iconColor:'#881337'};
+}
+function applyDesign(){const d=storefrontDesign(state.config.design),r=document.documentElement.style;r.setProperty('--primary',d.primary);r.setProperty('--secondary',d.secondary);r.setProperty('--accent',d.accent);r.setProperty('--text',d.text);r.setProperty('--card',d.card);r.setProperty('--site-bg',d.siteBg);r.setProperty('--product-icon-color',d.iconColor);r.setProperty('--product-icon-size',d.iconSize+'px');r.setProperty('--font',`'${d.font}',sans-serif`);r.setProperty('--radius',d.rounded?'18px':'4px');r.setProperty('--pattern-opacity',d.patternOpacity);document.body.classList.toggle('pattern-on',!!d.pattern);
  if(d.bgType==='solid')document.body.style.background=publicThemeMode==='dark'?'#0d1015':d.siteBg;
  if(d.bgType==='gradient'&&publicThemeMode!=='dark')document.body.style.background=`linear-gradient(${d.gradAngle}deg,${d.grad1},${d.grad2}) fixed`;
  if(d.bgType==='image'&&d.bgImage&&publicThemeMode!=='dark'){document.body.style.background=`linear-gradient(rgba(255,255,255,${1-d.bgOpacity}),rgba(255,255,255,${1-d.bgOpacity})),url('${d.bgImage}') center/cover fixed`}
@@ -5867,7 +5894,8 @@ const THEME_STORE='vibraerotica.theme.mode';
 let publicThemeMode=localStorage.getItem(THEME_STORE)||'default';
 function applyPublicTheme(){
   // NUEVO: seleccionar el texto de mayor contraste para el color principal configurado.
-  const primary=String(state?.config?.design?.primary||'').trim();
+  const design=storefrontDesign(state?.config?.design);
+  const primary=String(design.primary).trim();
   const hex=/^#([\da-f]{3}|[\da-f]{6})$/i.exec(primary)?.[1];
   if(hex){
     const rgb=(hex.length===3?[...hex].map(ch=>ch+ch):hex.match(/../g))
@@ -5877,22 +5905,24 @@ function applyPublicTheme(){
     document.documentElement.style.setProperty('--vibra-on-primary',luminance>.179?'#000':'#fff');
   }else document.documentElement.style.removeProperty('--vibra-on-primary');
   document.documentElement.dataset.vibraMode=publicThemeMode==='dark'?'dark':'default';document.documentElement.dataset.mode=publicThemeMode==='dark'?'dark':'default';document.documentElement.style.colorScheme=publicThemeMode==='dark'?'dark':'light';document.body.classList.toggle('dark-mode',publicThemeMode==='dark');document.body.classList.toggle('dark',publicThemeMode==='dark');  document.documentElement.classList.toggle('vibra-dark-first',publicThemeMode==='dark');document.documentElement.classList.toggle('dark',publicThemeMode==='dark');
-   if(publicThemeMode==='dark') document.body.style.background='var(--ui-page)';  else if(state?.config?.design){const d=state.config.design;document.body.style.background=d.bgType==='gradient'?`linear-gradient(${d.gradAngle}deg,${d.grad1},${d.grad2}) fixed`:d.bgType==='image'&&d.bgImage?`linear-gradient(rgba(255,255,255,${1-d.bgOpacity}),rgba(255,255,255,${1-d.bgOpacity})),url('${d.bgImage}') center/cover fixed`:(d.siteBg||'#f7f7f9');}
+   if(publicThemeMode==='dark') document.body.style.background='var(--ui-page)';  else if(state?.config?.design){const d=design;document.body.style.background=d.bgType==='gradient'?`linear-gradient(${d.gradAngle}deg,${d.grad1},${d.grad2}) fixed`:d.bgType==='image'&&d.bgImage?`linear-gradient(rgba(255,255,255,${1-d.bgOpacity}),rgba(255,255,255,${1-d.bgOpacity})),url('${d.bgImage}') center/cover fixed`:(d.siteBg||'#faf7f8');}
   // NUEVO: aplicar la referencia base y respetar los colores y fondos personalizados.
-  const design=state?.config?.design;
-  document.body.toggleAttribute('data-vibra-ref-background',publicThemeMode==='dark'||!design||(design.bgType==='solid'&&(!design.siteBg||String(design.siteBg).trim().toLowerCase()==='#f7f7f9')));
+  
+  document.body.toggleAttribute('data-vibra-ref-background',publicThemeMode==='dark'||!design||(design.bgType==='solid'&&(!design.siteBg||String(design.siteBg).trim().toLowerCase()==='#faf7f8')));
   const localTheme=document.body.style;
+  localTheme.setProperty('--store-font',JSON.stringify(design.font||'Inter')+',system-ui,sans-serif');
+  localTheme.setProperty('--store-on',hex&&primary.toLowerCase()!=='#881337'?document.documentElement.style.getPropertyValue('--vibra-on-primary'):'#fff');
   const colors=[
-    ['primary','--ref-custom-primary','#e50091'],
+    ['primary','--ref-custom-primary','#881337'],
     ['card','--ref-custom-card','#ffffff'],
-    ['text','--ref-custom-text','#232323']
+    ['text','--ref-custom-text','#1b1115']
   ];
   for(const [key,property,base] of colors){
     const value=String(design?.[key]||'').trim();
     if(value&&value.toLowerCase()!==base)localTheme.setProperty(property,value);
     else localTheme.removeProperty(property);
   }
-  if(hex&&primary.toLowerCase()!=='#e50091'){
+  if(hex&&primary.toLowerCase()!=='#881337'){
     localTheme.setProperty('--ref-custom-on-primary',document.documentElement.style.getPropertyValue('--vibra-on-primary'));
   }else localTheme.removeProperty('--ref-custom-on-primary');
   const b=document.getElementById('themeBtn');
@@ -6240,12 +6270,12 @@ async function quickStock(id,delta){
 }
 function saveProductForm(){const selected=document.querySelector('.icon-option.selected');const obj={id:editingProductId||crypto.randomUUID(),name:document.getElementById('apName').value.trim(),description:document.getElementById('apDesc').value.trim(),category:document.getElementById('apCategory').value.trim(),price:Number(document.getElementById('apPrice').value),stock:Math.max(0,Math.floor(Number(document.getElementById('apStock').value))),icon:selected?.dataset.icon||'plate',image:document.getElementById('apImageData').value,active:document.getElementById('apActive').checked,deliveryAvailable:document.getElementById('apDelivery')?.checked!==false,backgroundColor:document.getElementById('apBackground')?.value||''};if(!obj.name||!obj.category||obj.price<0){toast('Completa nombre, categoría y precio válido.','error');return}const i=state.products.findIndex(x=>x.id===obj.id);if(i>=0)state.products[i]=obj;else state.products.push(obj);editingProductId=null;save();renderProductsAdmin(document.getElementById('adminContent'));renderCategories();renderCatalog();toast('Producto guardado.','ok')}
 const palettes=[['Clásica rojo','#c62828','#fff3f3','#ffb300','#232323','#ffffff'],['Verde fresco','#197a4b','#effbf3','#f2b134','#1f2a24','#ffffff'],['Naranja cálido','#d65f16','#fff4e8','#9d4edd','#2c231d','#ffffff'],['Oscuro elegante','#27272a','#3f3f46','#d4af37','#f4f4f5','#18181b'],['Azul marino','#16324f','#edf4fb','#f0a202','#18212a','#ffffff'],['Rosa pastel','#b85c7f','#fff0f6','#7b61a8','#3a2630','#ffffff']];
-function renderDesignAdmin(c){const d=state.config.design;c.innerHTML=`<div class="section-card"><h3>Paletas predefinidas</h3><div class="palette-grid">${palettes.map((p,i)=>`<button class="palette-card" data-palette="${i}"><strong>${p[0]}</strong><div class="swatches">${p.slice(1).map(x=>`<span style="background:${x}"></span>`).join('')}</div></button>`).join('')}</div></div><div class="section-card"><h3>Colores personalizados</h3><div class="color-grid">${[['Primario','primary'],['Secundario','secondary'],['Acento','accent'],['Texto','text'],['Fondo tarjetas','card'],['Fondo sitio','siteBg'],['Iconos producto','iconColor']].map(([lab,key])=>`<label class="color-input"><input type="color" data-design="${key}" value="${d[key]}"><span>${lab}</span></label>`).join('')}</div></div><div class="section-card"><h3>Fondo del sitio</h3><div class="field"><label>Tipo</label><select class="select" id="bgType"><option value="solid" ${d.bgType==='solid'?'selected':''}>Color sólido</option><option value="gradient" ${d.bgType==='gradient'?'selected':''}>Degradado</option><option value="image" ${d.bgType==='image'?'selected':''}>Imagen</option></select></div><div class="admin-grid two"><div class="field"><label>Color 1</label><input type="color" class="input" id="grad1" value="${d.grad1}"></div><div class="field"><label>Color 2</label><input type="color" class="input" id="grad2" value="${d.grad2}"></div></div><div class="field"><label>Ángulo del degradado</label><input class="input" id="gradAngle" type="range" min="0" max="360" value="${d.gradAngle}"></div><div class="field"><label>Imagen de fondo</label><label class="btn secondary" for="bgImage">${UI.upload}<span>Subir imagen</span></label><input class="hidden" id="bgImage" type="file" accept="image/*"></div><div class="field"><label>Opacidad de imagen</label><input class="input" id="bgOpacity" type="range" min="0" max="1" step="0.05" value="${d.bgOpacity}"></div><label class="row"><input type="checkbox" id="pattern" ${d.pattern?'checked':''}><span>Patrón de ilustraciones de comida</span></label><div class="field"><label>Opacidad del patrón</label><input class="input" id="patternOpacity" type="range" min="0" max="0.2" step="0.005" value="${d.patternOpacity}"></div></div><div class="section-card"><h3>Tipografía e iconos</h3><div class="admin-grid two"><div class="field"><label>Tipografía</label><select class="select" id="fontSelect">${['Inter','Nunito','Poppins','Roboto'].map(f=>`<option ${d.font===f?'selected':''}>${f}</option>`).join('')}</select></div><div class="field"><label>Tamaño de iconos de producto</label><input class="input" id="iconSize" type="range" min="54" max="110" value="${d.iconSize}"></div></div><label class="row"><input type="checkbox" id="rounded" ${d.rounded?'checked':''}><span>Bordes redondeados</span></label></div>`;bindDesignAdmin()}
+function renderDesignAdmin(c){const d=storefrontDesign(state.config.design);c.innerHTML=`<div class="section-card"><h3>Paletas predefinidas</h3><div class="palette-grid">${palettes.map((p,i)=>`<button class="palette-card" data-palette="${i}"><strong>${p[0]}</strong><div class="swatches">${p.slice(1).map(x=>`<span style="background:${x}"></span>`).join('')}</div></button>`).join('')}</div></div><div class="section-card"><h3>Colores personalizados</h3><div class="color-grid">${[['Primario','primary'],['Secundario','secondary'],['Acento','accent'],['Texto','text'],['Fondo tarjetas','card'],['Fondo sitio','siteBg'],['Iconos producto','iconColor']].map(([lab,key])=>`<label class="color-input"><input type="color" data-design="${key}" value="${d[key]}"><span>${lab}</span></label>`).join('')}</div></div><div class="section-card"><h3>Fondo del sitio</h3><div class="field"><label>Tipo</label><select class="select" id="bgType"><option value="solid" ${d.bgType==='solid'?'selected':''}>Color sólido</option><option value="gradient" ${d.bgType==='gradient'?'selected':''}>Degradado</option><option value="image" ${d.bgType==='image'?'selected':''}>Imagen</option></select></div><div class="admin-grid two"><div class="field"><label>Color 1</label><input type="color" class="input" id="grad1" value="${d.grad1}"></div><div class="field"><label>Color 2</label><input type="color" class="input" id="grad2" value="${d.grad2}"></div></div><div class="field"><label>Ángulo del degradado</label><input class="input" id="gradAngle" type="range" min="0" max="360" value="${d.gradAngle}"></div><div class="field"><label>Imagen de fondo</label><label class="btn secondary" for="bgImage">${UI.upload}<span>Subir imagen</span></label><input class="hidden" id="bgImage" type="file" accept="image/*"></div><div class="field"><label>Opacidad de imagen</label><input class="input" id="bgOpacity" type="range" min="0" max="1" step="0.05" value="${d.bgOpacity}"></div><label class="row"><input type="checkbox" id="pattern" ${d.pattern?'checked':''}><span>Patrón de ilustraciones de comida</span></label><div class="field"><label>Opacidad del patrón</label><input class="input" id="patternOpacity" type="range" min="0" max="0.2" step="0.005" value="${d.patternOpacity}"></div></div><div class="section-card"><h3>Tipografía e iconos</h3><div class="admin-grid two"><div class="field"><label>Tipografía</label><select class="select" id="fontSelect">${['Inter','Nunito','Poppins','Roboto'].map(f=>`<option ${d.font===f?'selected':''}>${f}</option>`).join('')}</select></div><div class="field"><label>Tamaño de iconos de producto</label><input class="input" id="iconSize" type="range" min="54" max="110" value="${d.iconSize}"></div></div><label class="row"><input type="checkbox" id="rounded" ${d.rounded?'checked':''}><span>Bordes redondeados</span></label></div>`;bindDesignAdmin()}
 // MODIFICADO: la vista previa vive junto a los controles agrupados.
 function bindDesignAdmin(){
  const host=document.getElementById('adminContent');
  const cards=[...host.querySelectorAll(':scope > .section-card')];
- const published=()=>deepClone(state.config.design);
+ const published=()=>deepClone(storefrontDesign(state.config.design));
  let draft=published(), busy=false, frame=0;
  const editor=document.createElement('section');
  editor.className='ve-design-editor';
@@ -6444,7 +6474,7 @@ function bindDesignAdmin(){
    const controls=q('.ve-design-controls');controls.inert=true;
    q('#veDesignSave').disabled=true;
    status.textContent='Guardando configuración…';
-   const submitted=deepClone(draft);
+   const submitted={...deepClone(draft),referenceThemeEdition:1};
    try{
      if(cloudSaving)await cloudSaving;
      if(pendingCloudModules.size){clearTimeout(cloudSyncTimer);await syncAdminStateToCloud();}
@@ -7085,7 +7115,7 @@ async function renderSubscription(c,epoch){await refreshSiteStatus();const histo
 const v4Catalog=renderCatalog;renderCatalog=function(){if(siteStatus&&!siteStatus.active&&!siteStatus.master){document.getElementById('catalogGrid').replaceChildren();return}v4Catalog()};
 state.orders=[];saveLocal();
 // Inicialización pública: el mapa no depende de iniciar sesión ni de guardar un domicilio.
-const foodPublic=document.createElement('section');foodPublic.id='foodDeliveryPlanner';foodPublic.className='food-delivery-planner';foodPublic.innerHTML=`<div class="section-card"><header class="ve-location-heading"><h2 class="eyebrow">${vibraReferenceIcon('location')}Ubicación del local</h2><p class="small muted" id="foodOriginLabel">${esc(state.config.origin.address)}</p></header><div id="foodSavedAddresses"></div><div class="address-picker-row"><label class="field">Calle o dirección de entrega<svg class="ve-address-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0ZM12 10h.01"/></svg><input class="input" id="foodDestination" placeholder="Busca una calle o marca tu destino en el mapa"></label>${panelButton('foodSearchDestination','Buscar',UI.search,'secondary')}${panelButton('foodGpsDestination','Mi ubicación',UI.pin,'secondary')}</div><div class="map" id="foodPublicMap"></div><p class="small muted">El marcador Local indica el punto de salida. Ajusta el marcador de entrega a la entrada.</p></div><aside class="section-card"><h3>Información de la ruta</h3><div id="foodQuote">Utiliza tu ubicación para localizar el establecimiento.</div><div id="foodSocials" class="toolbar"></div></aside>`;document.querySelector('main .hero').after(foodPublic);document.getElementById('foodGoCart')?.addEventListener('click',openDrawer);document.getElementById('foodCalculate')?.addEventListener('click',e=>panelRun(e.currentTarget,()=>quoteFoodRoute()));document.getElementById('foodDestination').oninput=e=>{checkout.address=e.target.value;checkout.savedAddressId=''};document.getElementById('foodSearchDestination').onclick=e=>panelRun(e.currentTarget,async()=>{const p=await foodSearch(document.getElementById('foodDestination').value);checkout.address=p.address;document.getElementById('foodDestination').value=p.address;await chooseFoodDestination(p.lat,p.lng)});document.getElementById('foodGpsDestination').onclick=e=>panelRun(e.currentTarget,async()=>{const p=await foodGps();checkout.address=document.getElementById('foodDestination').value||'Ubicación actual';await chooseFoodDestination(p.coords.latitude,p.coords.longitude);if(p.coords.accuracy>100)toast('Precisión GPS aproximada: ±'+Math.round(p.coords.accuracy)+' metros. Ajusta el pin manualmente.');});renderAccountButton();renderSavedAddressShortcut();setTimeout(initFoodPublicMap,200);const v4Cloud=loadPublicCloudState;loadPublicCloudState=async function(){await v4Cloud();const o=state.config.origin;document.getElementById('foodOriginLabel').textContent=o.address;publicFoodOrigin?.setLatLng([o.lat,o.lng]);renderSavedAddressShortcut()};
+const foodPublic=document.createElement('section');foodPublic.id='foodDeliveryPlanner';foodPublic.className='food-delivery-planner';foodPublic.innerHTML=`<div class="section-card"><header class="ve-location-heading"><h2 class="eyebrow">${vibraReferenceIcon('location')}Ubicación del local</h2><p class="small muted" id="foodOriginLabel">${esc(state.config.origin.address)}</p></header><div id="foodSavedAddresses"></div><div class="address-picker-row"><label class="field">Calle o dirección de entrega<svg class="ve-address-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0ZM12 10h.01"/></svg><input class="input" id="foodDestination" placeholder="Busca una calle o marca tu destino en el mapa"></label>${panelButton('foodSearchDestination','Buscar',UI.search,'secondary')}${panelButton('foodGpsDestination','Mi ubicación',UI.pin,'secondary')}</div><div class="map" id="foodPublicMap"></div><p class="small muted">El marcador Local indica el punto de salida. Ajusta el marcador de entrega a la entrada.</p></div><aside class="section-card ve-route-info"><details><summary>Información de la ruta</summary><div id="foodQuote">Utiliza tu ubicación para localizar el establecimiento.</div><div id="foodSocials" class="toolbar"></div></details></aside>`;document.querySelector('main .hero').after(foodPublic);document.getElementById('foodGoCart')?.addEventListener('click',openDrawer);document.getElementById('foodCalculate')?.addEventListener('click',e=>panelRun(e.currentTarget,()=>quoteFoodRoute()));document.getElementById('foodDestination').oninput=e=>{checkout.address=e.target.value;checkout.savedAddressId=''};document.getElementById('foodSearchDestination').onclick=e=>panelRun(e.currentTarget,async()=>{const p=await foodSearch(document.getElementById('foodDestination').value);checkout.address=p.address;document.getElementById('foodDestination').value=p.address;await chooseFoodDestination(p.lat,p.lng)});document.getElementById('foodGpsDestination').onclick=e=>panelRun(e.currentTarget,async()=>{const p=await foodGps();checkout.address=document.getElementById('foodDestination').value||'Ubicación actual';await chooseFoodDestination(p.coords.latitude,p.coords.longitude);if(p.coords.accuracy>100)toast('Precisión GPS aproximada: ±'+Math.round(p.coords.accuracy)+' metros. Ajusta el pin manualmente.');});renderAccountButton();renderSavedAddressShortcut();setTimeout(initFoodPublicMap,200);const v4Cloud=loadPublicCloudState;loadPublicCloudState=async function(){await v4Cloud();const o=state.config.origin;document.getElementById('foodOriginLabel').textContent=o.address;publicFoodOrigin?.setLatLng([o.lat,o.lng]);renderSavedAddressShortcut()};
 setInterval(()=>{if(!document.hidden&&supabaseClient){refreshSiteStatus().catch(()=>{});if(customerSession)panelVerify().catch(()=>{})}},30000);
 
 /* Estructura del panel y ticket basada en el index de maniobras adjunto. */
@@ -9933,6 +9963,7 @@ function businessLocationText(){
   return p.location_label||[a.street,a.ext,a.colony,a.city,a.state].filter(Boolean).join(', ')||state.config.origin?.address||'Ubicación del negocio';
 }
 function v16Community(action,payload={}){if(!supabaseClient)return Promise.reject(Error('El sitio aún conecta con Supabase.'));const reviewed=['review','reviews','summary'].includes(action);return supabaseClient.rpc(reviewed?'vibra_reviews_oct2026':'catalog_community',reviewed?{p_action:action,p_payload:payload}:{p_action:action,p_payload:payload}).then(r=>{if(r.error)throw r.error;if(r.data?.error)throw Error(r.data.error);return r.data})}
+Object.assign(window,{v16Community,openRateBusinessModal,openBusinessShowcase,businessLocationText});
 function readNotifState(){try{return JSON.parse(localStorage.getItem(V16_NOTIF_KEY)||'{"read":[],"readChats":{}}')}catch{return {read:[],readChats:{}}}}
 function saveNotifState(x){localStorage.setItem(V16_NOTIF_KEY,JSON.stringify(x))}
 function rateKey(){return 'vibraerotica.v16.rated.'+(customerSession?.user?.id||'guest')}
@@ -10590,7 +10621,7 @@ paintExperience=function(){
   if(focusedId)document.getElementById(focusedId)?.focus({preventScroll:true}); // MODIFICADO
   // NUEVO: el anillo refleja el seguimiento confirmado por el flujo existente.
   document.getElementById('v17Follow').setAttribute('aria-pressed',String(!!summary?.following));
-  document.getElementById('v17KnowBusiness').onclick=()=>openBusinessShowcase();document.getElementById('v17Rate').onclick=()=>openRateBusinessModal();document.getElementById('veViewOpinions').onclick=()=>openRateBusinessModal(true); document.getElementById('v17Follow').onclick=async e=>{if(!customerSession){renderCustomerProfile();openModal('customerProfileModal');return toast('Inicia sesión para seguir al negocio.','info')}try{const r=await v16Community('toggle_follow',{});summary.following=r.following;summary.followers=r.followers;paintExperience()}catch(err){toast(err.message,'error')}};
+  document.getElementById('v17KnowBusiness').onclick=()=>openBusinessShowcase();document.getElementById('v17Rate').onclick=()=>openRateBusinessModal();document.getElementById('veViewOpinions').onclick=()=>openRateBusinessModal(true); document.getElementById('v17Follow').onclick=async e=>{if(!customerSession){renderCustomerProfile();openModal('customerProfileModal');return toast('Inicia sesión para seguir al negocio.','info')}if(e.currentTarget.disabled)return;const followButton=e.currentTarget;followButton.disabled=true;try{const r=await window.v16Community('toggle_follow',{});summary.following=r.following;summary.followers=r.followers;paintExperience()}catch(err){toast(err.message,'error')}finally{followButton.disabled=false}};
 };
 
 /* ---------- Ruta del usuario al local al pulsar el pin ---------- */
