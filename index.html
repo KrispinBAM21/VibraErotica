@@ -5465,6 +5465,96 @@ body.dark-mode #vibraCartBooking .ve-scene-sun{fill:#e5c8dc}
 #vibraCartBooking #vePoseArm{transform-box:fill-box;transform-origin:38% 23%;transition:transform .15s ease}
 @media(prefers-reduced-motion:reduce){#vibraCartBooking #vePoseArm{transition:none}}
 </style>
+<style id="ve-uniform-v3">
+/* VE-UNIFORM v3: respuesta inmediata de "Cómo llegar", chat sin
+   cierres en falso, botones de ruta con SVG, pines en vino, botón
+   Restablecer y mujer adulta con movimiento 3D en el carrito. */
+
+/* --- 1. "Cómo llegar": estado de carga inmediato, sin doble clic --- */
+html body a.ve-hero-btn-ghost.is-loading{pointer-events:none!important;opacity:.75!important}
+html body #foodDeliveryPlanner #foodPublicMap .ve-map-locate.is-loading{opacity:.55!important;pointer-events:none!important}
+html body #veRoutePanel .ve-route-loading{color:var(--ui-muted)!important}
+html body #veRoutePanel .ve-route-loading::before{
+  content:'';display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;
+  border:2px solid var(--ui-border);border-top-color:var(--ui-action);border-radius:50%;
+  animation:veSpin 1s linear infinite;
+}
+@keyframes veSpin{to{transform:rotate(360deg)}}
+
+/* --- 4. Botones de ruta: mismo estilo, con SVG, sin subrayado --- */
+html body #veRoutePanel .ve-route-actions .btn{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  gap:8px!important;text-decoration:none!important;
+}
+html body #veRoutePanel .ve-route-actions .btn svg{width:20px!important;height:20px!important;flex:none!important}
+html body #veRoutePanel .ve-route-actions .btn span{text-decoration:none!important}
+
+/* --- 5. Pines en vino de marca (antes blancos/negros, apenas visibles) --- */
+html body .food-map-pin{color:var(--brand-600)!important}
+html body .food-map-pin svg{fill:var(--brand-600)!important;stroke:var(--brand-600)!important}
+html body .food-map-pin svg circle{fill:#fff!important}
+html body #foodDeliveryPlanner .address-suggestion svg{color:var(--brand-600)!important;fill:var(--brand-600)!important}
+html body #foodDeliveryPlanner .address-suggestion svg circle{fill:#fff!important}
+
+/* --- 3. Burbuja de chat: por encima del overlay, por debajo del modal --- */
+html body .order-chat-bubble{z-index:85!important}
+
+/* --- 6. Botón Restablecer en la columna del mapa --- */
+html body #foodDeliveryPlanner #foodPublicMap .ve-map-rail .ve-map-reset{
+  position:relative!important;top:auto!important;right:auto!important;left:auto!important;
+  width:40px!important;height:40px!important;min-height:40px!important;flex:none!important;
+  border-radius:10px!important;padding:0!important;display:grid!important;place-items:center!important;
+  background:var(--ui-surface)!important;color:var(--ui-text)!important;border:1px solid var(--ui-border)!important;
+  box-shadow:0 1px 4px rgba(0,0,0,.15)!important;cursor:pointer!important;
+}
+html body #foodDeliveryPlanner #foodPublicMap .ve-map-rail .ve-map-reset:hover{background:var(--ui-raised)!important}
+html body #foodDeliveryPlanner #foodPublicMap .ve-map-rail .ve-map-reset svg{width:20px!important;height:20px!important}
+
+/* --- 7. Mujer adulta del carrito: colores sobrios y movimiento realista --- */
+#vibraCartBooking svg[data-vibra-pose-image]{
+  transform-style:preserve-3d;
+  transition:transform .55s cubic-bezier(.22,1,.36,1);
+  height:clamp(170px,30dvh,260px)!important;
+}
+#vibraCartBooking .ve-m-hair{fill:#3d2b2f}
+#vibraCartBooking .ve-m-skin{fill:#eec39f}
+#vibraCartBooking .ve-m-blouse{fill:#f6e9e2}
+#vibraCartBooking .ve-m-blouse-shade{stroke:#e2c9bd;stroke-width:2;fill:none}
+#vibraCartBooking .ve-m-belt{fill:#961747}
+#vibraCartBooking .ve-m-skirt{fill:#2f3b57}
+#vibraCartBooking .ve-m-heel{fill:#3a2a33}
+#vibraCartBooking .ve-m-eye{fill:#2c2226}
+#vibraCartBooking .ve-m-glint{fill:#fff}
+#vibraCartBooking .ve-m-lash{stroke:#2c2226;stroke-width:1.4;fill:none;stroke-linecap:round}
+#vibraCartBooking .ve-m-brow{stroke:#3d2b2f;stroke-width:1.6;fill:none;stroke-linecap:round}
+#vibraCartBooking .ve-m-blush{fill:#e88a8a;opacity:.45}
+#vibraCartBooking .ve-m-mouth{stroke:#a13a52;stroke-width:2.2;fill:none;stroke-linecap:round}
+#vibraCartBooking .ve-m-gold{fill:#d9a441}
+#vibraCartBooking .ve-m-chain{stroke:#d9a441;stroke-width:1.2;fill:none}
+#vibraCartBooking .ve-m-sleeve{stroke:#f6e9e2;stroke-width:11;stroke-linecap:round;fill:none}
+#vibraCartBooking .ve-m-arm{stroke:#eec39f;stroke-width:8;stroke-linecap:round;fill:none}
+#vibraCartBooking .ve-m-hand{fill:#eec39f}
+/* Respiración y balanceo suave en reposo (bucle continuo, sin saltos). */
+#vibraCartBooking #vePoseSway{transform-box:fill-box;transform-origin:50% 50%;animation:veSway 5.4s ease-in-out infinite}
+@keyframes veSway{0%,100%{transform:rotate(-.5deg) translateX(0)}50%{transform:rotate(.5deg) translateX(1.5px)}}
+#vibraCartBooking #vePoseBreathe{transform-box:fill-box;transform-origin:50% 100%;animation:veBreathe 4.2s ease-in-out infinite}
+@keyframes veBreathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.018)}}
+#vibraCartBooking .ve-m-eye{transform-box:fill-box;transform-origin:center;animation:veBlink 4.8s ease-in-out infinite}
+@keyframes veBlink{0%,93%,100%{transform:scaleY(1)}95.5%{transform:scaleY(.08)}}
+#vibraCartBooking #vePoseHair,#vibraCartBooking .ve-m-hairlock{transform-box:fill-box;transform-origin:50% 0;animation:veHair 5.2s ease-in-out infinite}
+@keyframes veHair{0%,100%{transform:rotate(0deg)}50%{transform:rotate(1.4deg)}}
+/* Brazo que saluda: pivote en el hombro, giro suave (anula la transición brusca de la v2). */
+#vibraCartBooking #vePoseArm{transform-box:fill-box;transform-origin:0% 0%;transition:none!important}
+#vibraCartBooking #vePoseArm.ve-waving{animation:veWave .95s ease-in-out 1}
+@keyframes veWave{0%,100%{transform:rotate(0deg)}30%{transform:rotate(-52deg)}60%{transform:rotate(-84deg)}80%{transform:rotate(-58deg)}}
+@media(prefers-reduced-motion:reduce){
+  #vibraCartBooking #vePoseSway,#vibraCartBooking #vePoseBreathe,#vibraCartBooking .ve-m-eye,
+  #vibraCartBooking #vePoseHair,#vibraCartBooking .ve-m-hairlock{animation:none!important}
+  #vibraCartBooking #vePoseArm.ve-waving{animation:none!important}
+  #vibraCartBooking svg[data-vibra-pose-image]{transition:none!important}
+  html body #veRoutePanel .ve-route-loading::before{animation:none!important}
+}
+</style>
 </head>
 <body>
 <div class="topbar"><div class="container header">
@@ -5703,64 +5793,70 @@ body.dark-mode #vibraCartBooking .ve-scene-sun{fill:#e5c8dc}
 <template id="vibraCartBookingTemplate">
   <section id="vibraCartBooking" aria-label="Reservas desde el carrito">
     <div class="vibra-booking-intro">
-      <!-- v2: escena vectorial SVG (sin pixel art); misma interaccion que el canvas -->
-      <svg data-vibra-pose-image viewBox="0 0 440 350" tabindex="0" role="button" aria-expanded="false" aria-label="Hablar con el personaje del carrito" aria-describedby="vibraCartDragHelp" xmlns="http://www.w3.org/2000/svg">
+      <!-- v3: mujer adulta elegante en SVG vectorial, con movimiento realista 3D; misma interacción -->
+      <svg data-vibra-pose-image viewBox="0 0 440 300" tabindex="0" role="button" aria-expanded="false" aria-label="Hablar con el personaje del carrito" aria-describedby="vibraCartDragHelp" xmlns="http://www.w3.org/2000/svg">
         <title>Hablar con el personaje del carrito</title>
-        <rect class="vibra-scene-wall" x="0" y="0" width="440" height="350"/>
-        <rect class="vibra-scene-floor" x="0" y="262" width="440" height="88"/>
-        <rect class="vibra-scene-frame" x="26" y="30" width="118" height="108" rx="10"/>
-        <rect class="ve-scene-sky" x="36" y="40" width="98" height="88" rx="6"/>
-        <path class="vibra-scene-trim" d="M85 40v88M36 84h98" fill="none"/>
-        <circle class="ve-scene-sun" cx="112" cy="60" r="12"/>
-        <rect class="vibra-scene-frame" x="300" y="42" width="86" height="64" rx="8"/>
-        <path class="vibra-scene-trim" d="M312 94l22-26 16 16 14-18 10 12" fill="none"/>
-        <circle class="ve-scene-sun" cx="360" cy="62" r="9"/>
-        <path class="ve-scene-leaf" d="M392 252c-4-26 2-44 14-56 2 20-2 40-14 56z"/>
-        <path class="ve-scene-leaf" d="M404 252c0-24 8-42 22-52-2 20-8 38-22 52z"/>
-        <path class="ve-scene-leaf" d="M398 252c-10-18-12-36-6-50 8 14 10 32 6 50z"/>
-        <path class="ve-scene-pot" d="M382 252h44l-6 34a8 8 0 0 1-8 6h-16a8 8 0 0 1-8-6z"/>
+        <rect class="vibra-scene-wall" x="0" y="0" width="440" height="300"/>
+        <rect class="vibra-scene-floor" x="0" y="238" width="440" height="62"/>
+        <rect class="vibra-scene-frame" x="26" y="24" width="118" height="104" rx="10"/>
+        <rect class="ve-scene-sky" x="36" y="34" width="98" height="84" rx="6"/>
+        <path class="vibra-scene-trim" d="M85 34v84M36 76h98" fill="none"/>
+        <circle class="ve-scene-sun" cx="112" cy="54" r="11"/>
+        <rect class="vibra-scene-frame" x="300" y="30" width="86" height="58" rx="8"/>
+        <path class="vibra-scene-trim" d="M312 76l22-24 16 15 14-17 10 11" fill="none"/>
+        <circle class="ve-scene-sun" cx="360" cy="50" r="8"/>
+        <path class="ve-scene-leaf" d="M392 212c-4-24 2-40 14-51 2 18-2 36-14 51z"/>
+        <path class="ve-scene-leaf" d="M404 212c0-22 8-38 22-47-2 18-8 34-22 47z"/>
+        <path class="ve-scene-leaf" d="M398 212c-10-16-12-32-6-45 8 13 10 29 6 45z"/>
+        <path class="ve-scene-pot" d="M382 212h44l-6 30a8 8 0 0 1-8 6h-16a8 8 0 0 1-8-6z"/>
         <g id="vePoseChar">
-          <ellipse class="ve-c-shadow" cx="0" cy="336" rx="56" ry="7"/>
-          <path class="ve-c-hair" d="M-38 120C-52 60-34 24 0 22 34 24 52 60 38 120l-4 96c-1 12-10 18-22 18H-12c-12 0-21-6-22-18z"/>
-          <path class="ve-c-skin" d="M-20 262h11l-2 52h-11z"/>
-          <path class="ve-c-skin" d="M9 262h11l2 52h-11z"/>
-          <path class="ve-c-sock" d="M-23 300h13l-1 16h-12z"/>
-          <path class="ve-c-sock" d="M10 300h13l1 16h-12z"/>
-          <path class="ve-c-shoe" d="M-25 316h17l3 12a6 6 0 0 1-6 7h-12a6 6 0 0 1-6-7z"/>
-          <path class="ve-c-shoe" d="M8 316h17l3 12a6 6 0 0 1-6 7H10a6 6 0 0 1-6-7z"/>
-          <path class="ve-c-skirt" d="M-31 206h62l15 60H-46z"/>
-          <path class="ve-c-pleat" d="M-16 208l-6 56M0 208v56M16 208l6 56M-26 208l-10 54M26 208l10 54"/>
-          <path class="ve-c-blouse" d="M-28 146h56l4 64H-32z"/>
-          <path class="ve-c-blouse-shade" d="M-28 176h56"/>
-          <path class="ve-c-collar" d="M-13 146l13 14 13-14-7-5H-6z"/>
-          <path class="ve-c-tie" d="M-7 160h14l-7 14z"/>
-          <circle class="ve-c-tie" cx="0" cy="162" r="2.6"/>
-          <path class="ve-c-sleeve" d="M-27 150l-8 22"/>
-          <path class="ve-c-arm" d="M-30 158l-8 38"/>
-          <circle class="ve-c-hand" cx="-39" cy="200" r="6"/>
-          <g id="vePoseArm">
-            <path class="ve-c-sleeve" d="M27 150l8 22"/>
-            <path class="ve-c-arm" d="M30 158l8 38"/>
-            <circle class="ve-c-hand" cx="39" cy="200" r="6"/>
+          <ellipse class="ve-c-shadow" cx="0" cy="284" rx="54" ry="6"/>
+          <g id="vePoseSway">
+            <g id="vePoseBreathe">
+              <g id="vePoseHair">
+                <path class="ve-m-hair" d="M-34 62C-46 20-28 8 0 8 28 8 46 20 34 62l4 106c0 28-14 38-38 38S-38 196-38 168z"/>
+              </g>
+              <path class="ve-m-skin" d="M-6 100h12l-2 18H-4z"/>
+              <path class="ve-m-blouse" d="M-24 116h48l5 58H-29z"/>
+              <path class="ve-m-blouse-shade" d="M-29 146h58"/>
+              <path class="ve-m-belt" d="M-28 168h56l1 10H-29z"/>
+              <path class="ve-m-skirt" d="M-28 178h56l8 92a6 6 0 0 1-6 7H-26a6 6 0 0 1-6-7z"/>
+              <path class="ve-m-skin" d="M-18 274h10l-1 8H-17z"/>
+              <path class="ve-m-skin" d="M8 274h10l1 8H10z"/>
+              <path class="ve-m-heel" d="M-20 282h14l2 5a3 3 0 0 1-3 4h-10a3 3 0 0 1-3-4z"/>
+              <path class="ve-m-heel" d="M6 282h14l2 5a3 3 0 0 1-3 4H9a3 3 0 0 1-3-4z"/>
+              <path class="ve-m-sleeve" d="M-24 122l-6 34"/>
+              <path class="ve-m-arm" d="M-27 152l-4 34"/>
+              <circle class="ve-m-hand" cx="-32" cy="190" r="5.5"/>
+              <g id="vePoseArm">
+                <path class="ve-m-sleeve" d="M24 122l6 30"/>
+                <path class="ve-m-arm" d="M30 150l6 38"/>
+                <circle class="ve-m-hand" cx="37" cy="192" r="5.5"/>
+              </g>
+              <g id="vePoseHead">
+                <ellipse class="ve-m-skin" cx="0" cy="78" rx="23" ry="26"/>
+                <path class="ve-m-hair" d="M-24 82C-26 48-14 34 0 34 14 34 26 48 24 82 18 64 12 58 6 56 2 66-2 66-6 56-12 58-18 64-24 82z"/>
+                <path class="ve-m-hairlock" d="M-24 78C-28 108-26 136-20 154l6-2C-18 128-18 104-16 82z"/>
+                <path class="ve-m-hairlock" d="M24 78C28 108 26 136 20 154l-6-2C18 128 18 104 16 82z"/>
+                <ellipse class="ve-m-eye" cx="-9" cy="80" rx="3" ry="4.4"/>
+                <ellipse class="ve-m-eye" cx="9" cy="80" rx="3" ry="4.4"/>
+                <circle class="ve-m-glint" cx="-8" cy="78.4" r="1.1"/>
+                <circle class="ve-m-glint" cx="10" cy="78.4" r="1.1"/>
+                <path class="ve-m-lash" d="M-13 74l-2-3M-5 74l2-3M5 74l-2-3M13 74l2-3"/>
+                <path class="ve-m-brow" d="M-14 70q5-3 9 0"/>
+                <path class="ve-m-brow" d="M5 70q5-3 9 0"/>
+                <ellipse class="ve-m-blush" cx="-16" cy="92" rx="4" ry="2.4"/>
+                <ellipse class="ve-m-blush" cx="16" cy="92" rx="4" ry="2.4"/>
+                <path class="ve-m-mouth" d="M-5 102Q0 106 5 102"/>
+                <circle class="ve-m-gold" cx="-23" cy="88" r="1.8"/>
+                <circle class="ve-m-gold" cx="23" cy="88" r="1.8"/>
+                <path class="ve-m-chain" d="M-12 118Q0 128 12 118"/>
+                <circle class="ve-m-gold" cx="0" cy="126" r="1.6"/>
+              </g>
+            </g>
           </g>
-          <rect class="ve-c-skin" x="-7" y="132" width="14" height="18"/>
-          <ellipse class="ve-c-skin" cx="0" cy="106" rx="27" ry="31"/>
-          <path class="ve-c-hair" d="M-29 108C-31 68-18 48 0 48c18 0 31 20 29 60-5-20-13-26-19-14-4-10-16-10-20 0-6-12-14-6-19 14z"/>
-          <path class="ve-c-hair" d="M-29 100c-6 32-3 68 3 86l7-2c-4-32-4-62-2-84z"/>
-          <path class="ve-c-hair" d="M29 100c6 32 3 68-3 86l-7-2c4-32 4-62 2-84z"/>
-          <path class="ve-c-bow" d="M30 72l14-10v20zM30 72l-14-10v20z"/>
-          <circle class="ve-c-bowknot" cx="30" cy="72" r="4"/>
-          <ellipse class="ve-c-eye" cx="-11" cy="108" rx="3.2" ry="4.6"/>
-          <ellipse class="ve-c-eye" cx="11" cy="108" rx="3.2" ry="4.6"/>
-          <circle class="ve-c-glint" cx="-10" cy="106.4" r="1.1"/>
-          <circle class="ve-c-glint" cx="12" cy="106.4" r="1.1"/>
-          <path class="ve-c-brow" d="M-15 98q4-3 8 0"/>
-          <path class="ve-c-brow" d="M7 98q4-3 8 0"/>
-          <ellipse class="ve-c-blush" cx="-18" cy="120" rx="4.5" ry="2.6"/>
-          <ellipse class="ve-c-blush" cx="18" cy="120" rx="4.5" ry="2.6"/>
-          <path class="ve-c-mouth" d="M-5 128Q0 133 5 128"/>
         </g>
-      </svg>
+      </svg>      </svg>
       <div class="vibra-booking-sign">
         <!-- MODIFICADO: letrero interactivo del carrito -->
         <p><strong data-vibra-cart-message aria-live="polite">¡Hola! ¿En qué puedo ayudarte?</strong></p>
@@ -6087,7 +6183,7 @@ function setSupabaseStatus(kind,message){
 function explainSupabaseError(error){
   const msg=String(error?.message||error?.error_description||error||'Error desconocido');
   if(/Invalid API key|No API key/i.test(msg))return 'La clave pública de Supabase no es válida.';
-  if(/Failed to fetch|NetworkError|fetch/i.test(msg))return 'No se pudo alcanzar Supabase por red. Revisa la URL del proyecto.';
+  if(/Failed to fetch|NetworkError|fetch/i.test(msg))return 'No se pudo contactar el servicio. Revisa tu conexión e inténtalo de nuevo.';
   if(/relation .* does not exist|Could not find the table/i.test(msg))return 'Supabase responde, pero faltan las tablas. Ejecuta supabase-setup.sql.';
   if(/permission denied|row-level security|policy/i.test(msg))return 'Supabase responde, pero faltan permisos o políticas RLS.';
   return 'No se pudo completar la acción. Inténtalo de nuevo.';
@@ -7869,7 +7965,7 @@ async function addressCandidates(query){
  });
  const publicSearch=async(candidate)=>{
   const params=new URLSearchParams({format:'jsonv2',addressdetails:'1',limit:'6',countrycodes:'mx',q:candidate.query});
-  const response=await fetch('https://nominatim.openstreetmap.org/search?'+params,{headers:{Accept:'application/json','Accept-Language':'es-MX'},signal:AbortSignal.timeout(6000)});
+  const response=await fetch('https://nominatim.openstreetmap.org/search?'+params,{headers:{Accept:'application/json','Accept-Language':'es-MX'},signal:window.veAddrSignal(6000)});
   if(!response.ok)throw Error('Buscador no disponible');
   const rows=await response.json();
   if(!Array.isArray(rows))throw Error('Respuesta de direcciones inválida');
@@ -7878,7 +7974,7 @@ async function addressCandidates(query){
  };
  const photonSearch=async(candidate)=>{
   const params=new URLSearchParams({q:candidate.query,limit:'8',lat:'19.05',lon:'-104.3'});
-  const response=await fetch('https://photon.komoot.io/api/?'+params,{signal:AbortSignal.timeout(6000)});
+  const response=await fetch('https://photon.komoot.io/api/?'+params,{signal:window.veAddrSignal(6000)});
   if(!response.ok)throw Error('Buscador alternativo no disponible');
   const data=await response.json();
   if(!Array.isArray(data.features))throw Error('Respuesta de direcciones inválida');
@@ -7893,7 +7989,7 @@ async function addressCandidates(query){
   const backend=async()=>{
   if(supabaseClient){
    try{
-    const {data,error}=await supabaseClient.functions.invoke('catalog-address',{body:{query:candidate.query},signal:AbortSignal.timeout(4500)});
+    const {data,error}=await supabaseClient.functions.invoke('catalog-address',{body:{query:candidate.query},signal:window.veAddrSignal(4500)});
     if(!error&&!data?.error&&Array.isArray(data?.results)){
      responded=true;
      const rows=normalize(data.results,candidate.approx);
@@ -7914,7 +8010,7 @@ foodSearch=async function(query){const results=await addressCandidates(query);if
 function invalidateDestination(){checkout.lat=checkout.lng=null;checkout.distance=checkout.shipping=0;checkout.savedAddressId='';invalidateCommerceQuote();if(customerMarker&&clientMap){clientMap.removeLayer(customerMarker);customerMarker=null}if(publicFoodPin&&publicFoodMap){publicFoodMap.removeLayer(publicFoodPin);publicFoodPin=null}if(publicFoodRoute&&publicFoodMap){publicFoodMap.removeLayer(publicFoodRoute);publicFoodRoute=null}const info=document.getElementById('distanceInfo');if(info)info.textContent='Selecciona una dirección o marca la entrada.';document.getElementById('foodQuote').textContent='Confirma el nuevo destino para calcular el recorrido.';updateCommerceTotals()}
 async function setCustomerDestination(p,target){checkout.address=p.address||checkout.address||'Punto de entrega';checkout.delivery='delivery';checkout.lat=p.lat;checkout.lng=p.lng;invalidateCommerceQuote();for(const id of ['foodDestination','clientAddress']){const field=document.getElementById(id);if(field)field.value=checkout.address}if(publicFoodMap){if(publicFoodPin)publicFoodPin.setLatLng([p.lat,p.lng]);else{publicFoodPin=L.marker([p.lat,p.lng],{draggable:true,icon:labeledFoodPin('destination')}).addTo(publicFoodMap);publicFoodPin.on('dragend',e=>{const ll=e.target.getLatLng();setCustomerDestination({lat:ll.lat,lng:ll.lng,address:checkout.address},'public').catch(err=>toast(err.message,'error'))})}publicFoodMap.setView([p.lat,p.lng],17)}if(target==='cart'&&clientMap){if(customerMarker)customerMarker.setLatLng([p.lat,p.lng]);else{customerMarker=L.marker([p.lat,p.lng],{draggable:true,icon:labeledFoodPin('destination')}).addTo(clientMap);customerMarker.on('dragend',e=>{const ll=e.target.getLatLng();setCustomerDestination({lat:ll.lat,lng:ll.lng,address:checkout.address},'cart').catch(err=>toast(err.message,'error'))})}clientMap.setView([p.lat,p.lng],17)}await quoteFoodRoute()}
 chooseFoodDestination=async function(lat,lng){return setCustomerDestination({lat,lng,address:checkout.address||'Punto de entrega'},'public')};
-function attachAddressLookup(input,query,choose,changed,current=()=>true){let timer,serial=0;const host=document.createElement('div');host.className='address-suggestions';host.setAttribute('aria-live','polite');input.after(host);input.setAttribute('autocomplete','off');const search=async()=>{clearTimeout(timer);const value=query().trim();const turn=++serial,epoch=customerSerial;if(value.length<4){host.replaceChildren();return}host.textContent='Buscando direcciones…';try{const results=await addressCandidates(value);if(turn!==serial||epoch!==customerSerial||!host.isConnected||!current())return;host.innerHTML=results.length?results.map((r,i)=>`<button type="button" class="address-suggestion" data-suggestion="${i}">${UI.pin}<span>${esc(r.address)}<small>${['building','amenity'].includes(r.precision)?'Revisa el pin de la entrada':'Ubicación aproximada; ajusta el pin a la entrada'}</small></span></button>`).join(''):'<p class="small">Sin coincidencias. Añade colonia y municipio, utiliza GPS o marca la entrada.</p>';host.querySelectorAll('[data-suggestion]').forEach(b=>b.onclick=async()=>{if(epoch!==customerSerial||!current())return;serial++;clearTimeout(timer);host.replaceChildren();try{await choose(results[Number(b.dataset.suggestion)])}catch(e){toast(e.message,'error')}})}catch(e){if(turn===serial&&host.isConnected)host.textContent=e.message}};input.oninput=()=>{serial++;host.replaceChildren();changed();clearTimeout(timer);timer=setTimeout(search,450) } ;input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();search()}if(e.key==='Escape'){serial++;clearTimeout(timer);host.replaceChildren()} });return{search,invalidate:()=>{serial++;clearTimeout(timer);host.replaceChildren()}};}
+function attachAddressLookup(input,query,choose,changed,current=()=>true){let timer,serial=0;const host=document.createElement('div');host.className='address-suggestions';host.setAttribute('aria-live','polite');input.after(host);input.setAttribute('autocomplete','off');const search=async()=>{clearTimeout(timer);const value=query().trim();const turn=++serial,epoch=customerSerial;if(value.length<4){host.replaceChildren();return}host.textContent='Buscando direcciones…';try{const results=await addressCandidates(value);if(turn!==serial||epoch!==customerSerial||!host.isConnected||!current())return;host.innerHTML=results.length?results.map((r,i)=>`<button type="button" class="address-suggestion" data-suggestion="${i}">${UI.pin}<span>${esc(r.address)}<small>${['building','amenity'].includes(r.precision)?'Revisa el pin de la entrada':'Ubicación aproximada; ajusta el pin a la entrada'}</small></span></button>`).join(''):'<p class="small">Sin coincidencias. Añade colonia y municipio, utiliza GPS o marca la entrada.</p>';host.querySelectorAll('[data-suggestion]').forEach(b=>b.onclick=async()=>{if(epoch!==customerSerial||!current())return;serial++;clearTimeout(timer);host.replaceChildren();try{await choose(results[Number(b.dataset.suggestion)])}catch(e){toast(e.message,'error')}})}catch(e){if(turn===serial&&host.isConnected)host.textContent=e.message}};input.oninput=()=>{serial++;host.replaceChildren();changed();clearTimeout(timer);timer=setTimeout(search,300) } ;input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();search()}if(e.key==='Escape'){serial++;clearTimeout(timer);host.replaceChildren()} });return{search,invalidate:()=>{serial++;clearTimeout(timer);host.replaceChildren()}};}
 const destinationLookups=new Map();function bindDestinationSearch(input,target){if(!input)return;const lookup=attachAddressLookup(input,()=>input.value,p=>setCustomerDestination(p,target),()=>{checkout.address=input.value;invalidateDestination()});destinationLookups.set(input.id,lookup)}
 function runDestinationSearch(id,target){destinationLookups.get(id)?.search()}
 bindDestinationSearch(document.getElementById('foodDestination'),'public');document.getElementById('foodSearchDestination').onclick=()=>runDestinationSearch('foodDestination','public');
@@ -8017,7 +8113,7 @@ function renderPreparation(){document.querySelectorAll('[data-prep-order]').forE
 // MODIFICADO: usar también las respuestas vacías confirmadas.
 async function openMyOrders(){
  const owner=customerSession?.user?.id;
- if(!owner){renderCustomerProfile();openModal('customerProfileModal');toast('Inicia sesión para consultar únicamente tus pedidos.','info');return}
+ if(!owner){renderCustomerProfile();openModal('customerProfileModal');toast('Inicia sesión para ver tus pedidos.','info');return}
  const epoch=trackingEpoch,m=v4Modal('myOrdersModal','Mis reservaciones'),host=m.querySelector('.modal-body');
  m.classList.add('modal-followup');
  const hasSnapshot=veHasTrackingSnapshot(owner,epoch);
@@ -8036,7 +8132,7 @@ async function openMyOrders(){
   host.prepend(notice);notice.querySelector('button').onclick=openMyOrders;
  }
 }
-function paintMyOrders(){const host=document.getElementById('myOrdersModal')?.querySelector('.modal-body');if(!host)return;host.innerHTML=`<p class="small muted">Pedidos asociados a tu cuenta. Solo tú puedes consultarlos al iniciar sesión.</p>${v6Pending&&v6Pending.owner===customerSession?.user?.id?`<div class="followup-card"><h3>Pedido ${esc(v6Pending.order.folio)}</h3><p>Pago pendiente de finalizar.</p>${panelButton('resumeFromOrders','Continuar pago',UI.receipt,'secondary')}</div>`:''}<div class="followup-list">${trackingOrders.map(o=>`<article class="followup-card"><h3>Pedido ${esc(o.folio)} · ${money(o.total)}</h3><span class="followup-stage">${esc(stageLabels[o.fulfillment_stage]||o.status)}</span><p>Pago: ${esc(ticketPaymentLabel(o.payment_status))}</p><p class="prep-clock" data-prep-order="${esc(o.id)}">${esc(preparationText(o))}</p><p>${esc(o.delivery_type==='delivery'?o.delivery_address:'Recoger en el local')}</p><p class="small">Referencia del pedido: ${esc(o.payment_reference||'No aplica')}</p><div class="toolbar"><button class="btn secondary" data-track-pdf="${esc(o.id)}">${UI.download}<span>Ticket</span></button>${o.chat_open?`<button class="btn" data-track-chat="${esc(o.id)}">${CHAT_ICON}<span>Conversar con el local</span></button>`:''}</div></article>`).join('')||'<p>Todavía no hay pedidos disponibles para seguimiento.</p>'}</div><p class="small muted">${trackingConfig.notifications_enabled?'Recibirás avisos aquí cuando el administrador confirme pago, preparación y entrega.':'El local gestiona las confirmaciones por llamada o WhatsApp. Puedes consultar el estado del pedido aquí.'}</p>`;host.querySelectorAll('[data-track-chat]').forEach(b=>b.onclick=()=>openOrderChat(b.dataset.trackChat));host.querySelectorAll('[data-track-pdf]').forEach(b=>b.onclick=e=>panelRun(e.currentTarget,async()=>{const raw=trackingOrders.find(o=>o.id===b.dataset.trackPdf);ticketDownload(await buildPdf(cloudOrderToState(raw)),'pedido-'+raw.folio+'.pdf')}));document.getElementById('resumeFromOrders')?.addEventListener('click',()=>{closeModal('myOrdersModal');resumePending()})}
+function paintMyOrders(){const host=document.getElementById('myOrdersModal')?.querySelector('.modal-body');if(!host)return;host.innerHTML=`<p class="small muted">Pedidos asociados a tu cuenta. Solo tú puedes consultarlos al iniciar sesión.</p>${v6Pending&&v6Pending.owner===customerSession?.user?.id?`<div class="followup-card"><h3>Pedido ${esc(v6Pending.order.folio)}</h3><p>Pago pendiente de finalizar.</p>${panelButton('resumeFromOrders','Continuar pago',UI.receipt,'secondary')}</div>`:''}<div class="followup-list">${trackingOrders.map(o=>`<article class="followup-card"><h3>Pedido ${esc(o.folio)} · ${money(o.total)}</h3><span class="followup-stage">${esc(stageLabels[o.fulfillment_stage]||o.status)}</span><p>Pago: ${esc(ticketPaymentLabel(o.payment_status))}</p><p class="prep-clock" data-prep-order="${esc(o.id)}">${esc(preparationText(o))}</p><p>${esc(o.delivery_type==='delivery'?o.delivery_address:'Recoger en el local')}</p><p class="small">Referencia del pedido: ${esc(o.payment_reference||'No aplica')}</p><div class="toolbar"><button class="btn secondary" data-track-pdf="${esc(o.id)}">${UI.download}<span>Ticket</span></button>${o.chat_open?`<button class="btn" data-track-chat="${esc(o.id)}">${CHAT_ICON}<span>Abrir chat</span></button>`:''}</div></article>`).join('')||'<p>Todavía no hay pedidos disponibles para seguimiento.</p>'}</div><p class="small muted">${trackingConfig.notifications_enabled?'Recibirás avisos aquí cuando el administrador confirme pago, preparación y entrega.':'El local gestiona las confirmaciones por llamada o WhatsApp. Puedes consultar el estado del pedido aquí.'}</p>`;host.querySelectorAll('[data-track-chat]').forEach(b=>b.onclick=()=>openOrderChat(b.dataset.trackChat));host.querySelectorAll('[data-track-pdf]').forEach(b=>b.onclick=e=>panelRun(e.currentTarget,async()=>{const raw=trackingOrders.find(o=>o.id===b.dataset.trackPdf);ticketDownload(await buildPdf(cloudOrderToState(raw)),'pedido-'+raw.folio+'.pdf')}));document.getElementById('resumeFromOrders')?.addEventListener('click',()=>{closeModal('myOrdersModal');resumePending()})}
 function paintNotifications(){const host=document.getElementById('notificationsModal').querySelector('.modal-body');host.innerHTML=trackingConfig.notifications_enabled?`<div>${trackingEvents.slice().sort((a,b)=>Number(b.id)-Number(a.id)).map(e=>`<article class="notification-item"><strong>${esc(e.title)}</strong><small>Pedido ${esc(trackingOrders.find(o=>o.id===e.order_id)?.folio||'')} · ${esc(new Date(e.created_at).toLocaleString('es-MX'))}</small></article>`).join('')||'<p>Sin avisos nuevos.</p>'}${trackingOrders.filter(o=>o.chat_open&&o.last_message_sender==='admin').map(o=>`<article class="notification-item">El local respondió en el pedido ${esc(o.folio)}.</article>`).join('')}</div>`:'<p>El administrador desactivó los avisos automáticos. Las confirmaciones se realizan por llamada o WhatsApp.</p>';}
 async function openNotifications(){if(!customerSession?.user?.id){renderCustomerProfile();openModal('customerProfileModal');return}v4Modal('notificationsModal','Notificaciones');openModal('notificationsModal');try{await refreshTracking();paintNotifications();trackingSeen=Math.max(trackingSeen,...trackingEvents.map(e=>Number(e.id)));persistTracking();renderTrackingButtons()}catch(e){document.getElementById('notificationsModal').querySelector('.modal-body').textContent=e.message}}
 async function recoverLocalTracking(){return} // No recuperar pedidos antiguos del navegador.
@@ -13619,7 +13715,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   // MODIFICADO: personaje original estilo RPG, con animación por fotogramas.
   const charEl=poseImage.querySelector('#vePoseChar'),armEl=poseImage.querySelector('#vePoseArm');
   // v2: la escena es SVG; el personaje ya no usa sprite de píxeles.
-  let frame=0,drawerOpen=false,hasSpoken=false,facing=1,lastElapsed=0,drag=null,ignoreClick=false;
+  let frame=0,drawerOpen=false,hasSpoken=false,facing=1,veYaw=0,veYawStart=0,lastElapsed=0,drag=null,ignoreClick=false;
   const walkTime=1500; // MODIFICADO: caminar al centro para conversar.
   const mix=(a,b,t)=>a+(b-a)*t;
   const nextQuestion=panel.querySelector('[data-vibra-next-question]');
@@ -13630,15 +13726,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     [()=>'¿Te gustaría consultar nuestros servicios?', '[data-booking-kind="service"]']
   ];
 
+  function veApplyYaw(){if(poseImage)poseImage.style.transform='perspective(700px) rotateY('+veYaw+'deg)';}
   function paintCharacter(elapsed,wave=false){
     lastElapsed=elapsed;
     const progress=Math.min(1,elapsed/walkTime);
-    const x=Math.round(mix(-152,0,progress));
+    const eased=1-Math.pow(1-progress,3); /* ease-out: entrada suave, sin pasos bruscos */
+    const x=Math.round(mix(-152,0,eased));
     const walking=progress>0&&progress<1;
-    const step=walking?Math.floor(elapsed/140)%4:0;
-    const bob=walking&&step%2===1?-3:0;
-    if(charEl)charEl.setAttribute('transform','translate('+(220+x)+' '+bob+') scale('+facing+',1)');
-    if(armEl)armEl.style.transform=wave?'rotate(-100deg)':'rotate(0deg)';
+    const bob=walking?Math.sin(progress*Math.PI*4)*-2.5:0; /* balanceo continuo, no saltos */
+    if(charEl)charEl.setAttribute('transform','translate('+(220+x)+' '+bob.toFixed(1)+')');
+    if(wave&&armEl)armEl.classList.add('ve-waving');
+    veApplyYaw();
   }
   function talk(){
     hasSpoken=true;
@@ -13653,7 +13751,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   function animatePose(){
     cancelAnimationFrame(frame);
     hasSpoken=false;
-    facing=1;
+    facing=1;veYaw=0;veApplyYaw();
     const total=walkTime;
     if(reducedMotion.matches){
       paintCharacter(total);
@@ -13695,7 +13793,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }).observe(drawer,{attributes:true,attributeFilter:['class']});
   poseImage.addEventListener('pointerdown',event=>{
     if(event.isPrimary&&event.button===0){
-      drag={id:event.pointerId,x:event.clientX};
+      drag={id:event.pointerId,x:event.clientX};veYawStart=veYaw;
       ignoreClick=false;
       poseImage.setPointerCapture(event.pointerId);
     }
@@ -13703,35 +13801,30 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   poseImage.addEventListener('pointermove',event=>{
     if(drag?.id!==event.pointerId)return;
     const distance=event.clientX-drag.x;
-    if(Math.abs(distance)<16)return;
+    if(Math.abs(distance)<8)return;
     ignoreClick=true;
-    facing=distance<0?-1:1;
-    paintCharacter(lastElapsed);
+    veYaw=Math.max(-30,Math.min(30,veYawStart+distance*0.22));
+    veApplyYaw();
   });
   for(const event of ['pointerup','pointercancel','lostpointercapture']){
     poseImage.addEventListener(event,()=>{drag=null});
   }
-  // NUEVO: el saludo manual muestra las acciones y levanta la mano.
+  // v3: el saludo manual muestra las acciones y levanta la mano con
+  // una animacion suave (sin el parpadeo brusco de 130 ms de la v2).
   function greet(){
     talk();
-    if(!reducedMotion.matches&&!frame){
-      paintCharacter(lastElapsed,true);
-      frame=requestAnimationFrame(start=>{
-        function wave(now){
-          paintCharacter(lastElapsed,now-start<520&&Math.floor((now-start)/130)%2===0);
-          if(now-start<520)frame=requestAnimationFrame(wave);
-          else frame=0;
-        }
-        wave(start);
-      });
+    if(armEl&&!reducedMotion.matches){
+      armEl.classList.remove('ve-waving');
+      try{void armEl.getBBox();}catch(e){}
+      armEl.classList.add('ve-waving');
     }
   }
   poseImage.addEventListener('click',()=>{if(!ignoreClick)greet();ignoreClick=false});
   poseImage.addEventListener('keydown',event=>{
     if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
       event.preventDefault();
-      facing=event.key==='ArrowLeft'?-1:1;
-      paintCharacter(lastElapsed);
+      veYaw=event.key==='ArrowLeft'?-28:28;
+      veApplyYaw();
       return;
     }
     if(event.key!=='Enter'&&event.key!==' ')return;
@@ -15656,7 +15749,7 @@ async function loadTripDestinations(root){
   const header=document.querySelector('.topbar .container.header');
   const anchor=document.getElementById('notificationsBtn')||document.getElementById('cartBtn');
   if(header){
-    const radar=addBtn('vibraLocateBtn','icon-btn','Cómo llegar desde mi ubicación','<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>',()=>{if(typeof window.v17RouteToBusiness==='function')window.v17RouteToBusiness();});
+    const radar=null; /* v3: la diana del navbar se retira; el único punto de entrada es el botón del hero. */
     const fav=addBtn('vibraFavoritesBtn','icon-btn','Guardados y favoritos','<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>',()=>{if(typeof window.v12OpenFavorites==='function')window.v12OpenFavorites();});
     [radar,fav].forEach(function(btn){if(btn){if(anchor)header.insertBefore(btn,anchor);else header.append(btn);}});
   }
@@ -15712,7 +15805,7 @@ async function loadTripDestinations(root){
        El sitio tiene 6 (tema, radar, favoritos, notificaciones, admin, mis
        pedidos); el diseño muestra 4, pero los 6 son funcionales y no se pueden
        quitar. Van todos en la misma píldora para que el encabezado quede limpio. */
-    var DOCK_IDS=['themeBtn','vibraLocateBtn','notificationsBtn','adminBtn'];
+    var DOCK_IDS=['themeBtn','notificationsBtn','adminBtn'];
     function ensureDockButtons(){
       var dock=document.querySelector('.ve-utility-dock');
       if(!dock)return;
@@ -15837,21 +15930,7 @@ async function loadTripDestinations(root){
     }
     setLocator(locatorActive);
   }
-  function ensureRouteButton(){
-    var card=document.querySelector('#foodDeliveryPlanner>.section-card');
-    if(!card||card.querySelector('.ve-route-btn'))return;
-    var btn=document.createElement('button');
-    btn.type='button';
-    btn.className='ve-route-btn';
-    btn.innerHTML=ICONS.route+'<span>Cómo llegar</span>';
-    btn.addEventListener('click',function(){
-      /* v2: igual que la diana del navbar: geolocaliza y dibuja la ruta al local. */
-      var aside=document.querySelector('#foodDeliveryPlanner>aside');
-      if(aside)aside.scrollIntoView({behavior:'smooth',block:'nearest'});
-      if(typeof window.v17RouteToBusiness==='function')window.v17RouteToBusiness();
-    });
-    card.appendChild(btn);
-  }
+  function ensureRouteButton(){/* v3: la píldora "Cómo llegar" se retiró; el único punto de entrada es el botón del hero. */}
   var tries=0;
   function setup(){
     tries++;
@@ -15861,7 +15940,6 @@ async function loadTripDestinations(root){
       return;
     }
     ensureMapControls();
-    ensureRouteButton();
     /* El mapa Leaflet se inicializa con retraso; reintentar los controles. */
     if(tries<25)setTimeout(setup,400);
   }
@@ -16330,7 +16408,7 @@ function veFriendlyError(err){
   var msg=String((err&&(err.message||err.error_description))||err||'');
   if(!msg||msg==='[object Object]')return 'No se pudo completar la acción. Inténtalo de nuevo.';
   if(/Invalid API key|No API key/i.test(msg))return 'La clave pública de Supabase no es válida.';
-  if(/Failed to fetch|NetworkError|fetch failed|Network request failed|timeout|timed out/i.test(msg))return 'No hay conexión con el servidor. Revisa tu internet e inténtalo de nuevo.';
+  if(/Failed to fetch|NetworkError|fetch failed|Network request failed|timeout|timed out/i.test(msg))return 'No se pudo contactar el servicio. Revisa tu conexión e inténtalo de nuevo.';
   if(/relation .* does not exist|Could not find the table|table .* does not exist/i.test(msg))return 'Falta una tabla en Supabase. Ejecuta el archivo de configuración del servidor.';
   if(/permission denied|row-level security|RLS|policy|not authorized|unauthorized|JWT|expired|invalid token|session/i.test(msg))return 'Tu sesión no tiene permiso para esta acción. Inicia sesión de nuevo.';
   if(/duplicate|unique constraint|already exists/i.test(msg))return 'Ese dato ya existe. Revisa la información e inténtalo de nuevo.';
@@ -16544,7 +16622,7 @@ window.veShowRoutePanel=function(pos,o,routes,km,mins){
     +'&destination='+o.lat+','+o.lng+'&travelmode=driving';
   var a='https://maps.apple.com/?daddr='+o.lat+','+o.lng
     +'&saddr='+pos.lat+','+pos.lng+'&dirflg=d';
-  var html='<h4>Tu ruta al local</h4>';
+  var html='<h4>Tu ruta al local</h4><p class="small muted">'+routes.length+(routes.length===1?' ruta disponible':' rutas disponibles')+(routes.length===1?' · Solo hay una ruta posible para este trayecto.':'')+'</p>';
   routes.forEach(function(rt,i){
     var k=(rt.distance/1000).toFixed(1),m=Math.max(1,Math.round(rt.duration/60));
     html+='<button type="button" class="ve-route-option'+(i===0?' is-active':'')
@@ -16554,8 +16632,8 @@ window.veShowRoutePanel=function(pos,o,routes,km,mins){
       +'</span></button>';
   });
   html+='<p id="veTrafficNote" class="small muted" role="status"></p>'
-    +'<div class="ve-route-actions"><a class="btn" href="'+g+'" target="_blank" rel="noopener">Abrir navegación</a>'
-    +'<a class="btn secondary" href="'+a+'" target="_blank" rel="noopener">Apple Maps</a></div>';
+    +'<div class="ve-route-actions"><a class="btn" href="'+g+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Google Maps</span></a>'
+    +'<a class="btn secondary" href="'+a+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.36-2.03-.266-3.75 1.106-4.61 1.106zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.702z"/></svg><span>Apple Maps</span></a></div>';
   panel.innerHTML=html;
   panel.querySelectorAll('.ve-route-option').forEach(function(b){
     b.onclick=function(){
@@ -16650,7 +16728,7 @@ function veRailTick(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',veRailTick,{once:true});
 else veRailTick();
-/* ---------- 3. Admin > Mapas y claves: campo "Clave de rutas y trafico" ---------- */
+/* ---------- 3. Admin > Ubicación y pin > Proveedor cartográfico: campo "Clave de rutas y trafico" ---------- */
 function veInjectTomtomField(){
   var card=document.querySelector('#cartoApiKey')?document.querySelector('#cartoApiKey').closest('.section-card'):null;
   if(!card||document.getElementById('veTomtomKey'))return;
@@ -16696,6 +16774,395 @@ function veInjectTomtomField(){
 }
 new MutationObserver(veInjectTomtomField).observe(document.body,{childList:true,subtree:true});
 veInjectTomtomField();
+})();
+</script>
+<script id="ve-uniform-v3">
+/* VE-UNIFORM v3: "Cómo llegar" rápido (caché de posición + fix rápido
+   + watch con tope), toasts deduplicados, chat sin cierres en falso,
+   búsqueda de domicilios con caché y aborto, botón Restablecer.
+   No renombra funciones ni cambia IDs. La clave de rutas NUNCA se
+   escribe en este archivo. */
+(function(){
+'use strict';
+/* ---------- 1. Última posición conocida (localStorage, 10 min) ---------- */
+function veReadLastPosition(){
+  try{
+    var c=JSON.parse(localStorage.getItem('vibra.lastPosition.v1')||'null');
+    if(c&&isFinite(c.lat)&&isFinite(c.lng))return c;
+  }catch(e){}
+  return null;
+}
+function veSaveLastPosition(coords){
+  try{
+    localStorage.setItem('vibra.lastPosition.v1',JSON.stringify({
+      lat:coords.latitude,lng:coords.longitude,accuracy:coords.accuracy||null,at:Date.now()
+    }));
+  }catch(e){}
+}
+function veDistanceM(lat1,lng1,lat2,lng2){
+  var r=6371000,toRad=function(d){return d*Math.PI/180;};
+  var a=Math.sin(toRad(lat2-lat1)/2)*Math.sin(toRad(lat2-lat1)/2)
+    +Math.cos(toRad(lat1))*Math.cos(toRad(lat2))
+    *Math.sin(toRad(lng2-lng1)/2)*Math.sin(toRad(lng2-lng1)/2);
+  return 2*r*Math.asin(Math.sqrt(a));
+}
+/* ---------- 1. Geolocalización rápida (sustituye al watch de 27 s) ---------- */
+window.vibraPrecisePosition=function(){
+  return new Promise(function(resolve,reject){
+    if(!navigator.geolocation)return reject(new Error('GPS no disponible en este dispositivo.'));
+    if(!window.isSecureContext)return reject(new Error('Se requiere conexión segura (HTTPS) para usar tu ubicación.'));
+    if(window.__veForcedPos){
+      var fp=window.__veForcedPos;
+      resolve({coords:{latitude:fp.lat,longitude:fp.lng,accuracy:fp.accuracy||25}});
+      return;
+    }
+    var done=false,best=null,watchId=null,started=Date.now();
+    var finish=function(p,err){
+      if(done)return;done=true;
+      try{if(watchId!==null)navigator.geolocation.clearWatch(watchId);}catch(e){}
+      if(p){veSaveLastPosition(p.coords);resolve(p);return;}
+      var stale=veReadLastPosition();
+      if(stale){resolve({coords:{latitude:stale.lat,longitude:stale.lng,accuracy:stale.accuracy||120},stale:true});return;}
+      var m=err&&err.message?String(err.message):'';
+      if(/denied|permiso|permission/i.test(m))reject(new Error('Activa el permiso de ubicación en tu navegador para usar "Cómo llegar".'));
+      else reject(new Error('No pudimos fijar tu ubicación. Toca el mapa para marcar tu punto de partida o inténtalo de nuevo.'));
+    };
+    /* 1) Fix rápido (hasta 8 s; acepta fixes en caché de hasta 60 s). */
+    navigator.geolocation.getCurrentPosition(function(p){finish(p);},function(){
+      /* 2) Solo si el fix rápido falla: watch preciso con tope total ~10 s. */
+      var remaining=Math.max(1500,10000-(Date.now()-started));
+      var timer=setTimeout(function(){finish(best);},remaining);
+      watchId=navigator.geolocation.watchPosition(function(p){
+        if(!best||p.coords.accuracy<best.coords.accuracy)best=p;
+        if(p.coords.accuracy<=15){clearTimeout(timer);finish(best);}
+      },function(e){clearTimeout(timer);finish(best||null,e);},
+      {enableHighAccuracy:true,maximumAge:0,timeout:10000});
+    },{enableHighAccuracy:true,maximumAge:60000,timeout:8000});
+  });
+};
+/* ---------- 1. Estado de carga inmediato en el botón y en el panel ---------- */
+function veSetRouteLoading(on){
+  var hero=document.querySelector('a.ve-hero-btn-ghost[href="#foodDeliveryPlanner"]');
+  if(hero){
+    if(on){
+      if(!hero.dataset.veOrigText)hero.dataset.veOrigText=hero.textContent;
+      hero.textContent='Buscando tu ubicación…';
+      hero.classList.add('is-loading');hero.setAttribute('aria-busy','true');
+    }else{
+      if(hero.dataset.veOrigText)hero.textContent=hero.dataset.veOrigText;
+      hero.classList.remove('is-loading');hero.removeAttribute('aria-busy');
+    }
+  }
+  var mapBtn=document.getElementById('foodGpsDestination');
+  if(mapBtn){mapBtn.classList.toggle('is-loading',!!on);mapBtn.setAttribute('aria-busy',on?'true':'false');}
+  var details=document.querySelector('#foodDeliveryPlanner>aside details');
+  if(details)details.open=true;
+  if(on){
+    var panel=document.getElementById('veRoutePanel');
+    if(!panel){
+      panel=document.createElement('div');panel.id='veRoutePanel';
+      var quote=document.getElementById('foodQuote');
+      if(quote&&quote.parentNode)quote.parentNode.insertBefore(panel,quote.nextSibling);
+    }
+    if(panel)panel.innerHTML='<h4>Tu ruta al local</h4><p class="ve-route-loading" role="status">Buscando tu ubicación…</p>';
+  }
+}
+function veShowRouteErrorIfEmpty(){
+  var p=document.getElementById('veRoutePanel');
+  if(!p||!p.querySelector('.ve-route-loading'))return;
+  p.innerHTML='<h4>Tu ruta al local</h4><p class="small muted">No pudimos calcular la ruta. Revisa tu conexión e inténtalo de nuevo.</p><button type="button" class="btn" id="veRouteRetry">Reintentar</button>';
+  var b=document.getElementById('veRouteRetry');
+  if(b)b.onclick=function(){if(typeof window.v17RouteToBusiness==='function')window.v17RouteToBusiness();};
+}
+function veRefinePosition(cached){
+  if(!navigator.geolocation||!window.isSecureContext)return;
+  if(window.__veRouteBusy)return;
+  navigator.geolocation.getCurrentPosition(function(p){
+    if(window.__veRouteBusy)return;
+    var d=veDistanceM(cached.lat,cached.lng,p.coords.latitude,p.coords.longitude);
+    var better=(p.coords.accuracy||999)<(cached.accuracy||999)*0.7;
+    if(d>40||better){
+      window.__veForcedPos={lat:p.coords.latitude,lng:p.coords.longitude,accuracy:p.coords.accuracy};
+      try{
+        if(typeof __veV17Orig==='function')__veV17Orig();
+      }catch(e){}
+      window.__veForcedPos=null;
+      veSaveLastPosition(p.coords);
+    }
+  },function(){},{enableHighAccuracy:true,maximumAge:0,timeout:12000});
+}
+/* ---------- 1. "Cómo llegar": caché inmediata + refinado en segundo plano ---------- */
+var __veV17Orig=window.v17RouteToBusiness;
+if(typeof __veV17Orig==='function'){
+  window.v17RouteToBusiness=async function(){
+    if(window.__veRouteBusy)return;
+    window.__veRouteBusy=true;
+    var runId=++window.__veRouteRun;
+    var cached=veReadLastPosition();
+    try{
+      veSetRouteLoading(true);
+      if(cached&&Date.now()-cached.at<600000){
+        /* Posición reciente: ruta inmediata con ella; se refina después. */
+        window.__veForcedPos={lat:cached.lat,lng:cached.lng,accuracy:cached.accuracy||50};
+        try{await __veV17Orig();}catch(e){}
+        window.__veForcedPos=null;
+        veSetRouteLoading(false);
+        veShowRouteErrorIfEmpty();
+        setTimeout(function(){veRefinePosition(cached);},0);
+        return;
+      }
+      try{await __veV17Orig();}catch(e){}
+      veSetRouteLoading(false);
+      veShowRouteErrorIfEmpty();
+    }finally{
+      if(window.__veRouteRun===runId)window.__veRouteBusy=false;
+      /* Seguridad: nunca dejar el botón bloqueado si algo se quedara colgado
+         (el id de ejecución evita pisar una ruta posterior). */
+      setTimeout(function(){if(window.__veRouteRun===runId){window.__veRouteBusy=false;veSetRouteLoading(false);}},45000);
+    }
+  };
+}
+/* ---------- 2. Toasts: un mismo texto, una sola vez cada ~4 s ---------- */
+if(typeof window.toast==='function'){
+  var __veToastV3=window.toast,__veToastSeen={};
+  window.toast=function(msg,kind){
+    var key=String(msg==null?'':msg)+'|'+String(kind==null?'':kind);
+    var now=Date.now();
+    if(__veToastSeen[key]&&now-__veToastSeen[key]<4000)return;
+    __veToastSeen[key]=now;
+    return __veToastV3(msg,kind);
+  };
+}
+/* ---------- 2. Cotización: si falla y no hay ruta, aviso con Reintentar ---------- */
+if(typeof window.quoteFoodRoute==='function'){
+  var __veQuoteOrig=window.quoteFoodRoute;
+  window.quoteFoodRoute=function(){
+    var p=__veQuoteOrig.apply(this,arguments);
+    if(p&&typeof p.then==='function'){
+      return p.then(function(v){return v;},function(e){
+        try{
+          var hasRoute=false;
+          try{hasRoute=!!(window.__veRouteLayers&&window.__veRouteLayers.length);}catch(_){}
+          try{if(typeof publicFoodRoute!=='undefined'&&publicFoodRoute)hasRoute=true;}catch(_){}
+          var el=document.getElementById('foodQuote');
+          if(el&&!hasRoute){
+            el.innerHTML='<p>No se pudo calcular el recorrido. Revisa tu conexión e inténtalo de nuevo.</p><button type="button" class="btn secondary" id="veQuoteRetry">Reintentar</button>';
+            var rb=document.getElementById('veQuoteRetry');
+            if(rb)rb.onclick=function(){if(typeof window.quoteFoodRoute==='function')window.quoteFoodRoute();};
+          }
+        }catch(_){}
+        throw e;
+      });
+    }
+    return p;
+  };
+}
+/* ---------- 3. Chat: burbuja sin datos obsoletos ---------- */
+function veHideStaleBubble(){
+  try{
+    var ok=false;
+    try{ok=typeof supabaseClient!=='undefined'&&!!supabaseClient&&typeof customerSession!=='undefined'&&!!(customerSession&&customerSession.user);}catch(e){ok=false;}
+    if(!ok){var b=document.getElementById('orderChatBubble');if(b)b.hidden=true;}
+  }catch(e){}
+}
+if(typeof window.refreshTracking==='function'){
+  var __veRefreshV3=window.refreshTracking;
+  window.refreshTracking=function(){
+    var r=__veRefreshV3.apply(this,arguments);
+    if(r&&typeof r.then==='function'){
+      return r.then(function(v){veHideStaleBubble();return v;},function(e){veHideStaleBubble();throw e;});
+    }
+    veHideStaleBubble();
+    return r;
+  };
+}
+if(typeof window.renderTrackingButtons==='function'){
+  var __veRtbV3=window.renderTrackingButtons;
+  window.renderTrackingButtons=function(){
+    var r=__veRtbV3.apply(this,arguments);
+    veHideStaleBubble();
+    veWrapBubble();
+    return r;
+  };
+}
+/* El sondeo periódico no llama a refreshTracking cuando no hay conexión:
+   en ese caso la burbuja también debe ocultarse. */
+setInterval(function(){
+  try{
+    var ready=false;
+    try{ready=typeof cloudReady!=='undefined'&&!!cloudReady;}catch(e){}
+    if(!ready)veHideStaleBubble();
+  }catch(e){}
+},10000);
+/* ---------- 3. Chat: "Mis reservaciones" nunca se queda colgada ---------- */
+function veOrdersFallback(){
+  try{
+    var m=document.getElementById('myOrdersModal');
+    if(!m||!m.classList.contains('show'))return;
+    var host=m.querySelector('.modal-body');if(!host)return;
+    var st=host.querySelector('.ve-orders-status');
+    if(!st||st.querySelector('#retryMyOrders'))return;
+    if(!/Consultando/.test(st.textContent))return;
+    var hasData=false;
+    try{hasData=typeof trackingOrders!=='undefined'&&trackingOrders.length>0;}catch(e){}
+    if(hasData){try{if(typeof paintMyOrders==='function')paintMyOrders();}catch(e){}return;}
+    st.innerHTML='<p>No se pudo consultar tus pedidos en este momento. Revisa tu conexión e inténtalo de nuevo.</p>';
+    var btn=document.createElement('button');
+    btn.type='button';btn.id='retryMyOrders';btn.className='btn secondary';
+    btn.innerHTML='<span>Reintentar</span>';
+    btn.onclick=function(){if(typeof window.openMyOrders==='function')window.openMyOrders();};
+    st.appendChild(btn);
+  }catch(e){}
+}
+if(typeof window.openMyOrders==='function'){
+  var __veOpenMyOrders=window.openMyOrders;
+  window.openMyOrders=function(){
+    var done=false;
+    var timer=setTimeout(function(){if(!done)veOrdersFallback();},12000);
+    var p=__veOpenMyOrders.apply(this,arguments);
+    if(p&&typeof p.then==='function'){
+      return p.then(function(v){done=true;clearTimeout(timer);veOrdersFallback();return v;},
+        function(e){done=true;clearTimeout(timer);throw e;});
+    }
+    done=true;clearTimeout(timer);return p;
+  };
+}
+/* ---------- 3. Chat: loadOrderMessages muestra texto amable si no pinta nada ---------- */
+if(typeof window.loadOrderMessages==='function'){
+  var __veLoadMsgs=window.loadOrderMessages;
+  window.loadOrderMessages=function(){
+    var r=__veLoadMsgs.apply(this,arguments);
+    if(r&&typeof r.then==='function'){
+      return r.then(function(v){
+        try{
+          var m=document.getElementById('orderChatModal');
+          if(m&&m.classList.contains('show')){
+            var th=document.getElementById('chatThread'),st=document.getElementById('chatStatus');
+            if(th&&!th.children.length&&st&&!st.textContent)
+              st.textContent='No se pudo cargar la conversación. Revisa tu conexión e inténtalo de nuevo.';
+          }
+        }catch(e){}
+        return v;
+      });
+    }
+    return r;
+  };
+}
+/* ---------- 3. Chat: sin sesión, el clic en la burbuja avisa claro ---------- */
+function veWrapBubble(){
+  try{
+    var b=document.getElementById('orderChatBubble');
+    if(!b||b.dataset.veWrapped)return;
+    b.dataset.veWrapped='1';
+    var orig=b.onclick;
+    b.onclick=function(){
+      var hasSession=false;
+      try{hasSession=!!(typeof customerSession!=='undefined'&&customerSession&&customerSession.user&&customerSession.user.id);}catch(e){}
+      if(!hasSession){try{if(typeof toast==='function')toast('Inicia sesión para ver tus pedidos.','info');}catch(e){}}
+      if(typeof orig==='function')return orig.call(b);
+    };
+  }catch(e){}
+}
+veWrapBubble();
+/* ---------- 5. Búsqueda de domicilios: señal abortable + caché + TomTom ---------- */
+window.__veAddrCtl=null;
+window.veAddrSignal=function(timeoutMs){
+  try{
+    if(typeof AbortSignal!=='undefined'&&typeof AbortSignal.any==='function'&&window.__veAddrCtl){
+      return AbortSignal.any([AbortSignal.timeout(timeoutMs),window.__veAddrCtl.signal]);
+    }
+  }catch(e){}
+  return AbortSignal.timeout(timeoutMs);
+};
+if(typeof window.addressCandidates==='function'){
+  var __veAddrOrig=window.addressCandidates;
+  var __veAddrCache=new Map();
+  window.addressCandidates=async function(query){
+    var key=String(query==null?'':query).trim().toLowerCase().replace(/\s+/g,' ');
+    if(__veAddrCache.has(key))return __veAddrCache.get(key).slice(0,5);
+    try{if(window.__veAddrCtl)window.__veAddrCtl.abort();}catch(e){}
+    window.__veAddrCtl=new AbortController();
+    var myCtl=window.__veAddrCtl;
+    var tkey='';
+    try{tkey=window.veTomTomKey?window.veTomTomKey():'';}catch(e){}
+    if(tkey){
+      try{
+        var url='https://api.tomtom.com/search/2/search/'+encodeURIComponent(String(query).trim())
+          +'.json?key='+encodeURIComponent(tkey)+'&countrySet=MX&limit=5&lat=19.05&lon=-104.3&language=es-MX';
+        var tr=await fetch(url,{signal:myCtl.signal});
+        if(tr.ok){
+          var tj=await tr.json();
+          var rows=(tj.results||[]).map(function(r){
+            return {
+              lat:r.position?r.position.lat:null,
+              lng:r.position?r.position.lon:null,
+              address:r.address?r.address.freeformAddress:'',
+              precision:/Point Address/i.test(r.type||'')?'building':'street'
+            };
+          }).filter(function(r){return r.lat!=null&&r.lng!=null&&r.address;});
+          if(rows.length){
+            rows=rows.slice(0,5);
+            __veAddrCache.set(key,rows);
+            if(__veAddrCache.size>20)__veAddrCache.delete(__veAddrCache.keys().next().value);
+            return rows;
+          }
+        }
+      }catch(e){if(e&&e.name==='AbortError')throw e;/* sin TomTom: sigue el buscador estándar */}
+    }
+    var rows2=await __veAddrOrig(query);
+    rows2=(rows2||[]).slice(0,5);
+    __veAddrCache.set(key,rows2);
+    if(__veAddrCache.size>20)__veAddrCache.delete(__veAddrCache.keys().next().value);
+    return rows2;
+  };
+}
+/* ---------- 6. Botón Restablecer en la columna del mapa ---------- */
+function veResetMap(){
+  try{
+    var map=null;try{map=publicFoodMap;}catch(e){}
+    try{if(typeof publicFoodPin!=='undefined'&&publicFoodPin&&map)map.removeLayer(publicFoodPin);}catch(e){}
+    try{publicFoodPin=null;}catch(e){}
+    try{(window.__veRouteLayers||[]).forEach(function(l){try{if(map)map.removeLayer(l);}catch(e){}});window.__veRouteLayers=[];}catch(e){}
+    try{if(typeof publicFoodRoute!=='undefined'&&publicFoodRoute&&map)map.removeLayer(publicFoodRoute);}catch(e){}
+    try{publicFoodRoute=null;}catch(e){}
+    try{lastQuote=null;}catch(e){}
+    try{
+      if(map)map.eachLayer(function(l){
+        try{
+          if(l&&l.getIcon&&l.getIcon()&&/v17-user-pin/.test((l.getIcon().options&&l.getIcon().options.html)||''))map.removeLayer(l);
+        }catch(e){}
+      });
+    }catch(e){}
+    try{var d=document.getElementById('foodDestination');if(d)d.value='';}catch(e){}
+    try{if(typeof checkout!=='undefined'&&checkout){checkout.lat=null;checkout.lng=null;checkout.address='';checkout.distance=0;checkout.shipping=0;}}catch(e){}
+    try{var sel=document.getElementById('foodSavedSelect');if(sel)sel.value='';}catch(e){}
+    try{var panel=document.getElementById('veRoutePanel');if(panel)panel.remove();}catch(e){}
+    try{var q=document.getElementById('foodQuote');if(q)q.textContent='Utiliza tu ubicación para localizar el establecimiento.';}catch(e){}
+    try{
+      var o=null;try{o=state&&state.config&&state.config.origin;}catch(e){}
+      if(map&&o&&o.lat!=null)map.setView([o.lat,o.lng],13);
+    }catch(e){}
+    try{if(typeof toast==='function')toast('Mapa restablecido.','ok');}catch(e){}
+  }catch(e){}
+}
+var __veResetTries=0;
+function veSetupReset(){
+  var rail=document.querySelector('#foodPublicMap .ve-map-rail');
+  if(!rail){if(++__veResetTries<40)setTimeout(veSetupReset,400);return;}
+  if(rail.querySelector('.ve-map-reset'))return;
+  var rb=document.createElement('button');
+  rb.type='button';rb.className='ve-map-reset';
+  rb.title='Restablecer pines y limpiar el mapa';
+  rb.setAttribute('aria-label','Restablecer pines y limpiar el mapa');
+  rb.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>';
+  rb.onclick=function(){veResetMap();};
+  rail.appendChild(rb);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',veSetupReset,{once:true});
+else veSetupReset();
+/* ---------- 1c. Seguridad: que no quede ni la píldora ni la diana ---------- */
+try{document.querySelectorAll('.ve-route-btn').forEach(function(b){b.remove();});}catch(e){}
+try{var __veLoc=document.getElementById('vibraLocateBtn');if(__veLoc)__veLoc.remove();}catch(e){}
 })();
 </script>
 </html>
