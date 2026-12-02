@@ -5950,6 +5950,58 @@ html body #foodDeliveryPlanner .ve-route-info #foodQuote{display:none!important}
   html body #foodDeliveryPlanner .section-card .ve-route-info{order:6!important}
 }
 </style>
+<style id="ve-uniform-v10">
+/* VE-UNIFORM v10: sugerencias de la calculadora flotando + tarjetas de
+   cotización del servidor en "Viajes realizados". */
+
+/* --- 1. La lista de sugerencias de origen/destino FLOTA, no empuja.
+   Causa raíz: attachAddressLookup inserta el host .address-suggestions
+   con input.after(host) dentro del .field; la regla absoluta solo
+   existe para #foodDeliveryPlanner (parte pública), así que en la
+   calculadora mandaba la regla base .address-suggestions{display:grid;
+   margin:8px 0} EN FLUJO: al llenarse, el .field crecía y deformaba
+   el grid del workspace (la lista se encimaba con "Resultado de
+   cotización"). El .field tampoco tenía position:relative, así que un
+   top:100% no anclaría al campo. Con position:relative en el campo y
+   la lista absoluta (ancho del campo, tope 240px con scroll, z-index
+   710 por encima del mapa y del resultado) la lista flota sin mover
+   nada. Tokens --ui-* (admin, conscientes del tema) para claro y
+   oscuro. --- */
+html body #adminContent .ve-trip .ve-trip-addresses .field{position:relative!important}
+html body #adminContent .ve-trip .ve-trip-addresses .field>.address-suggestions{
+  position:absolute!important;z-index:710;top:100%;left:0;right:0;
+  max-height:240px;overflow:auto;display:grid;gap:6px;font-size:13px;
+  background:var(--ui-surface)!important;color:var(--ui-text)!important;
+  border:1px solid var(--ui-border)!important;border-radius:8px;
+  box-shadow:var(--ui-shadow);margin:4px 0 0!important;padding:6px;overflow-wrap:anywhere;
+}
+html body #adminContent .ve-trip .ve-trip-addresses .field>.address-suggestions:empty{display:none!important}
+html body #adminContent .ve-trip .ve-trip-addresses .field>.address-suggestions :is(button,small,p){color:var(--ui-text)!important}
+html body #adminContent .ve-trip .ve-trip-addresses .field>.address-suggestions button{
+  width:100%;min-height:44px;background:var(--ui-raised)!important;
+  border:1px solid var(--ui-border)!important;color:var(--ui-text)!important;text-align:left;
+}
+html body #adminContent .ve-trip .ve-trip-addresses .field>.address-suggestions button:is(:hover,:focus-visible){outline:2px solid var(--ui-action)!important;outline-offset:-2px}
+
+/* --- 1b. El indicio del origen fuera de la fila de campos.
+   veSetupTripOriginHint lo inserta con field.after(p) DENTRO de
+   .ve-trip-addresses (grid auto-fit): el <p> era un ítem más del grid
+   y apretaba los campos en la misma fila. Con grid-column:1/-1 ocupa
+   su propia fila a ancho completo, debajo de los campos, sin cambiar
+   el texto ni el diseño. --- */
+html body #adminContent .ve-trip .ve-trip-addresses .ve-trip-origin-hint{grid-column:1/-1!important;margin:0!important}
+</style>
+<style id="ve-uniform-v11">
+/* VE-UNIFORM v11: bloqueo al entrar a "verificar masajistas
+   independientes". El arreglo vive en el codigo base (rep() del
+   constructor: stepper() idempotente y solo del asistente + un solo
+   observador de #viModal que se desconecta/re-observa + reviewUI()
+   con timeout), porque stepper() y los observadores estan dentro del
+   IIFE del script base y una capa no puede redefinirlos. Aqui solo el
+   respaldo CSS: la barra de pasos del asistente nunca se muestra en
+   el modal del admin (clase admin-secondary). */
+#viModal.admin-secondary .ve-vi-steps{display:none!important}
+</style>
 </head>
 <body>
 <div class="topbar"><div class="container header">
@@ -7637,7 +7689,7 @@ setTripDestination=async function(lat,lng){if(!tripMap)return;panelRouteReady=fa
  recalcTrip();
  }catch(e){if(serial===panelTripSerial&&view.isConnected&&activeAdmin==='trip'){if(status)status.textContent=e.message;recalcTrip();}}};
 renderTripAdmin=function(c){panelRouteReady=false;panelTripSerial++;tripKm=0;tripDestMarker=null;tripRouteLayer=null;panelBaseTrip(c);if(!panelAccess.owner){document.getElementById('useRate').disabled=true;document.getElementById('useRate').title='Solo el propietario guarda la tarifa';}c.insertAdjacentHTML('beforeend',`<div class="section-card"><h3>Registrar viaje realizado</h3><div class="admin-grid two">${panelField('panelTripCustomer','Cliente')}${panelField('panelTripReference','Folio de pedido')}${panelField('panelTripAmount','Importe cobrado por el viaje',0,'number')}${panelField('panelTripMaterials','Productos cobrados',0,'number')}${panelField('panelTripTip','Propina del repartidor',0,'number')}</div><div class="field"><label>¿Quién recibió el cobro?</label><select id="panelTripCollector" class="select"><option value="worker">Repartidor</option><option value="business">Negocio</option></select></div><div class="field"><label>Observaciones</label><textarea class="textarea" id="panelTripNotes"></textarea></div>${panelButton('panelTripRegister','Registrar viaje',UI.save)}<p class="small muted">La comisión se calcula al guardar. Los viajes anteriores conservan su desglose.</p></div>`);document.getElementById('panelTripRegister').onclick=e=>panelRun(e.currentTarget,async()=>{if(!panelRouteReady)throw Error('Calcula primero una ruta válida en el mapa.');const customer=document.getElementById('panelTripCustomer').value.trim();if(!customer)throw Error('Escribe el cliente.');const amount=Number(document.getElementById('panelTripAmount').value),materials=Number(document.getElementById('panelTripMaterials').value),tip=Number(document.getElementById('panelTripTip').value);if([amount,materials,tip].some(n=>!Number.isFinite(n)||n<0))throw Error('Los importes deben ser positivos o cero.');await panelCall('trip_save',{id:crypto.randomUUID(),customer,reference:document.getElementById('panelTripReference').value.trim(),origin:veTripOrigin(),destination:{address:document.getElementById('tripDestination').value,lat:tripDestMarker.getLatLng().lat,lng:tripDestMarker.getLatLng().lng},distance:tripKm,amount,materials,tip,collector:document.getElementById('panelTripCollector').value,notes:document.getElementById('panelTripNotes').value});renderAdminPane('history')},'Viaje registrado.');mountTripWorkspace(c);recalcTrip();};
-async function panelHistory(c,epoch){c.innerHTML=`<div class="section-card"><h3>Viajes realizados</h3><div class="admin-grid two">${panelField('panelFrom','Desde','','date')}${panelField('panelTo','Hasta','','date')}</div>${panelButton('panelHistoryFilter','Consultar',UI.search,'secondary')}<div class="notice" id="panelHistoryTotal" style="margin-top:12px"></div><div id="panelHistoryList"></div></div>`;async function load(){const trips=await panelCall('trips',{from:document.getElementById('panelFrom').value,to:document.getElementById('panelTo').value});if(epoch!==panelEpoch)return;document.getElementById('panelHistoryTotal').textContent=`${trips.length} viajes · ${trips.reduce((a,t)=>a+Number(t.data.distance),0).toFixed(2)} km · Cobrado: ${money(trips.reduce((a,t)=>a+Number(t.data.total),0))} · Hasta 500 registros`;document.getElementById('panelHistoryList').innerHTML=trips.length?trips.map(t=>{const d=t.data;return `<article class="section-card"><strong>${esc(d.customer)} · ${esc(d.reference||'')}</strong><p class="small muted">${esc(new Date(t.created_at).toLocaleString('es-MX'))} · ${esc(d.operator||t.created_by)}</p><p>Salida: ${esc(d.origin?.address||'')}<br>Destino: ${esc(d.destination?.address||'')}</p>${panelSettlement(d)}<p class="small">${esc(d.notes||'')}</p><p>${d.liquidated?'Liquidación confirmada':'Liquidación pendiente'}</p>${panelAccess.owner?`<button class="btn secondary" data-panel-settle="${esc(t.id)}" data-state="${d.liquidated?'false':'true'}">${UI.check}<span>${d.liquidated?'Reabrir liquidación':'Confirmar liquidación'}</span></button>`:''}</article>`}).join(''):'<p>No hay viajes en este periodo.</p>';veMergeTripQuotesIntoHistory(c,trips);c.querySelectorAll('[data-panel-settle]').forEach(b=>b.onclick=()=>panelRun(b,async()=>{await panelCall('settle',{id:b.dataset.panelSettle,done:b.dataset.state==='true'});await load()},'Liquidación actualizada.'))}document.getElementById('panelHistoryFilter').onclick=e=>panelRun(e.currentTarget,load);await load()}
+async function panelHistory(c,epoch){c.innerHTML=`<div class="section-card"><h3>Viajes realizados</h3><div class="admin-grid two">${panelField('panelFrom','Desde','','date')}${panelField('panelTo','Hasta','','date')}</div>${panelButton('panelHistoryFilter','Consultar',UI.search,'secondary')}<div class="notice" id="panelHistoryTotal" style="margin-top:12px"></div><div id="panelHistoryList"></div></div>`;async function load(){const trips=await panelCall('trips',{from:document.getElementById('panelFrom').value,to:document.getElementById('panelTo').value});if(epoch!==panelEpoch)return;document.getElementById('panelHistoryTotal').textContent=`${trips.length} viajes · ${trips.reduce((a,t)=>a+Number(t.data.distance),0).toFixed(2)} km · Cobrado: ${money(trips.reduce((a,t)=>a+Number(t.data.total),0))} · Hasta 500 registros`;document.getElementById('panelHistoryList').innerHTML=trips.length?trips.map(t=>{const d=t.data;if(d.status==='cotizada'||String(t.id||'').indexOf('quote-')===0)return veQuoteServerCard(t);return `<article class="section-card"><strong>${esc(d.customer)} · ${esc(d.reference||'')}</strong><p class="small muted">${esc(new Date(t.created_at).toLocaleString('es-MX'))} · ${esc(d.operator||t.created_by)}</p><p>Salida: ${esc(d.origin?.address||'')}<br>Destino: ${esc(d.destination?.address||'')}</p>${panelSettlement(d)}<p class="small">${esc(d.notes||'')}</p><p>${d.liquidated?'Liquidación confirmada':'Liquidación pendiente'}</p>${panelAccess.owner?`<button class="btn secondary" data-panel-settle="${esc(t.id)}" data-state="${d.liquidated?'false':'true'}">${UI.check}<span>${d.liquidated?'Reabrir liquidación':'Confirmar liquidación'}</span></button>`:''}</article>`}).join(''):'<p>No hay viajes en este periodo.</p>';veMergeTripQuotesIntoHistory(c,trips);c.querySelectorAll('[data-panel-settle]').forEach(b=>b.onclick=()=>panelRun(b,async()=>{await panelCall('settle',{id:b.dataset.panelSettle,done:b.dataset.state==='true'});await load()},'Liquidación actualizada.'));c.querySelectorAll('[data-ve-server-quote-ticket]').forEach(b=>b.onclick=()=>veDownloadServerQuoteTicket(b.dataset.veServerQuoteTicket));}document.getElementById('panelHistoryFilter').onclick=e=>panelRun(e.currentTarget,load);await load()}
 function panelSettlement(d){return `<div class="ticket-row"><span>Viaje</span><strong>${money(d.amount)}</strong></div><div class="ticket-row"><span>Productos íntegros para el negocio</span><strong>${money(d.materials)}</strong></div><div class="ticket-row"><span>Comisión del negocio</span><strong>${money(d.commission)}</strong></div><div class="ticket-row"><span>Propina del repartidor</span><strong>${money(d.tip)}</strong></div><div class="ticket-row total"><span>Ingreso del repartidor</span><strong>${money(d.worker_income)}</strong></div><div class="notice">${d.collector==='business'?'El negocio debe pagar al repartidor: '+money(Number(d.amount)-Number(d.commission)):'El repartidor debe entregar al negocio: '+money(Number(d.materials)+Number(d.commission))}</div>`}
 async function panelCommissions(c,epoch){const rule=await panelCall('commission_get');if(epoch!==panelEpoch)return;c.innerHTML=`<div class="section-card"><h3>Comisión del negocio sobre el viaje</h3><div class="notice">La comisión solo se aplica al importe del viaje. Los productos se entregan íntegros al negocio; la propina completa es del repartidor.</div><div class="admin-grid two"><div class="field"><label>Modalidad</label><select id="panelCommissionMode" class="select"><option value="percent">Porcentaje del viaje</option><option value="fixed">Cuota fija por viaje</option></select></div>${panelField('panelCommissionValue','Porcentaje o cuota',rule.value||0,'number')}</div>${panelButton('panelSaveCommission','Guardar comisión general')}<p class="small muted">Los viajes anteriores conservan su cálculo. Una cuota fija se limita al importe del viaje.</p></div><div id="panelCommissionHistory"></div>`;document.getElementById('panelCommissionMode').value=rule.mode||'percent';document.getElementById('panelSaveCommission').onclick=e=>panelRun(e.currentTarget,async()=>{const mode=document.getElementById('panelCommissionMode').value,value=Number(document.getElementById('panelCommissionValue').value);if(!Number.isFinite(value)||value<0||mode==='percent'&&value>100)throw Error('Captura una comisión válida.');await panelCall('commission_save',{mode,value})},'Comisión guardada para próximos viajes.');const history=document.getElementById('panelCommissionHistory');await panelHistory(history,epoch)}
 async function panelUsers(c,epoch){const users=await panelCall('staff_list');if(epoch!==panelEpoch)return;c.innerHTML=`<div class="section-card"><h3>Usuarios y permisos</h3><p class="small">Cada colaborador inicia sesión con su propio correo y contraseña. Primero crea su cuenta en Supabase Authentication; aquí asigna los módulos a su ID de usuario.</p><div class="admin-grid two">${panelField('panelStaffId','ID del usuario (UUID)')}${panelField('panelStaffName','Nombre del colaborador')}</div><div class="permission-grid">${adminTabs.filter(t=>['history','trip','deliveries','ticket','customers'].includes(t[0])).map(([id,label])=>`<label class="permission-option"><input type="checkbox" data-panel-module="${id}"><span>${esc(label)}</span></label>`).join('')}</div><p class="small muted">Productos, Personalización, Negocio e Integraciones requieren rol propietario en esta adaptación. Los permisos de datos se verifican en el servidor.</p>${panelButton('panelStaffSave','Guardar permisos')} ${panelButton('panelStaffClear','Limpiar',UI.close,'ghost')}</div><div class="section-card"><h3>Colaboradores</h3>${users.map(u=>`<div class="product-admin"><div><strong>${esc(u.data.name||u.id)}</strong><p class="small">${esc(u.id)} · ${u.data.enabled===false?'Inactivo':'Activo'}<br>${esc((u.data.modules||[]).join(', '))}</p></div><div class="row"><button class="icon-btn" data-panel-staff-edit="${esc(u.id)}" aria-label="Editar">${UI.edit}</button><button class="icon-btn" data-panel-staff-remove="${esc(u.id)}" aria-label="Revocar permisos">${UI.trash}</button></div></div>`).join('')||'<p>No hay colaboradores registrados.</p>'}</div>`;const clear=()=>{document.getElementById('panelStaffId').value='';document.getElementById('panelStaffName').value='';c.querySelectorAll('[data-panel-module]').forEach(x=>x.checked=false)};document.getElementById('panelStaffClear').onclick=clear;document.getElementById('panelStaffSave').onclick=e=>panelRun(e.currentTarget,async()=>{const id=document.getElementById('panelStaffId').value.trim();if(!/^[0-9a-f-]{36}$/i.test(id))throw Error('Escribe un UUID válido.');await panelCall('staff_save',{id,name:document.getElementById('panelStaffName').value.trim(),modules:[...c.querySelectorAll('[data-panel-module]:checked')].map(x=>x.dataset.panelModule)});renderAdminPane('users')},'Permisos guardados.');c.querySelectorAll('[data-panel-staff-edit]').forEach(b=>b.onclick=()=>{const u=users.find(x=>x.id===b.dataset.panelStaffEdit);document.getElementById('panelStaffId').value=u.id;document.getElementById('panelStaffName').value=u.data.name;c.querySelectorAll('[data-panel-module]').forEach(x=>x.checked=u.data.modules.includes(x.dataset.panelModule));c.scrollTop=0});c.querySelectorAll('[data-panel-staff-remove]').forEach(b=>b.onclick=()=>{if(confirm('¿Revocar todos los permisos de este colaborador?'))panelRun(b,async()=>{await panelCall('staff_remove',{id:b.dataset.panelStaffRemove});renderAdminPane('users')},'Permisos revocados.')})}
@@ -13454,7 +13506,7 @@ function renderPublic(){
  window.vibraMassageFilterValues={state:stateFilter,city:cityFilter,category:genderFilter,kind:serviceFilter};document.dispatchEvent(new CustomEvent('vibra-massage-filters-changed'));window.vibraFilterLocalProducts?.();
 }
 
-async function reviewUI(){if(typeof panelAccess==='undefined'||!(panelAccess.master||panelAccess.owner))return;const db=api();if(!db)return;const r=await db.from('vibra_independent_profiles').select('user_id,display_name,verification_document_path,verification_document_type').eq('verification_status','pending');if(r.error)throw r.error;adminSecondaryDialog(modal('Solicitudes de verificación',`<div class="vi-panel"><h3>Documentos pendientes de aprobación</h3><div id="viReviews"></div></div>`));$('viReviews').innerHTML=(r.data||[]).map(p=>`<div class="vi-panel"><strong>${safe(p.display_name)}</strong> · ${safe(p.verification_document_type)}<div class="vi-actions"><button class="btn secondary" data-review="view" data-id="${p.user_id}">Consultar documento</button><button class="btn" data-review="yes" data-id="${p.user_id}">Aprobar</button><button class="btn danger" data-review="no" data-id="${p.user_id}">Rechazar</button></div></div>`).join('')||'<p>Sin solicitudes pendientes.</p>';$('viReviews').onclick=async e=>{const btn=e.target.closest('[data-review]');if(!btn)return;const p=r.data.find(x=>x.user_id===btn.dataset.id);if(!p)return;try{if(btn.dataset.review==='view'){const out=await db.storage.from('vibra-independent-ids').createSignedUrl(p.verification_document_path,60);if(out.error)throw out.error;window.open(out.data.signedUrl,'_blank','noopener');return}if(!confirm(btn.dataset.review==='yes'?'¿Aprobar identificación tras revisarla?':'¿Rechazar esta identificación?'))return;const out=await db.rpc('vibra_independent_review',{p_user_id:p.user_id,p_approve:btn.dataset.review==='yes'});if(out.error)throw out.error;await reviewUI()}catch(err){message(err)}}}
+async function reviewUI(){if(typeof panelAccess==='undefined'||!(panelAccess.master||panelAccess.owner))return;const db=api();if(!db)return;adminSecondaryDialog(modal('Solicitudes de verificación',`<div class="vi-panel"><h3>Documentos pendientes de aprobación</h3><div id="viReviews"><p class="vi-note">Cargando solicitudes…</p></div></div>`));let r;try{r=await db.from('vibra_independent_profiles').select('user_id,display_name,verification_document_path,verification_document_type').eq('verification_status','pending').abortSignal(AbortSignal.timeout(12000));}catch(err){const el=document.getElementById('viReviews');if(el)el.innerHTML='<p>No se pudo cargar la lista de solicitudes. Inténtalo de nuevo.</p>';throw err;}if(r.error){const el=document.getElementById('viReviews');if(el)el.innerHTML='<p>No se pudo cargar la lista de solicitudes. Inténtalo de nuevo.</p>';throw r.error;}$('viReviews').innerHTML=(r.data||[]).map(p=>`<div class="vi-panel"><strong>${safe(p.display_name)}</strong> · ${safe(p.verification_document_type)}<div class="vi-actions"><button class="btn secondary" data-review="view" data-id="${p.user_id}">Consultar documento</button><button class="btn" data-review="yes" data-id="${p.user_id}">Aprobar</button><button class="btn danger" data-review="no" data-id="${p.user_id}">Rechazar</button></div></div>`).join('')||'<p>Sin solicitudes pendientes.</p>';$('viReviews').onclick=async e=>{const btn=e.target.closest('[data-review]');if(!btn)return;const p=r.data.find(x=>x.user_id===btn.dataset.id);if(!p)return;try{if(btn.dataset.review==='view'){const out=await db.storage.from('vibra-independent-ids').createSignedUrl(p.verification_document_path,60);if(out.error)throw out.error;window.open(out.data.signedUrl,'_blank','noopener');return}if(!confirm(btn.dataset.review==='yes'?'¿Aprobar identificación tras revisarla?':'¿Rechazar esta identificación?'))return;const out=await db.rpc('vibra_independent_review',{p_user_id:p.user_id,p_approve:btn.dataset.review==='yes'});if(out.error)throw out.error;await reviewUI()}catch(err){message(err)}}}
 function adminButton(){if(['business','design','profile'].includes(activeAdmin))return;  const c=$('adminContent');if(!c||!c.querySelector('.admin-pane,.section-card')||!c.querySelector('button'))return;if(typeof panelAccess==='undefined'||!(panelAccess.master||panelAccess.owner))return;if(c.querySelector('#viReviewAdmin'))return;const b=document.createElement('button');b.id='viReviewAdmin';b.className='btn secondary';b.textContent='Verificación de masajistas independientes';b.onclick=()=>reviewUI().catch(message);c.prepend(b)}
 function ageNote(){const age=$('vibraAccessAge');if(!age||age.querySelector('.vi-age-note'))return;const p=document.createElement('p');p.className='vi-age-note';p.textContent='Al ingresar aceptas interactuar con respeto, proteger la privacidad de otras personas y realizar consultas serias. No se tolera el acoso ni el uso indebido de información personal.';age.querySelector('.vibra-age-card')?.append(p)}
 let scheduled=false;function check(){scheduled=false;ageNote();if(user()&&typeof panelAccess!=='undefined'&&adminSession?.user?.id===user().id&&(panelAccess.owner||panelAccess.master||(panelAccess.modules||[]).length)){$('viCategoryPrompt')?.remove();checkedUser=user().id;accountCategory='privileged';}addAccountEntry();adminButton();if(user()&&checkedUser!==user().id&&!categoryPending)loadAccountCategory().catch(console.warn);if(!user()){checkedUser=null;accountCategory=null;$('viCategoryPrompt')?.remove()}}
@@ -16899,9 +16951,28 @@ function restoreDraft(){
 function stepper(){
   var body=document.querySelector('#viBody');if(!body)return;
   var title=(document.getElementById('viTitle')||{}).textContent||'';
+  /* VE-UNIFORM v11 (3): la barra de pasos es SOLO del asistente de
+     registro de masajista independiente. Antes se inyectaba en TODOS
+     los usos de modal(), incluido el del admin: "Solicitudes de
+     verificacion" casa con /verific/i -> paso 3. Los titulos del
+     asistente son "Masajista independiente", "Mi perfil . masajista
+     independiente" y "Editar mi servicio independiente"; fuera de
+     ellos (o sin formulario #viProfileForm/#viServiceForm) no hay
+     barra, y si hubiera una inyectada se retira. */
+  var isWizard=/masajista independiente|mi perfil/i.test(title)||/servicio/i.test(title)||document.getElementById('viProfileForm')||document.getElementById('viServiceForm');
+  var old=body.querySelector('.ve-vi-steps');
+  if(!isWizard){if(old)old.remove();return;}
   var step=/servicio/i.test(title)?2:/verific/i.test(title)?3:1;
-  var old=body.querySelector('.ve-vi-steps');if(old)old.remove();
-  var nav=document.createElement('div');nav.className='ve-vi-steps';nav.setAttribute('aria-label','Progreso del registro');
+  /* VE-UNIFORM v11 (1): idempotente. Antes SIEMPRE borraba y recreaba
+     la barra (remove + prepend = mutaciones en #viBody) y el
+     observador de #viModal volvia a disparar stepper() ante cada
+     mutacion: microtareas infinitas que colgaban el hilo principal
+     (ni clics, ni timers, ni pintado). Ahora, si la barra ya existe
+     con el paso correcto y en su sitio, NO se toca el DOM y el
+     observador no se re-dispara. */
+  if(old&&old.getAttribute('data-ve-step')===String(step)){if(body.firstChild!==old)body.prepend(old);return;}
+  if(old)old.remove();
+  var nav=document.createElement('div');nav.className='ve-vi-steps';nav.setAttribute('aria-label','Progreso del registro');nav.setAttribute('data-ve-step',String(step));
   ['1 · Perfil','2 · Publicación','3 · Verificación'].forEach(function(label,i){
     var s=document.createElement('span');s.className='ve-vi-step'+(i+1<step?' is-done':'');
     if(i+1===step)s.setAttribute('aria-current','step');s.textContent=label;nav.appendChild(s);
@@ -16917,13 +16988,39 @@ document.addEventListener('submit',function(e){
 document.addEventListener('input',function(e){
   if(e.target&&e.target.closest&&e.target.closest('#viModal'))saveDraft();
 },true);
+/* VE-UNIFORM v11 (2): UN SOLO observador interno sobre #viModal.
+   El callback se desconecta a si mismo antes de correr
+   restoreDraft()/stepper() y vuelve a observar despues: las mutaciones
+   que genera el propio stepper() (crear la barra la 1.a vez o cambiar
+   de paso) ya no re-disparan el callback. Junto con el stepper()
+   idempotente, el bucle de microtareas infinitas queda roto por dos
+   vias. El observador de document.body se desconecta en cuanto adjunta
+   el interno (antes cada mutacion del body adjuntaba uno nuevo: fuga
+   de observadores) y __veViWatch impide adjuntar mas de uno. */
+var __veViObserver=null;
+function __veViWatch(m){
+  if(__veViObserver||!m)return;
+  /* La barra se pinta ya al adjuntar: la 1.a apertura de modal()
+     ocurre antes de que exista el observador, asi que sin esto el
+     asistente no mostraria la barra hasta la 2.a mutacion. Se hace
+     ANTES de observar, para no registrar las propias mutaciones de
+     stepper(). */
+  restoreDraft();stepper();
+  __veViObserver=new MutationObserver(function(){
+    __veViObserver.disconnect();
+    try{restoreDraft();stepper();}finally{__veViObserver.observe(m,{childList:true,subtree:true});}
+  });
+  __veViObserver.observe(m,{childList:true,subtree:true});
+}
 if(document.getElementById('viModal')){
-  new MutationObserver(function(){restoreDraft();stepper();}).observe(document.getElementById('viModal'),{childList:true,subtree:true});
+  __veViWatch(document.getElementById('viModal'));
 }else{
-  new MutationObserver(function(){
+  var __veViBodyObserver=new MutationObserver(function(){
     var m=document.getElementById('viModal');if(!m)return;
-    new MutationObserver(function(){restoreDraft();stepper();}).observe(m,{childList:true,subtree:true});
-  }).observe(document.body,{childList:true,subtree:true});
+    __veViBodyObserver.disconnect();
+    __veViWatch(m);
+  });
+  __veViBodyObserver.observe(document.body,{childList:true,subtree:true});
 }
 /* Botones sin type dentro del modal independiente: nunca envian el form por accidente. */
 function fixViButtons(){
@@ -18581,5 +18678,98 @@ if(typeof setCustomerDestination==='function'){
   };
 }
 })();
+</script>
+<script id="ve-uniform-v10">
+/* VE-UNIFORM v10: (1) la lista de sugerencias de origen/destino en la
+   calculadora flota sin deformar el módulo (CSS v10) y se cierra al
+   pulsar fuera; (2) las cotizaciones que vienen del servidor en
+   "Viajes realizados" se pintan con su tarjeta de cotización (estado
+   Cotizada + Descargar ticket vía quote_get), no con la plantilla de
+   viaje. No se tocan trip_save, liquidar viajes reales, bindTripAdmin
+   ni attachAddressLookup. */
+'use strict';
+/* ---------- 2. Tarjeta de cotización del servidor ---------- */
+/* La fila del servidor trae data.status='cotizada' y data.amount =
+   data.total = 0 (para no inflar el "Cobrado"); el total real va en
+   data.notes ("... Total: $72.20") y el detalle SEMOV en data.semov.
+   La cabecera no pone el total (en la fila vale 0): pone el folio y
+   el estado; las notas llevan km/min/llegada/tráfico/total. */
+function veQuoteServerCard(t){
+  try{
+    var d=(t&&t.data)||{};
+    var folio=d.reference||d.folio||'';
+    var fecha='';try{fecha=new Date(t.created_at).toLocaleString('es-MX');}catch(e){}
+    var notes=String(d.notes||'').replace(/^Cotización interna · Estado: Cotizada · /,'');
+    var semovHtml='';
+    if(d.semov&&isFinite(Number(d.semov.oficial))&&isFinite(Number(d.semov.nuestro))){
+      var s=d.semov;
+      var diffTxt=s.diferencia>0?'Ahorro '+money(s.diferencia):s.diferencia<0?'Por arriba '+money(-s.diferencia):'Igual a la oficial';
+      semovHtml='<p class="small">SEMOV oficial '+money(s.oficial)+' · Tu precio '+money(s.nuestro)+' · '+diffTxt+'</p>';
+    }
+    return '<article class="section-card"><strong>Cotización '+esc(folio)+' · Estado: Cotizada</strong><p class="small muted">'+esc(fecha)+' · Estado: Cotizada</p><p>Salida: '+esc((d.origin&&d.origin.address)||'')+'<br>Destino: '+esc((d.destination&&d.destination.address)||'')+'</p>'+(notes?'<p class="small">'+esc(notes)+'</p>':'')+semovHtml+'<div class="toolbar"><button class="btn secondary" data-ve-server-quote-ticket="'+esc(t.id)+'"><span>Descargar ticket</span></button></div></article>';
+  }catch(e){return '';}
+}
+/* ---------- 2. Descargar el ticket de una cotización del servidor ---------- */
+/* quote_get devuelve la cotización con la forma completa del objeto
+   local q (id, folio, customer, origin, destination, km, minutes, eta,
+   trafficLabel, trafficDelayMin, total, competitiveDiscount, roundTrip,
+   vehicle, semov, includeSemov, status, created_at), lista para
+   veBuildTripTicket. Si quote_get falla (p. ej. el SQL aún no aplicado),
+   se usa la copia local de este dispositivo si existe; si no, aviso
+   amable sin romper el historial. */
+async function veDownloadServerQuoteTicket(id){
+  var q=null;
+  try{var r=await panelCall('quote_get',{id:id});if(r&&typeof r==='object')q=r;}catch(e){q=null;}
+  if(!q){try{q=veTripQuotesLoad().filter(function(x){return x.id===id;})[0]||null;}catch(e){q=null;}}
+  if(!q){toast('No se pudo recuperar la cotización del servidor. Inténtalo de nuevo.','error');return;}
+  try{
+    var blob=await veBuildTripTicket(q);
+    var url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download='ticket-viaje-'+(q.folio||id)+'.pdf';a.click();
+    setTimeout(function(){URL.revokeObjectURL(url);},1000);
+  }catch(e){toast(e.message,'error');}
+}
+/* ---------- 1. Cerrar la lista de sugerencias al pulsar fuera ---------- */
+/* attachAddressLookup solo cierra al elegir o con Escape. Este listener
+   (una sola vez, en toda la app) invalida los lookups de origen y
+   destino de la calculadora cuando el clic cae fuera de sus campos y
+   de sus listas. Al pulsar en el otro campo cierra solo la lista del
+   primero (así no quedan dos listas abiertas a la vez). El clic en una
+   sugerencia no pasa por aquí: el onclick del botón (fase de destino)
+   ya elige y limpia antes de que burbujee a document. El clic en
+   "Buscar destino" tampoco rompe nada: su handler asíncrono vuelve a
+   llamar a search() después, con un serial nuevo. */
+document.addEventListener('click',function(e){
+  try{
+    if(typeof activeAdmin==='undefined'||activeAdmin!=='trip')return;
+    var t=e.target;
+    var onOrg=t&&t.closest?t.closest('#tripOrigin'):null;
+    var onDst=t&&t.closest?t.closest('#tripDestination'):null;
+    var onList=t&&t.closest?t.closest('.address-suggestions'):null;
+    if(onList)return;
+    var destL=window.__veTripDestLookup||null;
+    var orgEl=document.getElementById('tripOrigin');
+    var orgL=orgEl&&orgEl.__veTripLookup?orgEl.__veTripLookup:null;
+    if(onOrg){if(destL)destL.invalidate();return;}
+    if(onDst){if(orgL)orgL.invalidate();return;}
+    if(destL)destL.invalidate();
+    if(orgL)orgL.invalidate();
+  }catch(err){}
+});
+</script>
+<script id="ve-uniform-v11">
+/* VE-UNIFORM v11: bloqueo al entrar a "verificar masajistas
+   independientes". Sin codigo funcional aqui a proposito: stepper()
+   y los observadores de #viModal viven dentro del IIFE del script
+   base (no son globales), asi que el arreglo esta en el propio codigo
+   base via rep() del constructor (stepper() idempotente con
+   data-ve-step + solo del asistente; un solo observador interno que
+   se desconecta antes de correr y vuelve a observar despues; el
+   observador de document.body se desconecta al adjuntar el interno;
+   reviewUI() abre el modal con "Cargando solicitudes..." y consulta
+   con AbortSignal.timeout(12000)). La integracion de Gemini queda
+   para la v12: no se toca. */
+'use strict';
+window.__veUniformV11=true;
 </script>
 </html>
