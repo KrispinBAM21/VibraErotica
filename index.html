@@ -5077,9 +5077,7 @@ html body main #catalogGrid .vibra-service-card .ve-card-media :is(.vsm-view-tri
  #veCatalogHeading h2{font-size:18px!important;letter-spacing:-.025em!important}
  #v15Experience .ve-stars svg{width:15px!important;height:15px!important;border:0!important;background:none!important;padding:0!important;box-shadow:none!important}
  #v15Experience .ve-stars{display:inline-flex!important;gap:3px!important}
- #foodDeliveryPlanner>.ve-route-info{padding:0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
- .ve-route-info summary{font:500 12px/1.5 var(--font);color:var(--muted);cursor:pointer;padding:6px 2px}
- .ve-route-info details[open]{padding-bottom:10px}
+/* v7: reglas retiradas (el <details> ya no existe: el titulo es un h3 y el cuadro es caja propia dentro de la tarjeta). */
 }
 
 
@@ -5857,6 +5855,34 @@ html body #vsmGallery .vibra-availability-note{margin:0 0 4px!important}
 
 /* --- 3. Restablecer: icono 18px (regla v4 retirada; mismo tamano). --- */
 html body #foodDeliveryPlanner .address-picker-row .ve-reset-text svg{width:18px!important;height:18px!important}
+</style>
+<style id="ve-uniform-v7">
+/* VE-UNIFORM v7: Favorito/Me gusta sin destello ni fondo vino, y cuadro
+   "Informacion de la ruta" dentro de la tarjeta, oculto sin resultado. */
+
+/* --- 1a. Favorito/Me gusta: MISMO fondo neutro en reposo y en activo.
+   El activo usa el mismo token --vsm-soft que el reposo (L2572), asi
+   que no hay cambio de fondo en ningun tema; el activo se indica SOLO
+   con el icono relleno (L1417, aria-pressed) + texto y borde en vino
+   (intencion de L1497). Igual especificidad (1,2,3) que L2581 y
+   posterior: neutraliza su fondo vino. En oscuro el texto/borde siguen
+   siendo #ffd9e2 (L5434, mayor especificidad). Los tabs compactos
+   (.vibra-compact-service-tabs) no se tocan: su fondo vino sigue. --- */
+html body #vsmGallery .vsm-viewer-interact button[data-active="1"]{background:var(--vsm-soft)!important;color:var(--brand-600)!important;border-color:var(--brand-600)!important}
+
+/* --- 1b. Sin transicion en estos tres botones: el cambio de estado no se anima. --- */
+html body #vsmGallery .vsm-viewer-interact button{transition:none!important}
+
+/* --- 2. Cuadro "Informacion de la ruta" dentro de la tarjeta. --- */
+/* La tarjeta ocupa todo el ancho del planificador (el aside ya no es la segunda columna). */
+html body #foodDeliveryPlanner>.section-card{grid-column:1/-1!important}
+/* El cuadro es caja propia dentro de la tarjeta (las reglas L4782-4783
+   dejaban de aplicar al moverlo: apuntaban a >aside.section-card). */
+html body #foodDeliveryPlanner .section-card .ve-route-info{display:block!important;margin-top:12px!important;background:var(--card)!important;border:1px solid var(--ve-rose-200)!important;border-radius:16px!important;box-shadow:0 1px 2px rgba(0,0,0,.04)!important;padding:16px 24px!important}
+html body #foodDeliveryPlanner .section-card .ve-route-info h3{font-size:.9rem!important;font-weight:800!important;margin:0 0 4px!important;color:var(--text)!important}
+html body #foodDeliveryPlanner .section-card .ve-route-info #foodQuote{font-size:.8rem!important;color:var(--muted)!important}
+/* Oculto hasta que haya resultado (gana incluso a L4782, que lo forzaba a block). */
+html body #foodDeliveryPlanner .ve-route-info[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -7826,7 +7852,7 @@ async function renderSubscription(c,epoch){await refreshSiteStatus();const histo
 const v4Catalog=renderCatalog;renderCatalog=function(){if(siteStatus&&!siteStatus.active&&!siteStatus.master){document.getElementById('catalogGrid').replaceChildren();return}v4Catalog()};
 state.orders=[];saveLocal();
 // Inicialización pública: el mapa no depende de iniciar sesión ni de guardar un domicilio.
-const foodPublic=document.createElement('section');foodPublic.id='foodDeliveryPlanner';foodPublic.className='food-delivery-planner';foodPublic.innerHTML=`<div class="section-card"><header class="ve-location-heading"><h2 class="eyebrow">${vibraReferenceIcon('location')}Ubicación del local</h2><p class="small muted" id="foodOriginLabel">${esc(state.config.origin.address)}</p></header><div id="foodSavedAddresses"></div><div class="address-picker-row"><label class="field">Calle o dirección de entrega<svg class="ve-address-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0ZM12 10h.01"/></svg><input class="input" id="foodDestination" placeholder="Busca una calle o marca tu destino en el mapa"></label>${panelButton('foodSearchDestination','Buscar',UI.search,'secondary')}${panelButton('foodGpsDestination','Mi ubicación',UI.pin,'secondary')}</div><div class="map" id="foodPublicMap"></div><p class="small muted">El marcador Local indica el punto de salida. Ajusta el marcador de entrega a la entrada.</p></div><aside class="section-card ve-route-info"><details><summary>Información de la ruta</summary><div id="foodQuote">Utiliza tu ubicación para localizar el establecimiento.</div><div id="foodSocials" class="toolbar"></div></details></aside>`;document.querySelector('main .hero').after(foodPublic);document.getElementById('foodGoCart')?.addEventListener('click',openDrawer);document.getElementById('foodCalculate')?.addEventListener('click',e=>panelRun(e.currentTarget,()=>quoteFoodRoute()));document.getElementById('foodDestination').oninput=e=>{checkout.address=e.target.value;checkout.savedAddressId=''};document.getElementById('foodSearchDestination').onclick=e=>panelRun(e.currentTarget,async()=>{const p=await foodSearch(document.getElementById('foodDestination').value);checkout.address=p.address;document.getElementById('foodDestination').value=p.address;await chooseFoodDestination(p.lat,p.lng)});document.getElementById('foodGpsDestination').onclick=e=>panelRun(e.currentTarget,async()=>{const p=await foodGps();checkout.address=document.getElementById('foodDestination').value||'Ubicación actual';await chooseFoodDestination(p.coords.latitude,p.coords.longitude);if(p.coords.accuracy>100)toast('Precisión GPS aproximada: ±'+Math.round(p.coords.accuracy)+' metros. Ajusta el pin manualmente.');});renderAccountButton();renderSavedAddressShortcut();setTimeout(initFoodPublicMap,200);const v4Cloud=loadPublicCloudState;loadPublicCloudState=async function(){await v4Cloud();const o=state.config.origin;document.getElementById('foodOriginLabel').textContent=o.address;publicFoodOrigin?.setLatLng([o.lat,o.lng]);renderSavedAddressShortcut()};
+const foodPublic=document.createElement('section');foodPublic.id='foodDeliveryPlanner';foodPublic.className='food-delivery-planner';foodPublic.innerHTML=`<div class="section-card"><header class="ve-location-heading"><h2 class="eyebrow">${vibraReferenceIcon('location')}Ubicación del local</h2><p class="small muted" id="foodOriginLabel">${esc(state.config.origin.address)}</p></header><div id="foodSavedAddresses"></div><div class="address-picker-row"><label class="field">Calle o dirección de entrega<svg class="ve-address-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0ZM12 10h.01"/></svg><input class="input" id="foodDestination" placeholder="Busca una calle o marca tu destino en el mapa"></label>${panelButton('foodSearchDestination','Buscar',UI.search,'secondary')}${panelButton('foodGpsDestination','Mi ubicación',UI.pin,'secondary')}</div><div class="map" id="foodPublicMap"></div><p class="small muted">El marcador Local indica el punto de salida. Ajusta el marcador de entrega a la entrada.</p></div><aside class="section-card ve-route-info" hidden><h3>Información de la ruta</h3><div id="foodQuote">Utiliza tu ubicación para localizar el establecimiento.</div><div id="foodSocials" class="toolbar"></div></aside>`;document.querySelector('main .hero').after(foodPublic);document.getElementById('foodGoCart')?.addEventListener('click',openDrawer);document.getElementById('foodCalculate')?.addEventListener('click',e=>panelRun(e.currentTarget,()=>quoteFoodRoute()));document.getElementById('foodDestination').oninput=e=>{checkout.address=e.target.value;checkout.savedAddressId=''};document.getElementById('foodSearchDestination').onclick=e=>panelRun(e.currentTarget,async()=>{const p=await foodSearch(document.getElementById('foodDestination').value);checkout.address=p.address;document.getElementById('foodDestination').value=p.address;await chooseFoodDestination(p.lat,p.lng)});document.getElementById('foodGpsDestination').onclick=e=>panelRun(e.currentTarget,async()=>{const p=await foodGps();checkout.address=document.getElementById('foodDestination').value||'Ubicación actual';await chooseFoodDestination(p.coords.latitude,p.coords.longitude);if(p.coords.accuracy>100)toast('Precisión GPS aproximada: ±'+Math.round(p.coords.accuracy)+' metros. Ajusta el pin manualmente.');});renderAccountButton();renderSavedAddressShortcut();setTimeout(initFoodPublicMap,200);const v4Cloud=loadPublicCloudState;loadPublicCloudState=async function(){await v4Cloud();const o=state.config.origin;document.getElementById('foodOriginLabel').textContent=o.address;publicFoodOrigin?.setLatLng([o.lat,o.lng]);renderSavedAddressShortcut()};
 setInterval(()=>{if(!document.hidden&&supabaseClient){refreshSiteStatus().catch(()=>{});if(customerSession)panelVerify().catch(()=>{})}},30000);
 
 /* Estructura del panel y ticket basada en el index de maniobras adjunto. */
@@ -12534,6 +12560,11 @@ const vsmBackdropReady=new Promise(resolve=>{
 async function showViewer(id){const m=allMedia.filter(x=>x.practitioner_id===id&&x.object_path).map(x=>({url:mediaUrl(x.object_path),type:x.media_type==='video'?'video':'image',alt:'Imagen del servicio'})).filter(x=>x.url);if(!m.length)return;
 const revision=++vsmOpenRevision;
 const gallery=viewer();
+/* v7: el estado de Me gusta/Favorito se lee ANTES de abrir, para que los botones nazcan ya con su estado final (sin destello blanco→vino); renderFeedback() queda solo como refresco silencioso. */
+const like=q('#vsmLike'),fav=q('#vsmFavorite'),count=q('#vsmLikes'),msg=q('#vsmCommentStatus'),textarea=q('#vsmCommentText'),comments=q('#vsmComments');
+const feedback=async(action,payload={})=>{const client=db();if(!client)throw Error('Sin conexión a Supabase');const {data,error}=await client.rpc('vibra_service_feedback',{p_action:action,p_practitioner_id:id,p_payload:payload});if(error)throw error;return data||{}};
+const renderFeedback=async()=>{try{const result=await feedback('read');count.textContent=String(result.likes??0);like.dataset.active=result.liked?'1':'0';fav.dataset.active=result.favorited?'1':'0';like.innerHTML=UI.heart+'<span>Me gusta</span>';fav.innerHTML=UI.star+'<span>Favorito</span>';like.setAttribute('aria-pressed',String(!!result.liked));fav.setAttribute('aria-pressed',String(!!result.favorited));const list=q('#vsmCommentList');if(list){list.replaceChildren();for(const c of result.comments||[]){const item=document.createElement('p');item.className='vsm-comment';item.textContent=c.text||'';list.append(item)}}}catch(e){if(msg)msg.textContent='No se pudieron cargar las interacciones: '+e.message}};
+const __veFbP=renderFeedback();
 if(!gallery.classList.contains('open')){
   let timer;
   const ready=vsmBackdropState==='pending'?await Promise.race([
@@ -12544,6 +12575,8 @@ if(!gallery.classList.contains('open')){
   // MODIFICADO: fijar el fondo para esta apertura y evitar cambios detrás del contenido.
   gallery.dataset.vsmBackdrop=ready?'ready':'fallback';
 }
+/* v7: esperar el read (tope 1,5 s) antes de abrir; si tarda, se abre igual y el read actualiza en silencio (sin transicion ni cambio de fondo). */
+await Promise.race([__veFbP,new Promise(function(__veFbR){setTimeout(__veFbR,1500)})]);
 galleryItems=m;galleryIndex=0;gallery.classList.add('open');
 if(!gallery.querySelector('.vibra-compact-service-tabs')){
   const tabs=vibraCompactControls(['Galería','Información'],index=>{
@@ -12559,12 +12592,9 @@ const p=cache.find(x=>x.id===id),svc=allServices.find(x=>x.id===serviceLinks.fin
 const hours=(window.vsmHours||[]).filter(h=>h.practitioner_id===id);const weekdays=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];const summary=hours.length?hours.map(h=>weekdays[Number(h.weekday)]+' '+String(h.start_time||'').slice(0,5)+'–'+String(h.end_time||'').slice(0,5)).join(' · '):'Horarios por confirmar';
 const box=q('#vsmProfileInfo');if(box){box.replaceChildren();for(const [label,value] of [['Servicio',svc?.name||'Masaje'],['Tarifa','$'+Number(svc?.hourly_price||0).toLocaleString('es-MX')+' MXN'],['Descripción',p?.bio||'Sin descripción adicional'],['Horarios',summary],['Estado',p?.active===false?'No disponible':'Consulta las horas disponibles al reservar'],['Teléfono',p?.contact_phone||'No publicado']]){const row=document.createElement('p');const strong=document.createElement('strong');strong.textContent=label+': ';row.append(strong,document.createTextNode(value));box.append(row);}}
 const social=q('#vsmProfileSocial');if(social){social.replaceChildren();const links=p?.social_links||{};for(const name of ['instagram','facebook','tiktok']){let href=links[name];if(typeof href!=='string'||!/^https:\/\//i.test(href))continue;const a=document.createElement('a');a.href=href;a.rel='noopener noreferrer';a.target='_blank';a.innerHTML='<span>'+name[0].toUpperCase()+name.slice(1)+'</span>'+'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'+(name==='instagram'?'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>':name==='facebook'?'<path d="M14 21v-8h3l.5-4H14V7c0-1 .5-1.5 1.5-1.5H18V2h-3c-3 0-5 2-5 5v2H7v4h3v8"/>':'<path d="M14 3v11a5 5 0 1 1-5-5M14 4c1 3 3 5 6 5"/>')+'</svg>';social.append(a)}}
-const like=q('#vsmLike'),fav=q('#vsmFavorite'),count=q('#vsmLikes'),msg=q('#vsmCommentStatus'),textarea=q('#vsmCommentText'),comments=q('#vsmComments');
-const feedback=async(action,payload={})=>{const client=db();if(!client)throw Error('Sin conexión a Supabase');const {data,error}=await client.rpc('vibra_service_feedback',{p_action:action,p_practitioner_id:id,p_payload:payload});if(error)throw error;return data||{}};
-const renderFeedback=async()=>{try{const result=await feedback('read');count.textContent=String(result.likes??0);like.dataset.active=result.liked?'1':'0';fav.dataset.active=result.favorited?'1':'0';like.innerHTML=UI.heart+'<span>Me gusta</span>';fav.innerHTML=UI.star+'<span>Favorito</span>';like.setAttribute('aria-pressed',String(!!result.liked));fav.setAttribute('aria-pressed',String(!!result.favorited));const list=q('#vsmCommentList');if(list){list.replaceChildren();for(const c of result.comments||[]){const item=document.createElement('p');item.className='vsm-comment';item.textContent=c.text||'';list.append(item)}}}catch(e){if(msg)msg.textContent='No se pudieron cargar las interacciones: '+e.message}};
+/* v7: like/fav/feedback/renderFeedback se definen arriba, antes de abrir (ver const gallery=viewer()). */
 for(const [button,action] of [[like,'like'],[fav,'favorite']]){button.onclick=async()=>{button.disabled=true;try{await feedback(action);await renderFeedback()}catch(e){msg.textContent=/JWT|auth|session|logged/i.test(e.message)?'Inicia sesión para interactuar.':e.message}finally{button.disabled=false}}}
 q('#vsmShowComments').onclick=()=>{comments.hidden=!comments.hidden};q('#vsmSendComment').onclick=async()=>{const text=textarea.value.trim();if(!text)return;const b=q('#vsmSendComment');b.disabled=true;msg.textContent='Publicando…';try{await feedback('comment',{text});textarea.value='';msg.textContent='Opinión publicada';await renderFeedback()}catch(e){msg.textContent=e.message}finally{b.disabled=false}};
-renderFeedback();
 drawGallery();}
 function enhanceCards(){qa('#vibraServiceCatalog .vibra-service-card').forEach(card=>{const id=q('[data-vibra-book]',card)?.dataset.vibraBook;if(!id)return;const linkedIds=new Set(serviceLinks.filter(link=>link.practitioner_id===id).map(link=>link.service_id));const s=allServices.find(service=>service.active!==false&&linkedIds.has(service.id));let price=q('.vsm-price',card);if(s&&!price){price=document.createElement('p');price.className='vsm-price';q('.vibra-service-content',card)?.append(price);}if(price&&s&&price.dataset.tariff!==JSON.stringify([s.name,s.hourly_price])){price.dataset.tariff=JSON.stringify([s.name,s.hourly_price]);const title=document.createElement('span'),amount=document.createElement('strong');
  title.textContent=s.name+' · MXN';
@@ -16942,8 +16972,7 @@ function veTrafficNote(){
 /* ---------- 2. Panel de ruta en "Informacion de la ruta" ---------- */
 window.veShowRoutePanel=function(pos,o,routes,km,mins){
   var quote=document.getElementById('foodQuote');
-  var details=document.querySelector('#foodDeliveryPlanner>aside details');
-  if(details)details.open=true;
+  /* v7: el <details> ya no existe (titulo h3); el cuadro se muestra/oculta con veSyncRouteInfo(). */
   var panel=document.getElementById('veRoutePanel');
   if(!panel){
     panel=document.createElement('div');panel.id='veRoutePanel';
@@ -17192,8 +17221,7 @@ function veSetRouteLoading(on){
   }
   var mapBtn=document.getElementById('foodGpsDestination');
   if(mapBtn){mapBtn.classList.toggle('is-loading',!!on);mapBtn.setAttribute('aria-busy',on?'true':'false');}
-  var details=document.querySelector('#foodDeliveryPlanner>aside details');
-  if(details)details.open=true;
+  /* v7: el <details> ya no existe; la visibilidad del cuadro la lleva veSyncRouteInfo(). */
   if(on){
     var panel=document.getElementById('veRoutePanel');
     if(!panel){
@@ -17851,6 +17879,66 @@ window.veHandleMapLink=async function(value,choose,host,input,isCurrent){
   }
   return false;
 };
+})();
+</script>
+<script id="ve-uniform-v7">
+/* VE-UNIFORM v7: cuadro "Informacion de la ruta" dentro de la tarjeta
+   y oculto hasta que haya un resultado (cotizacion o panel de ruta). */
+(function(){
+'use strict';
+/* Textos de #foodQuote SIN resultado: placeholder inicial / de reseteo,
+   calculando, y "confirma el nuevo destino". Cualquier otro texto
+   (cotizacion con lineas, distancia de referencia o error) es un
+   resultado y muestra el cuadro. */
+var __veQuoteEmpty=[
+  'Utiliza tu ubicación para localizar el establecimiento.',
+  'Confirma el nuevo destino para calcular el recorrido.',
+  'Calculando recorrido…',
+  'Calculando precios y recorrido…'
+];
+var __veRouteInfoTries=0;
+function veSyncRouteInfo(){
+  try{
+    var aside=document.querySelector('#foodDeliveryPlanner .ve-route-info');
+    if(!aside)return;
+    var q=document.getElementById('foodQuote');
+    var txt=q?q.textContent.replace(/\s+/g,' ').trim():'';
+    var hasQuote=!!(q&&(q.children.length>0||(txt&&__veQuoteEmpty.indexOf(txt)<0)));
+    var hasPanel=!!document.getElementById('veRoutePanel');
+    aside.hidden=!(hasQuote||hasPanel);
+  }catch(e){}
+}
+window.veSyncRouteInfo=veSyncRouteInfo;
+function veSetupRouteInfo(){
+  try{
+    var planner=document.getElementById('foodDeliveryPlanner');
+    var card=planner?planner.querySelector('.section-card'):null;
+    var aside=planner?planner.querySelector('.ve-route-info'):null;
+    if(!planner||!card||!aside){if(++__veRouteInfoTries<20)setTimeout(veSetupRouteInfo,500);return;}
+    /* Mover el aside COMPLETO dentro de la tarjeta, tras el texto del
+       marcador (ultimo hijo). Sin conflicto con Restablecer (v6): esta
+       en la fila de busqueda encima del mapa; el cuadro va debajo del
+       texto del marcador. */
+    var note=null;
+    Array.prototype.forEach.call(card.children,function(el){
+      if(el.tagName==='P'&&el.classList.contains('small')&&el.classList.contains('muted')&&/El marcador Local indica/.test(el.textContent))note=el;
+    });
+    if(!note){if(++__veRouteInfoTries<20)setTimeout(veSetupRouteInfo,500);return;}
+    if(aside.parentNode!==card||aside.previousElementSibling!==note)note.after(aside);
+    /* Observar el cuadro: cualquier cambio en la cotizacion (#foodQuote)
+       o en el panel de ruta (#veRoutePanel) lo muestra/oculta. Asi
+       veResetMap() lo vuelve a ocultar al restablecer, y
+       clearCustomerState()/invalidateDestination tambien. */
+    if(!aside.__veRouteObserved){
+      aside.__veRouteObserved=true;
+      var obs=new MutationObserver(function(){veSyncRouteInfo();});
+      obs.observe(aside,{childList:true,subtree:true,characterData:true});
+    }
+    veSyncRouteInfo();
+  }catch(e){}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',veSetupRouteInfo,{once:true});
+else veSetupRouteInfo();
 })();
 </script>
 </html>
