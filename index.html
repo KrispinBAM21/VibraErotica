@@ -2249,7 +2249,7 @@ body.dark-mode #vibraCartBooking .vibra-scene-frame{fill:var(--brand-700);stroke
 }
 
 
-#vibraCartBooking canvas[data-vibra-pose-image]{height:auto;max-height:44dvh;aspect-ratio:44/35;object-fit:contain;background:var(--booking-bg);touch-action:pan-y;image-rendering:pixelated}
+#vibraCartBooking canvas[data-vibra-pose-image]{height:auto;max-height:44dvh;aspect-ratio:44/35;object-fit:contain;background:var(--booking-bg);touch-action:pan-y}
 @media(max-width:460px){#vibraCartBooking canvas[data-vibra-pose-image]{max-height:35dvh}}
 
 
@@ -5320,6 +5320,151 @@ html body .vi-note{color:var(--ui-muted) !important;font-size:.85rem !important;
 /* Toasts con el mismo sistema. */
 html body .toast{background:var(--ui-surface) !important;color:var(--ui-text) !important;border:1px solid var(--ui-border) !important;border-radius:12px !important}
 </style>
+<style id="ve-uniform-v2">
+/* VE-UNIFORM v2: corrige lo reportado en la v1. Todo deriva de las
+   variables del tema publicado (vino, claro/oscuro); ningun color fuera
+   de la paleta. Las reglas oscuras de la v1 con el selector imposible
+   "body.dark-mode html body ..." nunca se aplicaron: aqui van de nuevo
+   con selectores validos y valores legibles. */
+
+/* --- 4. Sin atribucion visible de proveedores en ningun mapa --- */
+html body .leaflet-control-attribution{display:none!important}
+
+/* --- 1. Tokens fragiles: en oscuro nunca deben ser casi negros --- */
+html body.dark-mode{
+  --ui-muted:#e8d5db!important;
+  --ui-link:#ffabc3!important;
+  --ui-focus:#ffabc3!important;
+}
+/* Pre-pintado oscuro: el texto no puede ser vino casi negro. */
+html.vibra-dark-first,html.vibra-dark-first body{color:var(--text)!important}
+
+/* --- 1. Cabecera: iconos y botones que se perdian en oscuro --- */
+html body.dark-mode .topbar .header .ve-utility-dock .icon-btn{color:var(--text)!important}
+html body.dark-mode .topbar .header #customerAccountBtn{background:var(--brand-600)!important;color:#fff!important;border-color:var(--brand-600)!important}
+html body.dark-mode main #viPublicWrap .ve-tab-arrow,html body.dark-mode main #viPublicWrap .ve-cat-arrow{color:var(--text)!important}
+html body.dark-mode main #catalogGrid .product-card .qty-row .ve-view-btn{background:var(--brand-600)!important;color:#fff!important;border-color:var(--brand-600)!important}
+html body.dark-mode #foodDeliveryPlanner .ve-location-heading h2{color:var(--text)!important}
+html body.dark-mode :is(.topbar,#foodDeliveryPlanner,#viPublicWrap,#v15Experience,#catalogGrid,#veCatalogHeading) :is(button,a,input,select,[tabindex]):focus-visible{outline-color:#ffabc3!important}
+
+/* --- 1+6. Boton "Como llegar" de la columna: legible en oscuro --- */
+html body.dark-mode #foodDeliveryPlanner .ve-route-btn{background:var(--brand-600)!important;color:#fff!important;border-color:var(--brand-600)!important}
+
+/* --- 1. Etiqueta del pin Local/Entrega: blanca sobre vino en ambos temas --- */
+html body .food-map-pin span{background:var(--brand-600)!important;color:#fff!important}
+
+/* --- 6. Columna de controles del mapa: una sola, a la izquierda, solo SVG --- */
+html body #foodDeliveryPlanner #foodPublicMap .leaflet-control-zoom{margin:10px 0 0 10px!important;border:0!important;box-shadow:none!important}
+html body #foodDeliveryPlanner #foodPublicMap .leaflet-control-zoom a{
+  width:40px!important;height:40px!important;line-height:40px!important;font-size:0!important;
+  background:var(--ui-surface)!important;color:var(--ui-text)!important;border:1px solid var(--ui-border)!important;
+  display:grid!important;place-items:center!important;
+}
+html body #foodDeliveryPlanner #foodPublicMap .leaflet-control-zoom a:first-child{border-radius:10px 10px 0 0!important}
+html body #foodDeliveryPlanner #foodPublicMap .leaflet-control-zoom a:last-child{border-radius:0 0 10px 10px!important;border-top:0!important}
+html body #foodDeliveryPlanner #foodPublicMap .leaflet-control-zoom a svg{width:20px!important;height:20px!important;stroke:currentColor!important;stroke-width:2!important;fill:none!important;stroke-linecap:round!important}
+html body #foodDeliveryPlanner #foodPublicMap .leaflet-control-rotate{display:none!important}
+html body #foodDeliveryPlanner #foodPublicMap .ve-map-rail{
+  position:absolute!important;left:10px!important;top:102px!important;z-index:500!important;
+  display:flex!important;flex-direction:column!important;gap:8px!important;
+}
+html body #foodDeliveryPlanner #foodPublicMap .ve-map-rail :is(.ve-map-locate,.ve-map-topbtn,.vibra-public-layers,.ve-map-north){
+  position:relative!important;top:auto!important;right:auto!important;left:auto!important;
+  width:40px!important;height:40px!important;min-height:40px!important;flex:none!important;
+  border-radius:10px!important;padding:0!important;display:grid!important;place-items:center!important;
+  background:var(--ui-surface)!important;color:var(--ui-text)!important;border:1px solid var(--ui-border)!important;
+  box-shadow:0 1px 4px rgba(0,0,0,.15)!important;cursor:pointer!important;
+}
+html body #foodDeliveryPlanner #foodPublicMap .ve-map-rail :is(.ve-map-locate,.ve-map-topbtn,.vibra-public-layers,.ve-map-north) svg{width:20px!important;height:20px!important}
+html body #foodDeliveryPlanner #foodPublicMap .ve-map-rail .ve-map-locate:hover,
+html body #foodDeliveryPlanner #foodPublicMap .ve-map-rail .ve-map-topbtn:hover,
+html body #foodDeliveryPlanner #foodPublicMap .ve-map-rail .ve-map-north:hover{background:var(--ui-raised)!important}
+html body #foodDeliveryPlanner #foodPublicMap .ve-map-rail .ve-map-topbtn span{display:none!important}
+html body #foodDeliveryPlanner #foodPublicMap .ve-map-rail .vibra-public-layers summary{
+  padding:0!important;min-height:40px!important;width:40px!important;height:40px!important;
+  display:grid!important;place-items:center!important;border-radius:10px!important;gap:0!important;
+}
+html body #foodDeliveryPlanner #foodPublicMap .ve-map-rail .vibra-public-layers summary span{display:none!important}
+html body #foodDeliveryPlanner #foodPublicMap .ve-map-rail .vibra-public-layers[open]{border-radius:10px!important}
+html body #foodDeliveryPlanner #foodPublicMap .ve-map-rail .vibra-public-layers fieldset{
+  position:absolute!important;left:48px!important;top:0!important;margin:0!important;min-width:170px!important;
+  padding:6px 8px!important;border:1px solid var(--ui-border)!important;border-radius:10px!important;
+  background:var(--ui-surface)!important;box-shadow:0 8px 24px rgba(0,0,0,.25)!important;z-index:510!important;
+}
+html body #foodDeliveryPlanner #foodPublicMap .ve-map-rail .vibra-public-layers fieldset label{color:var(--ui-text)!important}
+html body #foodDeliveryPlanner #foodPublicMap .ve-map-rail .vibra-public-layers fieldset legend{color:var(--ui-muted)!important}
+/* Badge Localizador: legible en oscuro (antes texto claro sobre pildora blanca). */
+html body.dark-mode #foodDeliveryPlanner #foodPublicMap .ve-locator-badge{background:var(--surface)!important;color:var(--text)!important;border-color:var(--border)!important}
+html body.dark-mode #foodDeliveryPlanner #foodPublicMap .ve-locator-badge .ve-locator-text{color:var(--text)!important}
+
+/* --- 2+3. Panel de ruta en "Informacion de la ruta" --- */
+html body #veRoutePanel{display:grid!important;gap:8px!important;margin-top:12px!important}
+html body #veRoutePanel h4{margin:0!important;font-size:.95rem!important}
+html body #veRoutePanel .ve-route-option{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:2px!important;
+  width:100%!important;text-align:left!important;padding:10px 12px!important;border-radius:12px!important;
+  border:1px solid var(--ui-border)!important;background:var(--ui-raised)!important;color:var(--ui-text)!important;cursor:pointer!important;
+}
+html body #veRoutePanel .ve-route-option.is-active{border-color:var(--ui-action)!important;box-shadow:0 0 0 1px var(--ui-action)!important}
+html body #veRoutePanel .ve-route-option span{font-size:.82rem!important;color:var(--ui-muted)!important}
+html body #veRoutePanel .ve-route-actions{display:flex!important;gap:8px!important;flex-wrap:wrap!important}
+html body #veRoutePanel .ve-route-actions .btn{flex:1 1 140px!important}
+
+/* --- 8. Visores de servicio y producto: texto legible en ambos temas --- */
+/* El panel del visor es oscuro SIEMPRE: sus textos son claros en ambos temas. */
+html body #vsmGallery .vsm-viewer-sidebar{color:#f7e8ee!important}
+html body #vsmGallery .vsm-viewer-sidebar h3{color:#fff!important}
+html body #vsmGallery #vsmProfileInfo p{color:#f3e8ec!important}
+html body #vsmGallery #vsmProfileInfo p strong{color:#ffd9e2!important}
+html body #vsmGallery #vsmProfileInfo a{color:#ffd9e2!important}
+html body #vsmGallery .vibra-availability-note{color:#e8d5db!important}
+html body #vsmGallery #vsmCommentStatus,html body #vsmGallery #vsmCommentList{color:#f3e8ec!important}
+html body #vsmGallery #vsmCommentList .vsm-comment{color:#f3e8ec!important}
+/* La cabecera del visor sigue al tema (fondo claro en claro, oscuro en oscuro). */
+html body #vsmGallery .vsm-viewer-header,html body #vsmGallery .vsm-viewer-header :is(h2,p){color:var(--text)!important}
+/* Variables del visor en oscuro: antes eran vino casi negro sobre panel oscuro. */
+html body.dark-mode #vsmGallery{
+  --vsm-muted:#e8d5db;--vsm-gold:#f2c14e;--vsm-good:#bfe8c5;--vsm-good-bg:rgba(255,255,255,.10);
+  --vsm-ink:#f3e8ec;--vsm-bad:#ffb3c1;--vsm-bad-bg:rgba(255,255,255,.10);--vsm-soft:rgba(255,255,255,.10);
+}
+/* Reglas que pintaban texto con --brand-100 (vino casi negro en oscuro). */
+body.dark-mode #vsmGallery :is(.vsm-viewer-sidebar,.vsm-viewer-header){color:var(--text)!important}
+body.dark-mode :is(.product-viewer,#productModal,#vsmGallery) :is(.notice,.product-option,.product-option-summary,.vsm-info-row){color:var(--text)!important}
+body.dark-mode :is(.product-viewer,#productModal,#vsmGallery) :is(.notice,.product-option,.product-option-summary,.vsm-info-row) :is(span,strong,p,small,label){color:var(--text)!important}
+html body.dark-mode #vsmGallery .vsm-viewer-interact button[data-active="1"]{color:#ffd9e2!important;border-color:#ffd9e2!important}
+
+/* --- 7. Escena SVG del carrito: colores suaves con antialiasing --- */
+#vibraCartBooking svg[data-vibra-pose-image]{image-rendering:auto}
+#vibraCartBooking .ve-scene-sky{fill:#8ab6cf}
+#vibraCartBooking .ve-scene-sun{fill:#fff2e2}
+#vibraCartBooking .ve-scene-leaf{fill:#69936f}
+#vibraCartBooking .ve-scene-pot{fill:#76506f}
+body.dark-mode #vibraCartBooking .ve-scene-sky{fill:#505f8b}
+body.dark-mode #vibraCartBooking .ve-scene-sun{fill:#e5c8dc}
+#vibraCartBooking .ve-c-hair{fill:#4b2633}
+#vibraCartBooking .ve-c-skin{fill:#efad8c}
+#vibraCartBooking .ve-c-sock{fill:#fff}
+#vibraCartBooking .ve-c-shoe{fill:#382f46}
+#vibraCartBooking .ve-c-skirt{fill:#354661}
+#vibraCartBooking .ve-c-pleat{stroke:#2b3a52;stroke-width:2;fill:none}
+#vibraCartBooking .ve-c-blouse{fill:#fff0e9}
+#vibraCartBooking .ve-c-blouse-shade{stroke:#e8c9bd;stroke-width:2;fill:none}
+#vibraCartBooking .ve-c-collar{fill:#fff;stroke:#e3cfd6;stroke-width:1}
+#vibraCartBooking .ve-c-tie{fill:#961747}
+#vibraCartBooking .ve-c-sleeve{stroke:#fff0e9;stroke-width:12;stroke-linecap:round;fill:none}
+#vibraCartBooking .ve-c-arm{stroke:#efad8c;stroke-width:9;stroke-linecap:round;fill:none}
+#vibraCartBooking .ve-c-hand{fill:#efad8c}
+#vibraCartBooking .ve-c-eye{fill:#372336}
+#vibraCartBooking .ve-c-glint{fill:#fff}
+#vibraCartBooking .ve-c-brow{stroke:#4b2633;stroke-width:1.8;fill:none;stroke-linecap:round}
+#vibraCartBooking .ve-c-blush{fill:#e88a8a;opacity:.5}
+#vibraCartBooking .ve-c-mouth{stroke:#b65e69;stroke-width:2.2;fill:none;stroke-linecap:round}
+#vibraCartBooking .ve-c-bow{fill:#961747}
+#vibraCartBooking .ve-c-bowknot{fill:#70102e}
+#vibraCartBooking .ve-c-shadow{fill:rgba(0,0,0,.10)}
+#vibraCartBooking #vePoseArm{transform-box:fill-box;transform-origin:38% 23%;transition:transform .15s ease}
+@media(prefers-reduced-motion:reduce){#vibraCartBooking #vePoseArm{transition:none}}
+</style>
 </head>
 <body>
 <div class="topbar"><div class="container header">
@@ -5558,8 +5703,64 @@ html body .toast{background:var(--ui-surface) !important;color:var(--ui-text) !i
 <template id="vibraCartBookingTemplate">
   <section id="vibraCartBooking" aria-label="Reservas desde el carrito">
     <div class="vibra-booking-intro">
-      <!-- MODIFICADO: escena interactiva de pixel art RPG -->
-      <canvas data-vibra-pose-image width="440" height="350" tabindex="0" role="button" aria-expanded="false" aria-label="Hablar con el personaje del carrito" aria-describedby="vibraCartDragHelp">Usa el letrero para consultar las opciones.</canvas>
+      <!-- v2: escena vectorial SVG (sin pixel art); misma interaccion que el canvas -->
+      <svg data-vibra-pose-image viewBox="0 0 440 350" tabindex="0" role="button" aria-expanded="false" aria-label="Hablar con el personaje del carrito" aria-describedby="vibraCartDragHelp" xmlns="http://www.w3.org/2000/svg">
+        <title>Hablar con el personaje del carrito</title>
+        <rect class="vibra-scene-wall" x="0" y="0" width="440" height="350"/>
+        <rect class="vibra-scene-floor" x="0" y="262" width="440" height="88"/>
+        <rect class="vibra-scene-frame" x="26" y="30" width="118" height="108" rx="10"/>
+        <rect class="ve-scene-sky" x="36" y="40" width="98" height="88" rx="6"/>
+        <path class="vibra-scene-trim" d="M85 40v88M36 84h98" fill="none"/>
+        <circle class="ve-scene-sun" cx="112" cy="60" r="12"/>
+        <rect class="vibra-scene-frame" x="300" y="42" width="86" height="64" rx="8"/>
+        <path class="vibra-scene-trim" d="M312 94l22-26 16 16 14-18 10 12" fill="none"/>
+        <circle class="ve-scene-sun" cx="360" cy="62" r="9"/>
+        <path class="ve-scene-leaf" d="M392 252c-4-26 2-44 14-56 2 20-2 40-14 56z"/>
+        <path class="ve-scene-leaf" d="M404 252c0-24 8-42 22-52-2 20-8 38-22 52z"/>
+        <path class="ve-scene-leaf" d="M398 252c-10-18-12-36-6-50 8 14 10 32 6 50z"/>
+        <path class="ve-scene-pot" d="M382 252h44l-6 34a8 8 0 0 1-8 6h-16a8 8 0 0 1-8-6z"/>
+        <g id="vePoseChar">
+          <ellipse class="ve-c-shadow" cx="0" cy="336" rx="56" ry="7"/>
+          <path class="ve-c-hair" d="M-38 120C-52 60-34 24 0 22 34 24 52 60 38 120l-4 96c-1 12-10 18-22 18H-12c-12 0-21-6-22-18z"/>
+          <path class="ve-c-skin" d="M-20 262h11l-2 52h-11z"/>
+          <path class="ve-c-skin" d="M9 262h11l2 52h-11z"/>
+          <path class="ve-c-sock" d="M-23 300h13l-1 16h-12z"/>
+          <path class="ve-c-sock" d="M10 300h13l1 16h-12z"/>
+          <path class="ve-c-shoe" d="M-25 316h17l3 12a6 6 0 0 1-6 7h-12a6 6 0 0 1-6-7z"/>
+          <path class="ve-c-shoe" d="M8 316h17l3 12a6 6 0 0 1-6 7H10a6 6 0 0 1-6-7z"/>
+          <path class="ve-c-skirt" d="M-31 206h62l15 60H-46z"/>
+          <path class="ve-c-pleat" d="M-16 208l-6 56M0 208v56M16 208l6 56M-26 208l-10 54M26 208l10 54"/>
+          <path class="ve-c-blouse" d="M-28 146h56l4 64H-32z"/>
+          <path class="ve-c-blouse-shade" d="M-28 176h56"/>
+          <path class="ve-c-collar" d="M-13 146l13 14 13-14-7-5H-6z"/>
+          <path class="ve-c-tie" d="M-7 160h14l-7 14z"/>
+          <circle class="ve-c-tie" cx="0" cy="162" r="2.6"/>
+          <path class="ve-c-sleeve" d="M-27 150l-8 22"/>
+          <path class="ve-c-arm" d="M-30 158l-8 38"/>
+          <circle class="ve-c-hand" cx="-39" cy="200" r="6"/>
+          <g id="vePoseArm">
+            <path class="ve-c-sleeve" d="M27 150l8 22"/>
+            <path class="ve-c-arm" d="M30 158l8 38"/>
+            <circle class="ve-c-hand" cx="39" cy="200" r="6"/>
+          </g>
+          <rect class="ve-c-skin" x="-7" y="132" width="14" height="18"/>
+          <ellipse class="ve-c-skin" cx="0" cy="106" rx="27" ry="31"/>
+          <path class="ve-c-hair" d="M-29 108C-31 68-18 48 0 48c18 0 31 20 29 60-5-20-13-26-19-14-4-10-16-10-20 0-6-12-14-6-19 14z"/>
+          <path class="ve-c-hair" d="M-29 100c-6 32-3 68 3 86l7-2c-4-32-4-62-2-84z"/>
+          <path class="ve-c-hair" d="M29 100c6 32 3 68-3 86l-7-2c4-32 4-62 2-84z"/>
+          <path class="ve-c-bow" d="M30 72l14-10v20zM30 72l-14-10v20z"/>
+          <circle class="ve-c-bowknot" cx="30" cy="72" r="4"/>
+          <ellipse class="ve-c-eye" cx="-11" cy="108" rx="3.2" ry="4.6"/>
+          <ellipse class="ve-c-eye" cx="11" cy="108" rx="3.2" ry="4.6"/>
+          <circle class="ve-c-glint" cx="-10" cy="106.4" r="1.1"/>
+          <circle class="ve-c-glint" cx="12" cy="106.4" r="1.1"/>
+          <path class="ve-c-brow" d="M-15 98q4-3 8 0"/>
+          <path class="ve-c-brow" d="M7 98q4-3 8 0"/>
+          <ellipse class="ve-c-blush" cx="-18" cy="120" rx="4.5" ry="2.6"/>
+          <ellipse class="ve-c-blush" cx="18" cy="120" rx="4.5" ry="2.6"/>
+          <path class="ve-c-mouth" d="M-5 128Q0 133 5 128"/>
+        </g>
+      </svg>
       <div class="vibra-booking-sign">
         <!-- MODIFICADO: letrero interactivo del carrito -->
         <p><strong data-vibra-cart-message aria-live="polite">¡Hola! ¿En qué puedo ayudarte?</strong></p>
@@ -5829,7 +6030,7 @@ const defaults={
  config:{
   businessName:'VibraErótica',tagline:'Boutique para adultos y reservas',logo:'',whatsapp:'5213141234567',adminPin:'1234',deliveryEnabled:false,
   origin:{address:'Centro, Manzanillo, Colima, México',lat:19.0522,lng:-104.3158},
-  map:{provider:'carto',apiKey:'',style:'voyager',attribution:'OpenStreetMap contributors, CARTO'},
+  map:{provider:'carto',apiKey:'',tomtomApiKey:'',style:'voyager',attribution:''},
   payments:[{id:'pay1',title:'Transferencia bancaria',data:'Configurar en Administración'},{id:'pay2',title:'Depósito en tienda de conveniencia',data:'Configurar en Administración'}],
   shipping:{base:35,perKm:8,margin:20,rounding:5,freeFrom:600,roundTrip:false,vehicle:'moto',fuel:'Magna',efficiency:{moto:28,auto:13,truck:9,bike:9999},fuelPrice:{Magna:24.5,Premium:26.4,'Diésel':25.9}},
   design:{primary:'#881337',secondary:'#1b1115',accent:'#fce7f0',text:'#1b1115',card:'#ffffff',siteBg:'#faf7f8',bgType:'solid',grad1:'#f7f7f9',grad2:'#fff0e6',gradAngle:135,bgImage:'',bgOpacity:.18,pattern:true,patternOpacity:.055,iconColor:'#881337',iconSize:72,font:'Inter',rounded:true}
@@ -6127,7 +6328,7 @@ function renderSummary(){const items=cartItems(),pay=state.config.payments.find(
 ============================== */
 
 function mapSettings(){
-  state.config.map=state.config.map||{provider:'carto',apiKey:'',style:'voyager',attribution:'OpenStreetMap contributors, CARTO'};
+  state.config.map=state.config.map||{provider:'carto',apiKey:'',tomtomApiKey:'',style:'voyager',attribution:''};
   if(!state.config.map.style)state.config.map.style='voyager';
   return state.config.map;
 }
@@ -6142,7 +6343,7 @@ function mapConfigured(){return !!cartoTileUrl()}
 function showMapConfigNeeded(containerId){
   const el=document.getElementById(containerId);
   if(!el)return;
-  el.innerHTML=`<div class="empty-state" style="height:100%;min-height:220px;display:grid;place-items:center;padding:24px;text-align:center"><div>${UI.map}<strong style="display:block;margin:8px 0">Falta configurar CARTO</strong><span class="small muted">El administrador debe guardar una clave CARTO y desplegar la función carto-tiles.</span></div></div>`;
+  el.innerHTML=`<div class="empty-state" style="height:100%;min-height:220px;display:grid;place-items:center;padding:24px;text-align:center"><div>${UI.map}<strong style="display:block;margin:8px 0">Mapa no disponible</strong><span class="small muted">El mapa no está disponible en este momento.</span></div></div>`;
 }
 // NUEVO: selector accesible para las capas ya disponibles en el mapa principal.
 let vibraPublicLayerPreference='auto';
@@ -6206,9 +6407,9 @@ function addConfiguredTileLayer(map,containerId){
     controller.abort();
     if(tiles&&map.hasLayer(tiles))map.removeLayer(tiles);
     // NUEVO: mostrar el estado real al usar el respaldo existente.
-    showLayerStatus?.('CARTO no disponible. Se muestra OpenStreetMap.',false);
+    showLayerStatus?.('No se pudo cargar el mapa base. Inténtalo de nuevo.',false);
     map._vibraFallbackTiles=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
-      maxZoom:20,maxNativeZoom:19,subdomains:'abc',attribution:'&copy; OpenStreetMap contributors'
+      maxZoom:20,maxNativeZoom:19,subdomains:'abc',attribution:''
     }).addTo(map);
   }
   map.once('unload',()=>{
@@ -6240,7 +6441,7 @@ function addConfiguredTileLayer(map,containerId){
     if(!state.active||controller.signal.aborted)return;
     tiles=L.tileLayer(url,{
       maxZoom:20,crossOrigin:true,
-      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, &copy; <a href="https://carto.com/attribution/">CARTO</a>'
+      attribution:''
     });
     tiles.once('tileerror',fallback);
     tiles.once('load',()=>clearTimeout(deadline));
@@ -6807,7 +7008,7 @@ function renderBusinessAdmin(c){
   c.innerHTML=`<div class="section-card"><h3>Identidad</h3><div class="admin-grid two"><div class="field"><label>Nombre del negocio</label><input class="input" id="bizName" value="${esc(cfg.businessName)}"></div><div class="field"><label>Eslogan</label><input class="input" id="bizTagline" value="${esc(cfg.tagline)}"></div></div><div class="field"><label>Logo</label><label class="btn secondary" for="bizLogo">${UI.upload}<span>Subir logo</span></label><input class="hidden" id="bizLogo" type="file" accept="image/*"></div><button class="btn" id="saveIdentity">${UI.save}<span>Guardar identidad</span></button></div>
   <div class="section-card"><h3>WhatsApp</h3><div class="field"><label>Número internacional sin signo de suma</label><input class="input" id="bizWhatsapp" value="${esc(cfg.whatsapp)}"></div><button class="btn" id="saveAccess">${UI.save}<span>Guardar WhatsApp</span></button></div>
   <div class="section-card"><h3>Seguridad del administrador</h3><div class="notice">Sesión activa: ${esc(email||'Administrador')}</div><div class="admin-grid two" style="margin-top:10px"><div class="field"><label>Nueva contraseña</label><input class="input" id="newAdminPassword" type="password" autocomplete="new-password" minlength="8"></div><div class="field"><label>Confirmar nueva contraseña</label><input class="input" id="confirmAdminPassword" type="password" autocomplete="new-password" minlength="8"></div></div><div class="toolbar"><button class="btn" id="changePassword">${UI.lock}<span>Cambiar contraseña</span></button><button class="btn ghost" id="adminLogout">${UI.lock}<span>Cerrar sesión</span></button></div></div>
-  <div class="section-card"><h3>Conexión Supabase</h3><div class="supabase-status" id="adminSupabaseStatus" data-kind="warn">${UI.database}<span>Estado de conexión pendiente.</span></div><div class="toolbar" style="margin-top:10px"><button class="btn secondary" id="retrySupabase">${UI.refresh}<span>Probar conexión</span></button></div></div><div class="section-card"><h3>CARTO</h3><div class="notice">Usa tu API key de CARTO Basemaps. La app agregará la clave automáticamente a las solicitudes de tiles y mantendrá visible la atribución de OpenStreetMap y CARTO.</div><div class="admin-grid two" style="margin-top:10px"><div class="field"><label>API key de CARTO</label><input class="input" id="cartoApiKey" type="password" value="${esc(m.apiKey||'')}" placeholder="Pega tu API key"></div><div class="field"><label>Estilo del mapa</label><select class="select" id="cartoStyle"><option value="voyager" ${m.style==='voyager'?'selected':''}>Voyager</option><option value="light_all" ${m.style==='light_all'?'selected':''}>Positron</option><option value="dark_all" ${m.style==='dark_all'?'selected':''}>Dark Matter</option></select></div><div class="field" style="grid-column:1/-1"><label>URL base CARTO (Raster PNG)</label><input class="input" id="cartoBaseUrl" type="url" value="https://basemaps.cartocdn.com" placeholder="https://basemaps.cartocdn.com"></div></div><button class="btn" id="saveMapConfig">${UI.map}<span>Guardar CARTO</span></button></div>
+  <div class="section-card"><h3>Conexión Supabase</h3><div class="supabase-status" id="adminSupabaseStatus" data-kind="warn">${UI.database}<span>Estado de conexión pendiente.</span></div><div class="toolbar" style="margin-top:10px"><button class="btn secondary" id="retrySupabase">${UI.refresh}<span>Probar conexión</span></button></div></div><div class="section-card"><h3>CARTO</h3><div class="notice">Usa tu API key del proveedor de mapas. La clave se guarda en Supabase y no se muestra a los clientes.</div><div class="admin-grid two" style="margin-top:10px"><div class="field"><label>API key de CARTO</label><input class="input" id="cartoApiKey" type="password" value="${esc(m.apiKey||'')}" placeholder="Pega tu API key"></div><div class="field"><label>Estilo del mapa</label><select class="select" id="cartoStyle"><option value="voyager" ${m.style==='voyager'?'selected':''}>Voyager</option><option value="light_all" ${m.style==='light_all'?'selected':''}>Positron</option><option value="dark_all" ${m.style==='dark_all'?'selected':''}>Dark Matter</option></select></div><div class="field" style="grid-column:1/-1"><label>URL base CARTO (Raster PNG)</label><input class="input" id="cartoBaseUrl" type="url" value="https://basemaps.cartocdn.com" placeholder="https://basemaps.cartocdn.com"></div></div><button class="btn" id="saveMapConfig">${UI.map}<span>Guardar CARTO</span></button></div>
   <div class="section-card"><h3>Métodos de pago</h3><div id="paymentAdmin">${cfg.payments.map(p=>`<div class="admin-grid two" style="margin-bottom:8px"><input class="input" data-pay-title="${p.id}" value="${esc(p.title)}"><div class="row"><input class="input" data-pay-data="${p.id}" value="${esc(p.data)}"><button class="icon-btn" data-pay-delete="${p.id}">${UI.trash}</button></div></div>`).join('')}</div><div class="toolbar"><button class="btn secondary" id="addPayment">${UI.plus}<span>Agregar método</span></button><button class="btn" id="savePayments">${UI.save}<span>Guardar métodos</span></button></div></div>
   <div class="section-card"><h3>Origen del negocio</h3><div class="field"><label>Dirección</label><input class="input" id="originAddress" value="${esc(cfg.origin.address)}"></div><button class="btn secondary" id="geocodeOrigin">${UI.pin}<span>Ubicar dirección</span></button><div class="small muted" style="margin:8px 0">También puedes dar clic en el mapa o mover el marcador.</div><div id="originMap" class="map"></div><label class="row" style="margin-top:10px"><input type="checkbox" id="deliveryEnabled" ${cfg.deliveryEnabled?'checked':''}><span>Activar envío a domicilio</span></label></div>`;
   bindBusinessAdmin();setTimeout(initOriginMap,100);
@@ -6821,9 +7022,9 @@ function bindBusinessAdmin(){
   document.getElementById('saveMapConfig').onclick=()=>{
     const apiKey=document.getElementById('cartoApiKey').value.trim();
     const style=document.getElementById('cartoStyle').value;
-    if(!apiKey){toast('Pega tu API key de CARTO.','error');return}
-    state.config.map={provider:'carto',apiKey,style,attribution:'OpenStreetMap contributors, CARTO'};
-    save();toast('CARTO guardado.','ok');setTimeout(initOriginMap,100);
+    if(!apiKey){toast('Pega tu API key del proveedor.','error');return}
+    state.config.map={provider:'carto',apiKey,style,tomtomApiKey:(state.config.map&&state.config.map.tomtomApiKey)||'',attribution:''};
+    save();toast('Mapa guardado.','ok');setTimeout(initOriginMap,100);
   };
   document.getElementById('addPayment').onclick=()=>{state.config.payments.push({id:uid('pay'),title:'Nuevo método',data:'Dato para copiar'});save();renderBusinessAdmin(document.getElementById('adminContent'))};
   document.getElementById('savePayments').onclick=()=>{state.config.payments=state.config.payments.map(p=>({...p,title:document.querySelector(`[data-pay-title="${p.id}"]`)?.value.trim()||p.title,data:document.querySelector(`[data-pay-data="${p.id}"]`)?.value.trim()||p.data}));save();toast('Métodos de pago guardados.','ok')};
@@ -6953,7 +7154,7 @@ async function panelBuildTicket(order,ticket){const {jsPDF}=window.jspdf,wide=ti
 const panelOriginalPdf=buildPdf;buildPdf=async function(order){return state.config.ticket?panelBuildTicket(order,state.config.ticket):panelOriginalPdf(order)};
 const panelPublicLoad=loadPublicCloudState;loadPublicCloudState=async function(){await panelPublicLoad();try{if(supabaseClient){const {data,error}=await supabaseClient.rpc('catalog_ticket');if(!error&&data&&Object.keys(data).length){state.config.ticket=data;saveLocal()}}}catch{}};
 // Integraciones del catálogo: se omite la administración del bot de transferencias.
-renderIntegrationsAdmin=function(c){c.innerHTML=`<div class="section-card"><h3>Integraciones</h3><p>Conexión del catálogo, mapa CARTO y carga de comprobantes.</p><div class="supabase-status" id="panelConnection">${UI.database}<span>${esc(supabaseLastError||supabaseConnectionState)}</span></div>${panelButton('panelCheckConnection','Comprobar catálogo',UI.refresh,'secondary')}<p class="small muted">La configuración de CARTO se administra en Negocio. La carga de comprobantes conserva receipt-upload y la revisión administrativa.</p></div>`;document.getElementById('panelCheckConnection').onclick=e=>panelRun(e.currentTarget,async()=>{await loadPublicCloudState();if(supabaseConnectionState==='error')throw Error(supabaseLastError||'No se pudo conectar');document.getElementById('panelConnection').textContent='Lectura del catálogo comprobada.'},'Conexión comprobada.')};
+renderIntegrationsAdmin=function(c){c.innerHTML=`<div class="section-card"><h3>Integraciones</h3><p>Conexión del catálogo, mapa y carga de comprobantes.</p><div class="supabase-status" id="panelConnection">${UI.database}<span>${esc(supabaseLastError||supabaseConnectionState)}</span></div>${panelButton('panelCheckConnection','Comprobar catálogo',UI.refresh,'secondary')}<p class="small muted">La configuración de CARTO se administra en Negocio. La carga de comprobantes conserva receipt-upload y la revisión administrativa.</p></div>`;document.getElementById('panelCheckConnection').onclick=e=>panelRun(e.currentTarget,async()=>{await loadPublicCloudState();if(supabaseConnectionState==='error')throw Error(supabaseLastError||'No se pudo conectar');document.getElementById('panelConnection').textContent='Lectura del catálogo comprobada.'},'Conexión comprobada.')};
 // Reasigna los botones que el HTML original enlazó antes de cargar la adaptación.
 document.getElementById('adminBtn').onclick=()=>openAdmin();
 document.getElementById('pinSubmit').onclick=()=>checkPin();
@@ -7831,7 +8032,7 @@ async function openMyOrders(){
   if(!veHasTrackingSnapshot(owner,epoch)&&v6Pending?.owner!==owner)host.replaceChildren();
   const notice=document.createElement('div');
   notice.className='ve-orders-status';notice.setAttribute('role','status');
-  notice.innerHTML='<p>'+esc(e.message)+'</p>'+panelButton('retryMyOrders','Reintentar',UI.refresh,'secondary');
+  notice.innerHTML='<p>No se pudo consultar tus pedidos en este momento. Revisa tu conexión e inténtalo de nuevo.</p>'+panelButton('retryMyOrders','Reintentar',UI.refresh,'secondary');
   host.prepend(notice);notice.querySelector('button').onclick=openMyOrders;
  }
 }
@@ -7839,9 +8040,9 @@ function paintMyOrders(){const host=document.getElementById('myOrdersModal')?.qu
 function paintNotifications(){const host=document.getElementById('notificationsModal').querySelector('.modal-body');host.innerHTML=trackingConfig.notifications_enabled?`<div>${trackingEvents.slice().sort((a,b)=>Number(b.id)-Number(a.id)).map(e=>`<article class="notification-item"><strong>${esc(e.title)}</strong><small>Pedido ${esc(trackingOrders.find(o=>o.id===e.order_id)?.folio||'')} · ${esc(new Date(e.created_at).toLocaleString('es-MX'))}</small></article>`).join('')||'<p>Sin avisos nuevos.</p>'}${trackingOrders.filter(o=>o.chat_open&&o.last_message_sender==='admin').map(o=>`<article class="notification-item">El local respondió en el pedido ${esc(o.folio)}.</article>`).join('')}</div>`:'<p>El administrador desactivó los avisos automáticos. Las confirmaciones se realizan por llamada o WhatsApp.</p>';}
 async function openNotifications(){if(!customerSession?.user?.id){renderCustomerProfile();openModal('customerProfileModal');return}v4Modal('notificationsModal','Notificaciones');openModal('notificationsModal');try{await refreshTracking();paintNotifications();trackingSeen=Math.max(trackingSeen,...trackingEvents.map(e=>Number(e.id)));persistTracking();renderTrackingButtons()}catch(e){document.getElementById('notificationsModal').querySelector('.modal-body').textContent=e.message}}
 async function recoverLocalTracking(){return} // No recuperar pedidos antiguos del navegador.
-async function openOrderChat(orderId,role='customer'){closeModal('myOrdersModal');const m=adminSecondaryDialog(v4Modal('orderChatModal','Chat del pedido'),role==='admin');m.classList.add('modal-followup');activeChat={orderId,role,epoch:trackingEpoch};const o=role==='customer'?trackingOrders.find(o=>o.id===orderId):null;m.querySelector('.modal-head strong').textContent='Chat · Pedido '+(o?.folio||orderId.slice(0,8));m.querySelector('.modal-body').innerHTML=`<p class="small muted">Conversación exclusiva de este pedido. Al entregarlo, se cierra y se borran sus mensajes.</p><div id="chatThread" class="chat-thread" aria-live="polite"></div><div class="chat-compose"><textarea class="textarea" id="chatText" maxlength="1000" placeholder="Escribe al ${role==='customer'?'administrador':'cliente'}…"></textarea>${panelButton('chatSend','Enviar',UI.arrowRight)}</div><p id="chatStatus" role="status"></p>`;document.getElementById('chatText').value=chatDrafts.get(orderId)?.body||'';document.getElementById('chatText').oninput=e=>chatDrafts.set(orderId,{body:e.target.value,clientId:crypto.randomUUID()});document.getElementById('chatSend').onclick=e=>panelRun(e.currentTarget,sendOrderMessage);openModal(m.id);await loadOrderMessages().catch(e=>document.getElementById('chatStatus').textContent=e.message)}
-async function loadOrderMessages(){const chat=activeChat;if(!chat||chat.epoch!==trackingEpoch||!document.getElementById('orderChatModal')?.classList.contains('show'))return;const r=chat.role==='admin'?await followupAdmin('messages',{order_id:chat.orderId}):await trackingCall('messages',{order_id:chat.orderId,token:credentialFor(chat.orderId)?.token});if(activeChat!==chat||chat.epoch!==trackingEpoch)return;if(r.closed){closeChat('La conversación ya está cerrada.');return}const host=document.getElementById('chatThread'),lastId=Number(r.messages?.at(-1)?.id)||0;const atBottom=host.scrollHeight-host.scrollTop-host.clientHeight<40;host.innerHTML=(r.messages||[]).map(m=>`<div class="chat-message ${(chat.role==='customer'?m.sender==='customer':m.sender==='admin')?'own':''}">${esc(m.body)}<small>${m.sender==='admin'?'Local':'Cliente'} · ${esc(new Date(m.created_at).toLocaleTimeString('es-MX'))}</small></div>`).join('')||'<p class="small muted">Inicia la conversación.</p>';if(atBottom)host.scrollTop=host.scrollHeight;chatSeen[chat.orderId]=lastId;persistTracking();renderTrackingButtons()}
-async function sendOrderMessage(){const chat=activeChat;if(!chat)throw Error('Abre nuevamente el pedido.');const input=document.getElementById('chatText'),body=input.value.trim();if(!body)throw Error('Escribe un mensaje.');let draft=chatDrafts.get(chat.orderId);if(!draft||draft.body.trim()!==body){draft={body,clientId:crypto.randomUUID()};chatDrafts.set(chat.orderId,draft)}const data={order_id:chat.orderId,body,client_id:draft.clientId,token:credentialFor(chat.orderId)?.token};const r=chat.role==='admin'?await followupAdmin('send',data):await trackingCall('send',data);if(activeChat!==chat)return;if(r.closed){closeChat('El pedido ya terminó; la conversación está cerrada.');return}input.value='';chatDrafts.delete(chat.orderId);await loadOrderMessages()}
+async function openOrderChat(orderId,role='customer'){closeModal('myOrdersModal');const m=adminSecondaryDialog(v4Modal('orderChatModal','Chat del pedido'),role==='admin');m.classList.add('modal-followup');activeChat={orderId,role,epoch:trackingEpoch};const o=role==='customer'?trackingOrders.find(o=>o.id===orderId):null;m.querySelector('.modal-head strong').textContent='Chat · Pedido '+(o?.folio||orderId.slice(0,8));m.querySelector('.modal-body').innerHTML=`<p class="small muted">Conversación exclusiva de este pedido. Al entregarlo, se cierra y se borran sus mensajes.</p><div id="chatThread" class="chat-thread" aria-live="polite"></div><div class="chat-compose"><textarea class="textarea" id="chatText" maxlength="1000" placeholder="Escribe al ${role==='customer'?'administrador':'cliente'}…"></textarea>${panelButton('chatSend','Enviar',UI.arrowRight)}</div><p id="chatStatus" role="status"></p>`;document.getElementById('chatText').value=chatDrafts.get(orderId)?.body||'';document.getElementById('chatText').oninput=e=>chatDrafts.set(orderId,{body:e.target.value,clientId:crypto.randomUUID()});document.getElementById('chatSend').onclick=e=>panelRun(e.currentTarget,sendOrderMessage);openModal(m.id);await loadOrderMessages().catch(e=>{var s=document.getElementById('chatStatus');if(s)s.textContent='No se pudo cargar la conversación. Revisa tu conexión e inténtalo de nuevo.';})}
+async function loadOrderMessages(){const chat=activeChat;if(!chat||chat.epoch!==trackingEpoch||!document.getElementById('orderChatModal')?.classList.contains('show'))return;const r=chat.role==='admin'?await followupAdmin('messages',{order_id:chat.orderId}):await trackingCall('messages',{order_id:chat.orderId,token:credentialFor(chat.orderId)?.token});if(activeChat!==chat||chat.epoch!==trackingEpoch)return;if(r.closed){var h=document.getElementById('chatThread');if(h)h.innerHTML='<p class="small muted">La conversación ya está cerrada.</p>';var st=document.getElementById('chatStatus');if(st)st.textContent='La conversación ya está cerrada.';var ta=document.getElementById('chatText');if(ta)ta.disabled=true;return}const host=document.getElementById('chatThread'),lastId=Number(r.messages?.at(-1)?.id)||0;const atBottom=host.scrollHeight-host.scrollTop-host.clientHeight<40;host.innerHTML=(r.messages||[]).map(m=>`<div class="chat-message ${(chat.role==='customer'?m.sender==='customer':m.sender==='admin')?'own':''}">${esc(m.body)}<small>${m.sender==='admin'?'Local':'Cliente'} · ${esc(new Date(m.created_at).toLocaleTimeString('es-MX'))}</small></div>`).join('')||'<p class="small muted">Inicia la conversación.</p>';if(atBottom)host.scrollTop=host.scrollHeight;chatSeen[chat.orderId]=lastId;persistTracking();renderTrackingButtons()}
+async function sendOrderMessage(){const chat=activeChat;if(!chat)throw Error('Abre nuevamente el pedido.');const input=document.getElementById('chatText'),body=input.value.trim();if(!body)throw Error('Escribe un mensaje.');let draft=chatDrafts.get(chat.orderId);if(!draft||draft.body.trim()!==body){draft={body,clientId:crypto.randomUUID()};chatDrafts.set(chat.orderId,draft)}const data={order_id:chat.orderId,body,client_id:draft.clientId,token:credentialFor(chat.orderId)?.token};const r=chat.role==='admin'?await followupAdmin('send',data):await trackingCall('send',data);if(activeChat!==chat)return;if(r.closed){var st2=document.getElementById('chatStatus');if(st2)st2.textContent='El pedido ya terminó; la conversación está cerrada.';var ta2=document.getElementById('chatText');if(ta2)ta2.disabled=true;return}input.value='';chatDrafts.delete(chat.orderId);await loadOrderMessages()}
 function closeChat(message){if(activeChat)chatDrafts.delete(activeChat.orderId);activeChat=null;document.getElementById('orderChatModal')?.querySelector('.modal-body')?.replaceChildren();closeModal('orderChatModal');if(message)toast(message,'info')}
 const v7CloseModal=closeModal;closeModal=function(id){v7CloseModal(id);if(id==='orderChatModal')activeChat=null};
 const v7Can=panelCan;panelCan=function(id){return id==='tracking'?v7Can('orders')||v7Can('deliveries')||v7Can('customers'):v7Can(id)};adminTabs.push(['tracking','Seguimiento y chat',CHAT_ICON]);
@@ -9517,7 +9718,7 @@ function origin(){const o=state.config.origin||{},a=num(o.lat),b=num(o.lng);retu
 let map,markers,routeLayer,all=[],mine=[],here=null,activeRoute=[],activeStart=null;
 function markerIcon(n,m){return L.divIcon({className:'',html:`<div style="width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:${m?'#c62828':'#16324f'};color:#fff;border:3px solid #fff;box-shadow:0 2px 9px #0005;font:bold 13px sans-serif">${n||'•'}</div>`,iconSize:[32,32],iconAnchor:[16,16],popupAnchor:[0,-18]})}
 function pop(o){const k=id(o),mineOne=!!o.mine,p=isPaid(o)?'Pagado':(isCash(o)?'Cobrar en efectivo':'Pago pendiente');return `<div class="v13-map-popup"><h4>Pedido ${esc(o.public_id||o.folio||k)}</h4><p>${esc(o.customer_name||o.customer||'Cliente')}</p><p>${esc(o.delivery_address||o.address||'Domicilio')}</p><p><strong>${p}</strong> · ${money(Number(o.total)||0)}</p>${mineOne?`<button onclick="window.v13DeliverOrder('${esc(k)}')">${isCash(o)&&!isPaid(o)?'Cobrar y marcar entregado':'Marcar como entregado'}</button>`:(!o.assigned_to?`<button onclick="window.v13AcceptOrder('${esc(k)}')">Aceptar viaje</button>`:'<p>Asignado a otro repartidor</p>')}</div>`}
-function initMap(){const el=document.getElementById('v13DeliveryMap');if(!el||map)return;const o=origin()||{lat:19.1138,lng:-104.3385};map=L.map(el,{rotate:true,touchRotate:true,dragRotate:true,shiftKeyRotate:true,rotateControl:{position:"topright",behavior:"reset",closeOnZeroBearing:false}}).setView([o.lat,o.lng],12);L.tileLayer(`${SUPABASE_URL}/functions/v1/carto-tiles/light_all/{z}/{x}/{y}.png`,{attribution:'&copy; OpenStreetMap &copy; CARTO',maxZoom:20}).addTo(map);markers=L.layerGroup().addTo(map);routeLayer=L.layerGroup().addTo(map);setTimeout(()=>map.invalidateSize(),80)}
+function initMap(){const el=document.getElementById('v13DeliveryMap');if(!el||map)return;const o=origin()||{lat:19.1138,lng:-104.3385};map=L.map(el,{rotate:true,touchRotate:true,dragRotate:true,shiftKeyRotate:true,rotateControl:{position:"topright",behavior:"reset",closeOnZeroBearing:false}}).setView([o.lat,o.lng],12);L.tileLayer(`${SUPABASE_URL}/functions/v1/carto-tiles/light_all/{z}/{x}/{y}.png`,{attribution:'',maxZoom:20}).addTo(map);markers=L.layerGroup().addTo(map);routeLayer=L.layerGroup().addTo(map);setTimeout(()=>map.invalidateSize(),80)}
 function paint(){if(!map)return;markers.clearLayers();routeLayer.clearLayers();const b=[],o=origin();if(o){L.marker([o.lat,o.lng]).addTo(markers).bindPopup('<strong>Salida · '+esc(state.config.businessName)+'</strong>');b.push([o.lat,o.lng])}const ms=new Set(mine.map(id));all.forEach(x=>{const a=la(x),c=ln(x);if(a==null||c==null)return;L.marker([a,c],{icon:markerIcon(ms.has(id(x))?mine.findIndex(y=>id(y)===id(x))+1:'',ms.has(id(x)))}).addTo(markers).bindPopup(pop(x));b.push([a,c])});if(here){L.circleMarker([here.lat,here.lng],{radius:7,weight:3}).addTo(markers).bindPopup('Mi ubicación actual');b.push([here.lat,here.lng])}if(b.length>1)map.fitBounds(b,{padding:[30,30],maxZoom:15});else if(b.length===1)map.setView(b[0],14)}
 function paintRoute(r,s){if(!map)return;routeLayer.clearLayers();const pts=[];if(s)pts.push([s.lat,s.lng]);r.forEach((x,i)=>{pts.push([la(x),ln(x)]);L.marker([la(x),ln(x)],{icon:markerIcon(i+1,true),zIndexOffset:1000}).addTo(routeLayer).bindPopup(pop(x))});if(pts.length>1)L.polyline(pts,{weight:4,dashArray:'10,7'}).addTo(routeLayer);if(pts.length)map.fitBounds(pts,{padding:[35,35],maxZoom:15})}
 function card(o,m=false){const k=id(o),p=isPaid(o)?'<span class="v13-payment-badge paid">Pagado</span>':(isCash(o)?'<span class="v13-payment-badge cash">Cobrar efectivo</span>':'<span class="v13-payment-badge">Pago pendiente</span>');return `<article class="v13-trip-card ${m?'mine':''}"><div class="v13-trip-head"><div><h4>${esc(o.public_id||o.folio||('Pedido '+k))}</h4><p>${esc(o.customer_name||o.customer||'Cliente')}</p></div>${p}</div><p>${I.pin} ${esc(o.delivery_address||o.address||'Domicilio')}</p><p><strong>${money(Number(o.total)||0)}</strong></p><div class="v13-trip-actions">${m?`<button class="btn" data-d="${esc(k)}">${I.done}<span>${isCash(o)&&!isPaid(o)?'Cobrar y entregar':'Entregado'}</span></button>`:(!o.assigned_to?`<button class="btn" data-a="${esc(k)}">${I.delivery}<span>Aceptar viaje</span></button>`:'<span class="small muted">Ya asignado</span>')}<button class="btn secondary" data-f="${esc(k)}">${I.pin}<span>Ver pin</span></button></div></article>`}
@@ -10743,11 +10944,10 @@ window.v17RouteToBusiness=async function(){
     if(!publicFoodMap)initFoodPublicMap();if(!publicFoodMap)throw Error('No se pudo abrir el mapa.');
     if(v17BusinessRoute){publicFoodMap.removeLayer(v17BusinessRoute);v17BusinessRoute=null}if(v17UserMarker){publicFoodMap.removeLayer(v17UserMarker);v17UserMarker=null}
     v17UserMarker=L.marker([pos.lat,pos.lng],{icon:L.divIcon({className:'',html:'<div class="v17-user-pin"></div>',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(publicFoodMap).bindPopup('Tu ubicación');
-    const url=`https://router.project-osrm.org/route/v1/driving/${pos.lng},${pos.lat};${o.lng},${o.lat}?overview=full&geometries=geojson`;
-    const r=await fetch(url);if(!r.ok)throw Error('No se pudo calcular la ruta.');const data=await r.json();if(!data.routes?.length)throw Error('No se encontró una ruta disponible.');const rt=data.routes[0];
-    v17BusinessRoute=L.geoJSON(rt.geometry,{style:{color:'#1976d2',weight:5,opacity:.9}}).addTo(publicFoodMap);publicFoodMap.fitBounds(v17BusinessRoute.getBounds(),{padding:[35,35]});
+    const routes=await window.veGetRoutes(pos,o);if(!routes.length)throw Error('No se encontró una ruta disponible.');const rt=routes[0];
+    v17BusinessRoute=window.veDrawBusinessRoutes(publicFoodMap,routes);publicFoodMap.fitBounds(v17BusinessRoute.getBounds(),{padding:[35,35]});
     const km=(rt.distance/1000).toFixed(1),mins=Math.max(1,Math.round(rt.duration/60));
-    publicFoodOrigin?.setPopupContent(`<div class="v17-route-popup"><h4>${esc(state.config.businessName)}</h4><p>Ruta desde tu ubicación: <strong>${km} km · ${mins} min aprox.</strong></p><button class="btn" onclick="window.open('https://www.google.com/maps/dir/?api=1&origin=${pos.lat},${pos.lng}&destination=${o.lat},${o.lng}&travelmode=driving','_blank','noopener')">Abrir navegación</button></div>`).openPopup();
+    window.veShowRoutePanel(pos,o,routes,km,mins);
   }catch(e){toast(e.message,'error')}
 };
 initFoodPublicMap=function(){
@@ -11355,11 +11555,11 @@ wrap.querySelectorAll('[data-site]').forEach(b=>b.onclick=()=>{selected=b.datase
 const loc=active.find(x=>x.id===selected);const map=el('#v9Map');if(!loc){map.innerHTML='<p class="v9muted">El mapa se mostrará cuando exista una sede publicada.</p>';el('#v9Directions').disabled=true;el('#v9OpenMap').removeAttribute('href');return}
 el('#v9Directions').disabled=false;el('#v9PlaceInfo').textContent=loc.name+' — '+loc.address;
 // CARTO light tiles delivered by an iframe (Leaflet loaded inside iframe via srcdoc; no key is needed for public CARTO basemap).
-const lat=Number(loc.latitude),lng=Number(loc.longitude);const html=`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>html,body,#map{height:100%;margin:0} .label{font:700 13px system-ui;color:#fff;background:#251b37;padding:5px 10px;border-radius:9px}</style></head><body><div id="map"></div><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"><\/script><script>const map=L.map('map',{rotate:true,touchRotate:true,dragRotate:true,shiftKeyRotate:true,rotateControl:{position:"topright",behavior:"reset",closeOnZeroBearing:false}}).setView([${lat},${lng}],15);L.tileLayer('${SUPABASE_URL}/functions/v1/carto-tiles/light_all/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap &copy; CARTO',subdomains:'abcd',maxZoom:19}).addTo(map);L.marker([${lat},${lng}]).addTo(map).bindPopup(${JSON.stringify(loc.name)}).openPopup();<\/script>
+const lat=Number(loc.latitude),lng=Number(loc.longitude);const html=`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>html,body,#map{height:100%;margin:0} .label{font:700 13px system-ui;color:#fff;background:#251b37;padding:5px 10px;border-radius:9px}</style></head><body><div id="map"></div><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"><\/script><script>const map=L.map('map',{rotate:true,touchRotate:true,dragRotate:true,shiftKeyRotate:true,rotateControl:{position:"topright",behavior:"reset",closeOnZeroBearing:false}}).setView([${lat},${lng}],15);L.tileLayer('${SUPABASE_URL}/functions/v1/carto-tiles/light_all/{z}/{x}/{y}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);L.marker([${lat},${lng}]).addTo(map).bindPopup(${JSON.stringify(loc.name)}).openPopup();<\/script>
 
 <style id="vibra-mobile-service-discovery">@media(max-width:760px){#vibraServiceCatalog .vsm-media-button{display:flex!important;align-items:center;justify-content:center;gap:8px;min-height:44px;width:100%;font-size:.87rem}#vibraServiceCatalog .vibra-service-card{display:flex;flex-direction:column!important}#vibraServiceCatalog .vibra-service-card .btn{min-height:44px}}#vibraReserveShell #v9Booking .v9fields{grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}#vibraReserveShell #v9Modalities{margin:0;padding:6px}#vibraReserveShell select,#vibraReserveShell input{max-width:100%}</style></body>
 </html>`;
-map.replaceChildren();const iframe=document.createElement('iframe');iframe.title='Mapa CARTO: '+loc.name;iframe.loading='lazy';iframe.srcdoc=html;map.append(iframe);
+map.replaceChildren();const iframe=document.createElement('iframe');iframe.title='Mapa: '+loc.name;iframe.loading='lazy';iframe.srcdoc=html;map.append(iframe);
 el('#v9OpenMap').removeAttribute('href');el('#v9OpenMap').hidden=true;
 }
 function route(){const site=locations.find(x=>x.id===selected);if(!site)return;const target=el('#v9GeoState');target.textContent='Solicitando permiso de ubicación precisa…';if(!navigator.geolocation){target.textContent='Tu navegador no permite geolocalización.';return}navigator.geolocation.getCurrentPosition(p=>{const {latitude,longitude,accuracy}=p.coords;target.textContent=`Precisión aproximada del dispositivo: ${Math.round(accuracy)} m. Tu punto de partida se localizó; la navegación por carretera requiere el motor de rutas.`;},e=>target.textContent='No se pudo obtener tu ubicación: '+e.message,{enableHighAccuracy:true,timeout:20000,maximumAge:0})}
@@ -11645,17 +11845,17 @@ window.addEventListener('focus',()=>{if(block()&&db())load().catch(console.warn)
   async function admin(){const s=sb();if(!s)return false;const a=await s.auth.getUser();if(!a.data?.user)return false;const r=await s.from('staff_roles').select('role').eq('user_id',a.data.user.id).maybeSingle();return ['admin','manager'].includes(r.data?.role);}
   async function fetchSettings(){if(loading||!sb())return;const now=Date.now();if(cache&&now-lastFetched<20000)return;loading=true;
     try{if(!await admin())return;const r=await sb().from('site_integrations_v11').select('carto_api_key,carto_style,carto_base_url').eq('id',1).maybeSingle();if(r.error)throw r.error;cache=r.data||{carto_api_key:'',carto_style:'voyager'};lastFetched=now;fill();}
-    catch(e){note('No se pudo recuperar CARTO: '+e.message)}finally{loading=false;}
+    catch(e){note('No se pudo recuperar la configuración del mapa.')}finally{loading=false;}
   }
   function fill(){const key=$('#cartoApiKey'),style=$('#cartoStyle'),base=$('#cartoBaseUrl');if(key&&cache){if(base&&document.activeElement!==base)base.value=cache.carto_base_url||'https://basemaps.cartocdn.com';if(document.activeElement!==key)key.value=cache.carto_api_key||'';if(document.activeElement!==style)style.value=cache.carto_style||'voyager';}}
   async function saveCarto(){const key=$('#cartoApiKey'),style=$('#cartoStyle'),base=$('#cartoBaseUrl');if(!key||!style||!base)return;const val=key.value.trim();const baseUrl=base.value.trim().replace(/\/+$/,'');try{const u=new URL(baseUrl);if(u.protocol!=='https:'||u.hostname!=='basemaps.cartocdn.com'||u.username||u.password||u.search||u.hash||u.pathname!=='/')throw Error();}catch{note('La URL debe ser https://basemaps.cartocdn.com');return;}if(!val){note('Escribe la API key de CARTO.');return;}if(!await admin()){note('Solo administración puede cambiar CARTO.');return;}
-    note('Guardando CARTO en Supabase…');const row={id:1,carto_api_key:val,carto_style:style.value,carto_base_url:baseUrl,updated_at:new Date().toISOString()};
+    note('Guardando la configuración del mapa…');const row={id:1,carto_api_key:val,carto_style:style.value,carto_base_url:baseUrl,updated_at:new Date().toISOString()};
     const r=await sb().from('site_integrations_v11').upsert(row,{onConflict:'id'});
     if(r.error){note('No se guardó: '+r.error.message);return;}
     cache=row;lastFetched=Date.now();
-    if(typeof state!=='undefined'&&state.config){state.config.map={provider:'carto',apiKey:'',style:style.value,attribution:'OpenStreetMap contributors, CARTO'};}
+    if(typeof state!=='undefined'&&state.config){state.config.map={provider:'carto',apiKey:'',tomtomApiKey:(typeof state!=='undefined'&&state.config&&state.config.map&&state.config.map.tomtomApiKey)||'',style:style.value,attribution:''};}
     try{if(typeof saveLocal==='function')saveLocal();else if(typeof save==='function')save();}catch{}
-    note('CARTO guardado en Supabase. Actualizando mapas…');try{document.querySelectorAll('.vibra-map-error').forEach(e=>e.remove());[clientMap,originMap,tripMap].forEach(m=>{if(!m)return;m.eachLayer(layer=>{if(layer instanceof L.TileLayer){m.removeLayer(layer)}});addConfiguredTileLayer(m,m.getContainer().id)});}catch(e){note('Guardado. Vuelve a abrir el mapa: '+e.message)}
+    note('Configuración del mapa guardada. Actualizando mapas…');try{document.querySelectorAll('.vibra-map-error').forEach(e=>e.remove());[clientMap,originMap,tripMap].forEach(m=>{if(!m)return;m.eachLayer(layer=>{if(layer instanceof L.TileLayer){m.removeLayer(layer)}});addConfiguredTileLayer(m,m.getContainer().id)});}catch(e){note('Guardado. Vuelve a abrir el mapa: '+e.message)}
   }
   document.addEventListener('click',event=>{
     const b=event.target.closest('#saveMapConfig');if(b){event.preventDefault();event.stopImmediatePropagation();saveCarto().catch(e=>note(e.message));}
@@ -12210,7 +12410,7 @@ function show(){const modal=$('#v9Modalities');if(!modal)return;const root=shell
 function renderPublic(){const sel=$('#v9Room');if(!sel)return;const value=sel.value;sel.innerHTML='<option value="">Selecciona habitación libre</option>'+rooms.filter(roomAllowed).map(r=>'<option value="'+esc(r.id)+'">'+esc(r.name)+'</option>').join('');if(rooms.some(x=>x.id===value&&roomAllowed(x)))sel.value=value;
 let wrap=$('#vibraRoomCards');if(!wrap){wrap=document.createElement('div');wrap.id='vibraRoomCards';sel.closest('label')?.insertAdjacentElement('afterend',wrap)}wrap.innerHTML=rooms.filter(r=>r.active!==false).map(r=>{const d=detail(r.id),ok=roomAllowed(r),photo=d?.photos?.[0];return '<button type="button" class="vibra-room-choice '+(sel.value===r.id?'selected':'')+'" data-room="'+esc(r.id)+'" '+(ok?'':'disabled')+'>'+(photo?'<img loading="lazy" src="'+esc(photo)+'" alt="Habitación">':'')+'<strong>'+esc(r.name)+'</strong><small>'+(ok?'Libre':'No disponible')+'</small><small>'+esc((d?.amenities||[]).join(' · '))+'</small><small>'+esc(d?.courtesy||'')+'</small></button>'}).join('');wrap.querySelectorAll('[data-room]').forEach(b=>b.onclick=()=>{sel.value=b.dataset.room;sel.dispatchEvent(new Event('change',{bubbles:true}));wrap.querySelectorAll('button').forEach(x=>x.classList.toggle('selected',x===b))});
 let d=$('#vibraDestinationControls');if(!d){d=document.createElement('div');d.id='vibraDestinationControls';d.className='vibra-modal-inline';$('#v9Mode')?.closest('label')?.insertAdjacentElement('afterend',d)}const mode=$('#v9Mode')?.value;d.hidden=!['domicilio','hotel','motel'].includes(mode);if(d.hidden)return;let options=venues.filter(v=>v.active&&v.kind===mode);d.innerHTML='<h3>Destino '+esc(mode)+'</h3>'+(mode==='domicilio'?'<label>Dirección de atención <input id="vibraHomeAddress" class="input" placeholder="Dirección completa del cliente"></label><p>La ubicación y el costo deben confirmarse antes de reservar.</p>':'<label>Selecciona destino<select id="vibraVenueSelected" class="select"><option value="">Selecciona '+esc(mode)+'</option>'+options.map(v=>'<option value="'+esc(v.id)+'">'+esc(v.name)+' — '+esc(v.address)+'</option>').join('')+'</select></label><p id="vibraRouteDistance">Selecciona un destino para estimar la ruta desde la sede.</p><div id="vibraVenueMap" class="vibra-venue-map"></div>')+'<p>Las solicitudes fuera del local requieren confirmación. No se cobrará ni reservará automáticamente un horario externo.</p>';const v=$('#vibraVenueSelected');if(v)v.onchange=()=>updateVenueRoute(options.find(x=>x.id===v.value));}
-async function updateVenueRoute(dest){const output=$('#vibraRouteDistance'),map=$('#vibraVenueMap');if(!output||!map)return;map.replaceChildren();if(!dest){output.textContent='Selecciona un destino';return}const loc=siteList.find(x=>x.is_active&&Number.isFinite(Number(x.latitude))&&Number.isFinite(Number(x.longitude)));if(!loc){output.textContent='Configura las coordenadas de la sede de salida en Negocio.';return}const points=[[loc.longitude,loc.latitude],[dest.longitude,dest.latitude]];if(typeof L!=='undefined'){const m=L.map(map,{zoomControl:true}).setView([dest.latitude,dest.longitude],13);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors'}).addTo(m);points.forEach(p=>L.marker([p[1],p[0]]).addTo(m));setTimeout(()=>m.invalidateSize(),200)}output.textContent='Consultando distancia por carretera…';try{const u='https://router.project-osrm.org/route/v1/driving/'+points.map(x=>x.join(',')).join(';')+'?overview=false';const r=await fetch(u,{signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error('Servicio de rutas no disponible');const j=await r.json();if(j.routes?.[0])output.textContent='Distancia aproximada por carretera: '+(j.routes[0].distance/1000).toFixed(1)+' km. Precio sujeto a confirmación.';else throw Error('No se encontró ruta por carretera')}catch(e){output.textContent='No se pudo verificar el recorrido: '+e.message}}
+async function updateVenueRoute(dest){const output=$('#vibraRouteDistance'),map=$('#vibraVenueMap');if(!output||!map)return;map.replaceChildren();if(!dest){output.textContent='Selecciona un destino';return}const loc=siteList.find(x=>x.is_active&&Number.isFinite(Number(x.latitude))&&Number.isFinite(Number(x.longitude)));if(!loc){output.textContent='Configura las coordenadas de la sede de salida en Negocio.';return}const points=[[loc.longitude,loc.latitude],[dest.longitude,dest.latitude]];if(typeof L!=='undefined'){const m=L.map(map,{zoomControl:true}).setView([dest.latitude,dest.longitude],13);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:''}).addTo(m);points.forEach(p=>L.marker([p[1],p[0]]).addTo(m));setTimeout(()=>m.invalidateSize(),200)}output.textContent='Consultando distancia por carretera…';try{const u='https://router.project-osrm.org/route/v1/driving/'+points.map(x=>x.join(',')).join(';')+'?overview=false';const r=await fetch(u,{signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error('Servicio de rutas no disponible');const j=await r.json();if(j.routes?.[0])output.textContent='Distancia aproximada por carretera: '+(j.routes[0].distance/1000).toFixed(1)+' km. Precio sujeto a confirmación.';else throw Error('No se encontró ruta por carretera')}catch(e){output.textContent='No se pudo verificar el recorrido: '+e.message}}
 function bind(){document.addEventListener('click',e=>{const b=e.target.closest('#vibraServiceCatalog button,[data-vibra-book],.vibra-service-card button');if(!b)return;if(!/reservar/i.test(b.textContent||''))return;setTimeout(()=>{const m=$('#v9Modalities');if(m&&!m.hidden)show()},120)},true);document.addEventListener('click',e=>{if(e.target.closest('#v9Continue')){setTimeout(()=>{renderPublic();const mode=$('#v9Mode')?.value;if(mode==='local'&&!$('#v9Booking')?.hidden)void 0},120)}},true);document.addEventListener('change',e=>{if(e.target?.id==='v9Mode'){setTimeout(renderPublic,0)}},true);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#vibraReserveOverlay')?.classList.contains('open'))close()});}
 function adminSection(){const el=$('#adminContent');if(!el || (typeof activeAdmin!=='undefined' && activeAdmin!=='business'))return;let host=$('#vibraAdvancedBookingAdmin');if(host)return;host=document.createElement('section');host.id='vibraAdvancedBookingAdmin';host.className='section-card';host.innerHTML='<div id="veBizRooms"><div id="vibraRoomAdminList"></div></div><div id="veBizDestinations"><h3>Directorio de hoteles y moteles</h3><details id="veBizVenueForm"><summary>Agregar o editar destino</summary><div class="vibra-form-row"><label>Nombre<input id="vibraVenueName"></label><label>Tipo<select id="vibraVenueKind"><option value="hotel">Hotel</option><option value="motel">Motel</option></select></label><label>Dirección<input id="vibraVenueAddress"></label><label>Latitud<input id="vibraVenueLat" type="number" step="any"></label><label>Longitud<input id="vibraVenueLng" type="number" step="any"></label></div><button class="vibra-section-action" id="vibraVenueSave">Guardar destino</button><input id="vibraVenueEditing" type="hidden"></details><div id="vibraVenueAdminList"></div></div><div class="vibra-feedback" id="vibraAdminFeedback"></div>';el.append(host);$('#vibraVenueSave').onclick=saveVenue;adminLoaded=true;hydrate().catch(console.warn)}
 function msg(t){const p=$('#vibraAdminFeedback');if(p)p.textContent=t}
@@ -12446,7 +12646,7 @@ const CITIES=['Manzanillo','Colima','Villa de Álvarez','Tecomán','Armería','C
 // Addresses sourced from official hotel sites or established business directories, not pre-approved venues.
 const references=[{"name":"Las Hadas by Brisas Manzanillo","kind":"hotel","address":"Vista Hermosa S/N, Las Hadas, 28867, Península de Santiago, Manzanillo, Colima","latitude":19.0999453,"longitude":-104.3480569,"source":"Hoja Hoteles_Moteles_Manzanillo.xlsm","verified":false},{"name":"Barceló Karmina - All Inclusive","kind":"hotel","address":"Av. Vista Hermosa 13, 28867, Península de Santiago, Manzanillo, Colima","latitude":19.1056758,"longitude":-104.3421673,"source":"Hoja Hoteles_Moteles_Manzanillo.xlsm","verified":false},{"name":"Hotel Tesoro Manzanillo","kind":"hotel","address":"Av. La Audiencia L-1, 28867, Península de Santiago, Manzanillo, Colima","latitude":19.10474,"longitude":-104.3492436,"source":"Hoja Hoteles_Moteles_Manzanillo.xlsm","verified":false},{"name":"Sierra Mar Manzanillo","kind":"hotel","address":"Sección L-1, La Audiencia, 28867, La Audiencia, Manzanillo, Colima","latitude":19.1049956,"longitude":-104.3495571,"source":"Hoja Hoteles_Moteles_Manzanillo.xlsm","verified":false},{"name":"Hotel Royal Pacífico Manzanillo","kind":"hotel","address":"Av. La Audiencia 12, 28867, Península de Santiago, Manzanillo, Colima","latitude":19.1066671,"longitude":-104.3493096,"source":"Hoja Hoteles_Moteles_Manzanillo.xlsm","verified":false},{"name":"Suites La Audiencia","kind":"hotel","address":"Av. Audiencia lotes 8 y 9, 28869, Península de Santiago, Manzanillo, Colima","latitude":19.1062762,"longitude":-104.3495233,"source":"Hoja Hoteles_Moteles_Manzanillo.xlsm","verified":false},{"name":"Hotel Costa Brava","kind":"hotel","address":"Blvd. Miguel de la Madrid 11400, 28867, Salagua, Manzanillo, Colima","latitude":19.1142177,"longitude":-104.3434066,"source":"Hoja Hoteles_Moteles_Manzanillo.xlsm","verified":false},{"name":"Hotel Albatros Palace","kind":"hotel","address":"Pedro Salazar 21 A-L.1, 28869, Las Palmas, Salagua, Manzanillo, Colima","latitude":19.1071887,"longitude":-104.3328162,"source":"Hoja Hoteles_Moteles_Manzanillo.xlsm","verified":false},{"name":"Hotel y Villas Salagua","kind":"hotel","address":"Blvd. Miguel de la Madrid 1092, 28218, Soleares, Playa Azul Salagua, Manzanillo, Colima","latitude":19.1035801,"longitude":-104.330423,"source":"Hoja Hoteles_Moteles_Manzanillo.xlsm","verified":false},{"name":"Suites Ruby","kind":"hotel","address":"Viveros Pelayo, 28219, Viveros Pelayo, Manzanillo, Colima","latitude":19.102847,"longitude":-104.3248822,"source":"Hoja Hoteles_Moteles_Manzanillo.xlsm","verified":false},{"name":"Hotel Marbella","kind":"hotel","address":"Marbella 7, 28218, Playa Azul Salagua, Manzanillo, Colima","latitude":19.09834,"longitude":-104.3244722,"source":"Hoja Hoteles_Moteles_Manzanillo.xlsm","verified":false},{"name":"Hotel Caracoles","kind":"hotel","address":"Blvd. Miguel de la Madrid 875, 28218, Playa Azul Salagua, Manzanillo, Colima","latitude":19.0893795,"longitude":-104.3134657,"source":"Hoja Hoteles_Moteles_Manzanillo.xlsm","verified":false},{"name":"Hotelito Escondido","kind":"hotel","address":"Del Mar 67, 28218, Playa Azul Salagua, Manzanillo, Colima","latitude":19.0784053,"longitude":-104.3056858,"source":"Hoja Hoteles_Moteles_Manzanillo.xlsm","verified":false},{"name":"Hotel LB","kind":"hotel","address":"Gral. Lázaro Cárdenas 1243, 28218, Morelos / Las Brisas, Manzanillo, Colima","latitude":19.0779135,"longitude":-104.3047025,"source":"Hoja Hoteles_Moteles_Manzanillo.xlsm","verified":false},{"name":"Hotel Playa Azul","kind":"hotel","address":"Gral. Lázaro Cárdenas 1321, 28218, Las Brisas, Manzanillo, Colima","latitude":19.0765057,"longitude":-104.3046955,"source":"Hoja Hoteles_Moteles_Manzanillo.xlsm","verified":false},{"name":"Best Western Plus Luna del Mar","kind":"hotel","address":"Av. Lázaro Cárdenas 1301-A, 28210, Las Brisas, Manzanillo, Colima","latitude":19.0753025,"longitude":-104.3045835,"source":"Hoja Hoteles_Moteles_Manzanillo.xlsm","verified":false},{"name":"Hotel & Suites Rosamar","kind":"hotel","address":"Av. Lázaro Cárdenas 708, 28218, Las Brisas, Manzanillo, Colima","latitude":19.0685314,"longitude":-104.3021639,"source":"Hoja Hoteles_Moteles_Manzanillo.xlsm","verified":false},{"name":"Hotel Zar Manzanillo","kind":"hotel","address":"Av. Teniente Azueta 3, 28250, Burócrata, Manzanillo, Colima","latitude":19.0561536,"longitude":-104.3047229,"source":"Hoja Hoteles_Moteles_Manzanillo.xlsm","verified":false},{"name":"Hotel Colonial","kind":"hotel","address":"Francisco González Bocanegra 28, 28200, Valle Dorado (Centro), Manzanillo, Colima","latitude":19.053228,"longitude":-104.317369,"source":"Hoja Hoteles_Moteles_Manzanillo.xlsm","verified":false},{"name":"OYO Hotel Posada Santiago","kind":"hotel","address":"Independencia 28, 28860, Santiago Centro, Manzanillo, Colima","latitude":19.1189831,"longitude":-104.353862,"source":"Hoja Hoteles_Moteles_Manzanillo.xlsm","verified":false},{"name":"Motel El Dorado","kind":"motel","address":"Blvd. Miguel de la Madrid 1487, 28860, La Querencia, Manzanillo, Colima","latitude":19.11988,"longitude":-104.3572625,"source":"Hoja Hoteles_Moteles_Manzanillo.xlsm","verified":false},{"name":"Motel Nivel 10","kind":"motel","address":"Av. Elías Zamora 2150, 28869, Salagua, Manzanillo, Colima","latitude":19.1133801,"longitude":-104.3171893,"source":"Hoja Hoteles_Moteles_Manzanillo.xlsm","verified":false},{"name":"Motel La Pensión","kind":"motel","address":"Barcino 48, 28219, Valle de las Garzas II, Manzanillo, Colima","latitude":19.0965689,"longitude":-104.3024936,"source":"Hoja Hoteles_Moteles_Manzanillo.xlsm","verified":false},{"name":"Motel Roma","kind":"motel","address":"Miguel Torres Cárdenas 480, 28219, Océano, Manzanillo, Colima","latitude":19.083745,"longitude":-104.2907591,"source":"Hoja Hoteles_Moteles_Manzanillo.xlsm","verified":false},{"name":"Motel Pacífico","kind":"motel","address":"Carr. a Jalipa/Minatitlán Km 1.5, 28239, Tapeixtles, Manzanillo, Colima","latitude":19.091965,"longitude":-104.2768089,"source":"Hoja Hoteles_Moteles_Manzanillo.xlsm","verified":false},{"name":"Motel Sensual","kind":"motel","address":"28868 Manzanillo, Col. (dirección incompleta), Sin dato, Manzanillo, Colima","latitude":19.1376629,"longitude":-104.4297708,"source":"Hoja Hoteles_Moteles_Manzanillo.xlsm","verified":false}];
 let map=null,marker=null,layer=null,lastMode='',lastContainer=null,geoBusy=false;const center=[19.053,-104.316];
-function locateMap(){const mapEl=$('#vibraClientMap');if(!mapEl||typeof L==='undefined')return;if(lastContainer===mapEl&&map){setTimeout(()=>map.invalidateSize(),100);return}if(map){try{map.remove()}catch{}}map=L.map(mapEl,{zoomControl:true,scrollWheelZoom:false}).setView(center,12);layer=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);marker=L.marker(center,{draggable:true}).addTo(map);marker.on('dragend',()=>{const p=marker.getLatLng();syncPin(p.lat,p.lng,true)});map.on('click',e=>{marker.setLatLng(e.latlng);syncPin(e.latlng.lat,e.latlng.lng,true)});lastContainer=mapEl;setTimeout(()=>map.invalidateSize(),160)}
+function locateMap(){const mapEl=$('#vibraClientMap');if(!mapEl||typeof L==='undefined')return;if(lastContainer===mapEl&&map){setTimeout(()=>map.invalidateSize(),100);return}if(map){try{map.remove()}catch{}}map=L.map(mapEl,{zoomControl:true,scrollWheelZoom:false}).setView(center,12);layer=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:''}).addTo(map);marker=L.marker(center,{draggable:true}).addTo(map);marker.on('dragend',()=>{const p=marker.getLatLng();syncPin(p.lat,p.lng,true)});map.on('click',e=>{marker.setLatLng(e.latlng);syncPin(e.latlng.lat,e.latlng.lng,true)});lastContainer=mapEl;setTimeout(()=>map.invalidateSize(),160)}
 function syncPin(lat,lng,userEdited=false){const a=$('#vibraHomeLat'),b=$('#vibraHomeLng'),status=$('#vibraGeoStatus');if(a)a.value=Number(lat).toFixed(6);if(b)b.value=Number(lng).toFixed(6);if(status)status.textContent=(userEdited?'Pin ajustado manualmente':'Ubicación seleccionada')+': '+Number(lat).toFixed(5)+', '+Number(lng).toFixed(5);const address=$('#vibraHomeAddress');if(address){address.dataset.latitude=String(lat);address.dataset.longitude=String(lng)}}
 async function gps(){
  const status=$('#vibraGeoStatus');if(geoBusy)return;geoBusy=true;
@@ -12458,7 +12658,7 @@ async function geocodeAddress(){const a=$('#vibraHomeAddress')?.value?.trim(),ci
 function makeAddressControls(mode){let dest=$('#vibraDestinationControls');if(!dest)return;const isHome=mode==='domicilio';dest.innerHTML='<h3>'+(isHome?'¿Dónde deseas recibir el masaje?':'Elige '+mode+' en Manzanillo')+'</h3>'+(isHome?'<div id="vibraAddressFields"><label class="wide">Dirección y referencias<input id="vibraHomeAddress" placeholder="Dirección del lugar de atención"></label><label>Calle y número<input id="vibraHomeStreet" placeholder="Calle, número exterior"></label><label>Colonia<input id="vibraHomeColony" placeholder="Colonia"></label><label>Estado<select id="vibraHomeState">'+STATES.map(x=>'<option '+(x==='Colima'?'selected':'')+'>'+escapeHtml(x)+'</option>').join('')+'</select></label><label>Ciudad<select id="vibraHomeCity">'+CITIES.map(x=>'<option>'+escapeHtml(x)+'</option>').join('')+'</select></label><input type="hidden" id="vibraHomeLat"><input type="hidden" id="vibraHomeLng></div>'.replace('id="vibraHomeLng>','id="vibraHomeLng">'):'<div id="vibraVenuePins"></div><label>Destino guardado<select id="vibraVenueSelected" class="select"><option value="">Selecciona '+escapeHtml(mode)+'</option></select></label><div id="vibraRouteDistance" class="vibra-address-warning">Selecciona un destino para consultar su ubicación.</div>')+'<div class="vibra-loc-toolbar">'+(isHome?'<button id="vibraUseGps" type="button">Mi ubicación</button><button id="vibraFindAddress" type="button">Buscar dirección</button>':'<button id="vibraFindVenue" type="button">Localizar seleccionado</button>')+'</div><div id="vibraClientMap"></div><div id="vibraGeoStatus" role="status">'+(isHome?'Mueve el pin al punto de atención.':'Los puntos del directorio son referencias; confirma el destino antes de reservar.')+'</div><p class="vibra-address-warning">Los servicios externos requieren confirmación de disponibilidad y costo antes de la reserva.</p>';
 if(isHome){$('#vibraUseGps')?.addEventListener('click',gps);$('#vibraFindAddress')?.addEventListener('click',geocodeAddress);$('#vibraHomeState')?.addEventListener('change',e=>{let city=$('#vibraHomeCity');if(city)city.innerHTML=(e.target.value==='Colima'?CITIES:[e.target.value]).map(x=>'<option>'+escapeHtml(x)+'</option>').join('')})}
 else{const existing=Array.from($('#vibraVenueSelected')?.options||[]);const source=(window.__vibraDestinationsSnapshot||[]).filter(x=>x.active!==false&&x.kind===mode);const refList=references.filter(x=>x.kind===mode).map((x,i)=>({...x,id:'xlsm-'+x.kind+'-'+i,reference:true}));const normalizeName=x=>String(x||'').toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');const seen=new Set(source.map(x=>normalizeName(x.name)));const list=[...source,...refList.filter(x=>!seen.has(normalizeName(x.name)))];$('#vibraVenueSelected').innerHTML='<option value="">Selecciona '+escapeHtml(mode)+'</option>'+list.map((x,i)=>'<option value="'+i+'">'+escapeHtml(x.name)+'</option>').join('');locateMap();if(window.__vibraVenueMarkers){window.__vibraVenueMarkers.forEach(m=>{try{map.removeLayer(m)}catch{}})}window.__vibraVenueMarkers=[];list.forEach((v,i)=>{const lat=Number(v.latitude),lng=Number(v.longitude);if(Number.isFinite(lat)&&Number.isFinite(lng)&&lat&&lng){const m=L.marker([lat,lng],{title:(v.kind==='motel'?'Motel: ':'Hotel: ')+v.name,icon:L.divIcon({className:'vibra-destination-pin',html:'<svg xmlns="http://www.w3.org/2000/svg" width="32" height="38" viewBox="0 0 32 38"><path d="M16 1C7 1 2 8 2 17c0 10 14 20 14 20s14-10 14-20C30 8 25 1 16 1Z" fill="'+(v.kind==='motel'?'#7c3aed':'#e50091')+'" stroke="white" stroke-width="2"/><path d="M10 21v-8h12v8M10 17h12M14 13v8M18 13v8" fill="none" stroke="white" stroke-width="1.8"/></svg>',iconSize:[32,38],iconAnchor:[16,38],popupAnchor:[0,-38]})}).addTo(map).bindPopup(escapeHtml(v.name)+'<br>'+escapeHtml(v.address||'')+'<br>Ubicación publicada');m.on('click',()=>{$('#vibraVenueSelected').value=String(i);m.openPopup()});window.__vibraVenueMarkers.push(m)}});
-$('#vibraVenuePins').innerHTML=list.map((x,i)=>'<button type="button" data-venue-index="'+i+'"><span class="vibra-venue-type">'+escapeHtml(mode)+'</span><strong style="display:block">'+escapeHtml(x.name)+'</strong><small>'+escapeHtml(x.address||'Por verificar')+'</small></button>').join('')||'<p>No hay destinos registrados. Administra los destinos desde Negocio.</p>';const choose=async i=>{const x=list[i];if(!x)return;$('#vibraVenueSelected').value=String(i);const status=$('#vibraGeoStatus'),out=$('#vibraRouteDistance');if(out)out.textContent=x.reference?'Referencia pública: requiere confirmación del establecimiento y ubicación.':'Destino registrado por administración.';const query=x.address||x.name+', Manzanillo, Colima';let lat=Number(x.latitude),lng=Number(x.longitude);if(!Number.isFinite(lat)||!Number.isFinite(lng)||!lat||!lng){try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(query));if(!r.ok)throw Error('Servicio de ubicación no disponible');const matches=await r.json();if(!matches.length)throw Error('Ubicación no encontrada');lat=Number(matches[0].lat);lng=Number(matches[0].lon)}catch(e){if(status)status.textContent='No se pudo localizar: '+e.message;return}}locateMap();map?.setView([lat,lng],15);marker?.setLatLng([lat,lng]);syncPin(lat,lng);$('#vibraVenuePins')?.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('active',j===i));if(status)status.textContent=x.verified?'Ubicación basada en OpenStreetMap. Confirma la entrada.':'Ubicación aproximada obtenida de la dirección. Comprueba el lugar exacto antes de confirmar.'};$('#vibraVenuePins')?.addEventListener('click',e=>{const b=e.target.closest('[data-venue-index]');if(b)choose(Number(b.dataset.venueIndex))});$('#vibraVenueSelected')?.addEventListener('change',e=>choose(Number(e.target.value)));$('#vibraFindVenue')?.addEventListener('click',()=>choose(Number($('#vibraVenueSelected').value)))}
+$('#vibraVenuePins').innerHTML=list.map((x,i)=>'<button type="button" data-venue-index="'+i+'"><span class="vibra-venue-type">'+escapeHtml(mode)+'</span><strong style="display:block">'+escapeHtml(x.name)+'</strong><small>'+escapeHtml(x.address||'Por verificar')+'</small></button>').join('')||'<p>No hay destinos registrados. Administra los destinos desde Negocio.</p>';const choose=async i=>{const x=list[i];if(!x)return;$('#vibraVenueSelected').value=String(i);const status=$('#vibraGeoStatus'),out=$('#vibraRouteDistance');if(out)out.textContent=x.reference?'Referencia pública: requiere confirmación del establecimiento y ubicación.':'Destino registrado por administración.';const query=x.address||x.name+', Manzanillo, Colima';let lat=Number(x.latitude),lng=Number(x.longitude);if(!Number.isFinite(lat)||!Number.isFinite(lng)||!lat||!lng){try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(query));if(!r.ok)throw Error('Servicio de ubicación no disponible');const matches=await r.json();if(!matches.length)throw Error('Ubicación no encontrada');lat=Number(matches[0].lat);lng=Number(matches[0].lon)}catch(e){if(status)status.textContent='No se pudo localizar: '+e.message;return}}locateMap();map?.setView([lat,lng],15);marker?.setLatLng([lat,lng]);syncPin(lat,lng);$('#vibraVenuePins')?.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('active',j===i));if(status)status.textContent=x.verified?'Ubicación verificada. Confirma la entrada.':'Ubicación aproximada obtenida de la dirección. Comprueba el lugar exacto antes de confirmar.'};$('#vibraVenuePins')?.addEventListener('click',e=>{const b=e.target.closest('[data-venue-index]');if(b)choose(Number(b.dataset.venueIndex))});$('#vibraVenueSelected')?.addEventListener('change',e=>choose(Number(e.target.value)));$('#vibraFindVenue')?.addEventListener('click',()=>choose(Number($('#vibraVenueSelected').value)))}
 locateMap();}
 function enhance(){const shell=$('#vibraReserveShell'),dest=$('#vibraDestinationControls'),mode=$('#v9Mode')?.value;if(!shell||!dest||!mode||!['domicilio','hotel','motel'].includes(mode)||dest.hidden)return;if(dest.dataset.vibraEnhanced===mode&&$('#vibraClientMap'))return;dest.dataset.vibraEnhanced=mode;makeAddressControls(mode)}
 function check(){if(!$('#vibraReserveOverlay')?.classList.contains('open'))return;enhance()}
@@ -12510,7 +12710,7 @@ function openLocal(){const root=one('#vibraReserveOverlay');const sel=one('#v9Mo
 function roomOpen(){const sel=one('#v9Room');if(!sel||one('#v9Mode')?.value!=='local')return;const available=[...sel.options].filter(x=>x.value);if(!sel.value&&available.length){sel.value=available[0].value;sel.dispatchEvent(new Event('change',{bubbles:true}));}lastRoom=sel.value;}
 function renderExternal(){const modal=one('#vibraReserveOverlay');if(!modal?.classList.contains('open'))return;const mode=one('#v9Mode')?.value,host=one('#vibraDestinationControls');if(!host)return;let wrap=one('#vibraExternalTransport');if(!['hotel','motel','domicilio'].includes(mode)){wrap?.remove();return;}if(!wrap){wrap=document.createElement('section');wrap.id='vibraExternalTransport';host.append(wrap)}wrap.innerHTML='<strong>Traslado solicitado por el negocio</strong><div><label><input type="radio" name="vibraTransport" value="none" checked> Sin transporte solicitado</label><label><input type="radio" name="vibraTransport" value="uber"> Solicitar Uber</label><label><input type="radio" name="vibraTransport" value="didi"> Solicitar DiDi</label></div><p>El negocio confirmará disponibilidad y costo del traslado. No se cobra ni se contrata un viaje automáticamente.</p>';
 }
-function routeSelect(){const btn=one('#foodGpsDestination');if(!btn)return;btn.innerHTML= vibraReferenceIcon('route')+' <span>Cómo llegar</span>';btn.title='Obtener ruta a una sede desde mi ubicación';btn.setAttribute('aria-label','Cómo llegar');btn.onclick=async e=>{e.preventDefault();const box=one('#vibraRoutePlan');if(box){box.hidden=!box.hidden;return;}const parent=one('#foodPublicMap')?.parentElement;if(!parent)return;const wrap=document.createElement('div');wrap.id='vibraRoutePlan';wrap.innerHTML='<label for="vibraSelectSite">Sede de destino</label> <select id="vibraSelectSite"><option value="">Cargando sedes…</option></select> <button type="button" id="vibraGoSite">Abrir indicaciones</button><p id="vibraRouteStatus">Selecciona una sede publicada para abrir la ruta desde tu ubicación actual.</p>';one('#foodPublicMap').before(wrap);const select=wrap.querySelector('select');let list=[];try{const client=typeof supabaseClient!=='undefined'?supabaseClient:null;if(client){const r=await client.from('service_locations').select('id,name,address,latitude,longitude,is_active').eq('is_active',true);if(!r.error)list=r.data||[];}}catch{}if(!list.length&&typeof state!=='undefined'&&state.config?.origin){list=[{id:'default',name:'Local principal',...state.config.origin,latitude:state.config.origin.lat,longitude:state.config.origin.lng}]};select.innerHTML=list.map((x,i)=>'<option value="'+i+'">'+String(x.name||x.address||'Sede').replace(/[&<>"']/g,'')+'</option>').join('')||'<option value="">Sin sedes publicadas</option>';wrap.querySelector('button').onclick=()=>{const site=list[Number(select.value)];if(!site)return;const lat=Number(site.latitude),lon=Number(site.longitude);if(!Number.isFinite(lat)||!Number.isFinite(lon))return;const go=p=>{const start=p?`${p.coords.latitude},${p.coords.longitude}`:'';window.open('https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(lat+','+lon)+(start?'&origin='+encodeURIComponent(start):'')+'&travelmode=driving','_blank','noopener')};if(navigator.geolocation)navigator.geolocation.getCurrentPosition(go,()=>go(null),{enableHighAccuracy:true,maximumAge:0,timeout:12000});else go(null)};};}
+function routeSelect(){const btn=one('#foodGpsDestination');if(!btn)return;btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span style="display:none">Cómo llegar</span>';btn.title='Cómo llegar desde mi ubicación';btn.setAttribute('aria-label','Cómo llegar desde mi ubicación');btn.onclick=async e=>{e.preventDefault();if(typeof window.v17RouteToBusiness==='function'){window.v17RouteToBusiness();return;}const box=one('#vibraRoutePlan');if(box){box.hidden=!box.hidden;return;}const parent=one('#foodPublicMap')?.parentElement;if(!parent)return;const wrap=document.createElement('div');wrap.id='vibraRoutePlan';wrap.innerHTML='<label for="vibraSelectSite">Sede de destino</label> <select id="vibraSelectSite"><option value="">Cargando sedes…</option></select> <button type="button" id="vibraGoSite">Abrir indicaciones</button><p id="vibraRouteStatus">Selecciona una sede publicada para abrir la ruta desde tu ubicación actual.</p>';one('#foodPublicMap').before(wrap);const select=wrap.querySelector('select');let list=[];try{const client=typeof supabaseClient!=='undefined'?supabaseClient:null;if(client){const r=await client.from('service_locations').select('id,name,address,latitude,longitude,is_active').eq('is_active',true);if(!r.error)list=r.data||[];}}catch{}if(!list.length&&typeof state!=='undefined'&&state.config?.origin){list=[{id:'default',name:'Local principal',...state.config.origin,latitude:state.config.origin.lat,longitude:state.config.origin.lng}]};select.innerHTML=list.map((x,i)=>'<option value="'+i+'">'+String(x.name||x.address||'Sede').replace(/[&<>"']/g,'')+'</option>').join('')||'<option value="">Sin sedes publicadas</option>';wrap.querySelector('button').onclick=()=>{const site=list[Number(select.value)];if(!site)return;const lat=Number(site.latitude),lon=Number(site.longitude);if(!Number.isFinite(lat)||!Number.isFinite(lon))return;const go=p=>{const start=p?`${p.coords.latitude},${p.coords.longitude}`:'';window.open('https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(lat+','+lon)+(start?'&origin='+encodeURIComponent(start):'')+'&travelmode=driving','_blank','noopener')};if(navigator.geolocation)navigator.geolocation.getCurrentPosition(go,()=>go(null),{enableHighAccuracy:true,maximumAge:0,timeout:12000});else go(null)};};}
 function run(){modeUI();authUI();const open=one('#vibraReserveOverlay')?.classList.contains('open');if(open){openLocal();roomOpen();renderExternal();}routeSelect();}
 document.addEventListener('change',e=>{if(e.target?.id==='v9Mode'||e.target?.id==='v9Room'){setTimeout(run,80)}},true);
 document.addEventListener('click',e=>{if(e.target.closest('[data-vibra-book],#v9Continue,#vibraServiceCatalog button'))setTimeout(run,100)},true);
@@ -12617,7 +12817,7 @@ section.querySelector('#vibraHeroDelete').onclick=()=>{const list=stored(designD
 section.querySelector('#vibraHeroClear').onclick=()=>{if(confirm('¿Retirar todas las siluetas del borrador?')){selected=0;saveFigures([])}};
 for(const [id,key] of [['vibraHeroSize','size'],['vibraHeroOpacity','opacity'],['veHeroX','x'],['veHeroY','y']])section.querySelector('#'+id).oninput=e=>{const list=stored(designDraft()).slice();if(list[selected]){list[selected]={...list[selected],[key]:Number(e.target.value)};saveFigures(list)}};
 let drag=null;const canvas=$('#vibraHeroCanvas');canvas.addEventListener('pointerdown',e=>{const target=e.target.closest('[data-fig]');if(!target)return;selected=Number(target.dataset.fig);drag=e.pointerId;canvas.setPointerCapture(drag);drawPreview()});canvas.addEventListener('pointermove',e=>{if(drag!==e.pointerId)return;const rect=canvas.getBoundingClientRect(),list=stored(designDraft()).slice();if(!list[selected])return;list[selected]={...list[selected],x:Math.max(4,Math.min(96,(e.clientX-rect.left)/rect.width*100)),y:Math.max(5,Math.min(95,(e.clientY-rect.top)/rect.height*100))};designDraft().heroFigures=list;editor().veChanged();drawPreview()});canvas.addEventListener('pointerup',e=>{if(drag!==e.pointerId)return;drag=null;saveFigures(stored(designDraft()).slice())});canvas.addEventListener('pointercancel',()=>{drag=null});drawPreview();}
-function routeEnhance(){const b=$('#foodGpsDestination');if(!b||b.dataset.vibraRouteFixed)return;b.dataset.vibraRouteFixed='1';b.addEventListener('click',()=>{const box=$('#vscopePrincipalRoute');if(box)box.hidden=false;},false)}
+function routeEnhance(){/* v2: el botón de ubicación abre la ruta al local (v17RouteToBusiness); ya no muestra el panel de rutas. */}
 function setup(){draw();routeEnhance();mount();const host=$('#adminModal');if(host)new MutationObserver(()=>{if(host.classList.contains('show'))mount()}).observe(host,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});document.addEventListener('click',e=>{if(e.target.closest('#foodGpsDestination,#adminTabs button'))setTimeout(()=>{routeEnhance();mount()},100)},true)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
 })();
@@ -13093,7 +13293,7 @@ const coords=p=>{const a=Number(p?.latitude??p?.lat),b=Number(p?.longitude??p?.l
 let sites=[],roomItems=[],routeMap=null,routeLine=null,routeEnd=null,businessMap=null,bookingMap=null,routeOrigin=null,adminBusy=false;
 const gps=async()=>{const p=await window.vibraPrecisePosition();window.vibraLastGpsAccuracy=p.coords.accuracy;return [p.coords.latitude,p.coords.longitude]};
 async function getSites(){const db=client();if(!db)return sites;const r=await db.from('service_locations').select('id,name,address,latitude,longitude,is_active');if(!r.error)sites=(r.data||[]);return sites;}
-function mapLayer(map){try{if(typeof addConfiguredTileLayer==='function'){addConfiguredTileLayer(map,'vscopeRoutes');return;}}catch(err){console.warn('CARTO route layer:',err)}const proxy=typeof SUPABASE_URL!=='undefined'?String(SUPABASE_URL).replace(/\/$/,'')+'/functions/v1/carto-tiles/voyager/{z}/{x}/{y}.png':null;L.tileLayer(proxy||'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap © CARTO',maxZoom:19}).addTo(map)}
+function mapLayer(map){try{if(typeof addConfiguredTileLayer==='function'){addConfiguredTileLayer(map,'vscopeRoutes');return;}}catch(err){console.warn('CARTO route layer:',err)}const proxy=typeof SUPABASE_URL!=='undefined'?String(SUPABASE_URL).replace(/\/$/,'')+'/functions/v1/carto-tiles/voyager/{z}/{x}/{y}.png':null;L.tileLayer(proxy||'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'',maxZoom:19}).addTo(map)}
 function newMap(host,center){if(!window.L||!host)return null;const m=L.map(host,{scrollWheelZoom:false}).setView(center,13);mapLayer(m);setTimeout(()=>m.invalidateSize(),100);return m;}
 async function fetchRoute(from,to){const url='https://router.project-osrm.org/route/v1/driving/'+from[1]+','+from[0]+';'+to[1]+','+to[0]+'?overview=full&geometries=geojson';const r=await fetch(url,{signal:AbortSignal.timeout(14000)});if(!r.ok)throw Error('No se pudo consultar el recorrido');const j=await r.json();if(!j.routes?.length)throw Error('No se encontró recorrido por carretera');return j.routes[0];}
 function links(latlng,from){const dest=latlng.join(',');const orig=from?from.join(','):'';return {google:'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(dest)+(orig?'&origin='+encodeURIComponent(orig):'')+'&travelmode=driving',apple:'https://maps.apple.com/?daddr='+encodeURIComponent(dest)+(orig?'&saddr='+encodeURIComponent(orig):'')+'&dirflg=d'};}
@@ -13107,7 +13307,7 @@ function routeBox(){
  one('#vscopeMainRouteMap')?.remove();
  if(button.dataset.vscopeBound)return;button.dataset.vscopeBound='1';
  button.addEventListener('click',async e=>{
-  e.preventDefault();e.stopImmediatePropagation();host.hidden=false;await getSites();
+  e.preventDefault();e.stopImmediatePropagation();if(typeof window.v17RouteToBusiness==='function'){window.v17RouteToBusiness();return;}host.hidden=false;await getSites();
   const published=sites.filter(x=>x.is_active&&coords(x));let fallback=null;
   try{const origin=state?.config?.origin;const xy=origin&&coords(origin);if(xy)fallback={id:'vscope-origin',name:state?.config?.businessName||'Local principal',latitude:xy[0],longitude:xy[1]};}catch{}
   const allSites=published.length?published:(fallback?[fallback]:[]);
@@ -13417,38 +13617,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   const options=panel.querySelectorAll('[data-booking-kind],[data-vibra-cart-answer]');
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
   // MODIFICADO: personaje original estilo RPG, con animación por fotogramas.
-  const ctx=poseImage.getContext('2d');
-  const sprite=[
-    '.......hhhhhhh.......',
-    '.....hhaaaaahhh......',
-    '....haaaaaaaahhh.....',
-    '...hhaasssssahhhh....',
-    '...haasssssssahhh....',
-    '...hassssssssehah....',
-    '...haseessseeshah....',
-    '...hassssssssshah....',
-    '...hasssspssshhah....',
-    '...haasssssshhaah....',
-    '...haaassshhhhaah....',
-    '...haaassshhhaaah....',
-    '..haahwssswhaaaah....',
-    '..hahwwvvvwwhahhh....',
-    '..hhwwwwvwwwwhhh.....',
-    '...hwwwwwwwwwwh......',
-    '....wbbwwwbbww.......',
-    '.....wwbwbwww........',
-    '......sswsss.........',
-    '......ssssss.........',
-    '......dddddd.........',
-    '.....ddldlddd........',
-    '.....llllllll........',
-    '....ddldldlddd.......',
-    '....llllllllll.......',
-    '...ddldldldlddd......',
-    '...llllllllllll......',
-    '...dddddddddddd......'
-  ];
-  const colors={h:'#4b2633',a:'#ad593e',s:'#efad8c',e:'#372336',p:'#b65e69',w:'#fff0e9',v:'#513146',b:'#cfa6aa',d:'#354661',l:'#738aa6'};
+  const charEl=poseImage.querySelector('#vePoseChar'),armEl=poseImage.querySelector('#vePoseArm');
+  // v2: la escena es SVG; el personaje ya no usa sprite de píxeles.
   let frame=0,drawerOpen=false,hasSpoken=false,facing=1,lastElapsed=0,drag=null,ignoreClick=false;
   const walkTime=1500; // MODIFICADO: caminar al centro para conversar.
   const mix=(a,b,t)=>a+(b-a)*t;
@@ -13462,44 +13632,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   function paintCharacter(elapsed,wave=false){
     lastElapsed=elapsed;
-    if(!ctx)return;
-    ctx.setTransform(4,0,0,4,0,0);
-    ctx.imageSmoothingEnabled=false;
-    const dark=document.body.classList.contains('dark-mode');
-    const rect=(x,y,w,h,color)=>{ctx.fillStyle=color;ctx.fillRect(Math.round(x),Math.round(y),w,h)};
-    const ink=dark?'#ae7297':'#aa7795';
-    rect(0,0,110,88,dark?'#30223d':'#f4dce7');
-    for(let y=6;y<60;y+=8)for(let x=5;x<110;x+=10)rect(x,y,1,1,dark?'#573450':'#ddb4c9');
-    rect(0,59,110,2,ink);
-    rect(0,61,110,27,dark?'#4b364e':'#d1a9bf');
-    for(let y=61;y<88;y+=8){
-      rect(0,y,110,1,ink);
-      for(let x=(y%3)*7;x<110;x+=23)rect(x,y,1,8,ink);
-    }
-    // MODIFICADO: escenario de bienvenida, con ventana, mostrador y maceta.
-    rect(10,9,30,27,'#795575');rect(12,11,26,23,dark?'#505f8b':'#8ab6cf');
-    rect(24,11,2,23,'#e5c8dc');rect(12,21,26,2,'#e5c8dc');
-    rect(14,13,5,1,'#fff2e2');rect(16,11,1,5,'#fff2e2');
-    rect(86,66,15,14,'#76506f');rect(84,64,19,4,'#b97ca0');
-    rect(91,52,5,12,'#69936f');rect(87,54,5,5,'#8eb28b');rect(96,49,5,7,'#7aab84');
     const progress=Math.min(1,elapsed/walkTime);
-    const x=Math.round(mix(17,55,progress)),baseY=47;
+    const x=Math.round(mix(-152,0,progress));
     const walking=progress>0&&progress<1;
     const step=walking?Math.floor(elapsed/140)%4:0;
-    const stride=[0,4,0,-4][step];
-    const bob=walking&&step%2===1?1:0;
-    rect(x-7,81,16,2,dark?'#352637':'#ad849d');
-    ctx.save();ctx.translate(x,baseY-bob);ctx.scale(facing,1);
-    rect(-5-stride,24,4,10,'#bf7d72');rect(1+stride,24,4,10,'#e0a18a');
-    rect(-6-stride,32,6,3,'#382f46');rect(stride,32,6,3,'#382f46');
-    rect(-10,15+Math.sign(stride),3,11,'#c78976');
-    if(wave){
-      rect(9,12,3,7,'#edac8d');rect(11,8,3,6,'#edac8d');
-    }else rect(8,15-Math.sign(stride),3,10,'#edac8d');
-    sprite.forEach((row,y)=>[...row].forEach((pixel,x)=>{
-      if(colors[pixel])rect(x-10,y,1,1,colors[pixel]);
-    }));
-    ctx.restore();
+    const bob=walking&&step%2===1?-3:0;
+    if(charEl)charEl.setAttribute('transform','translate('+(220+x)+' '+bob+') scale('+facing+',1)');
+    if(armEl)armEl.style.transform=wave?'rotate(-100deg)':'rotate(0deg)';
   }
   function talk(){
     hasSpoken=true;
@@ -15144,7 +15283,7 @@ function mountBusinessGeography(location,sites,delivery){
      const testStatus=document.createElement('p');testStatus.setAttribute('role','status');
      provider.querySelector('#saveMapConfig').after(test,testStatus);
      test.onclick=e=>panelRun(e.currentTarget,async()=>{
-       testStatus.textContent='Comprobando una tesela de CARTO…';
+       testStatus.textContent='Comprobando una tesela del proveedor guardado…';
        try{
          const url=cartoTileUrl();
          if(!url)throw Error('No hay una ruta de teselas configurada.');
@@ -15154,7 +15293,7 @@ function mountBusinessGeography(location,sites,delivery){
          testStatus.textContent='El proveedor guardado devolvió una tesela válida.';
        }catch(error){testStatus.textContent=error.message||'No se pudo consultar el proveedor.';}
      });
-     provider.querySelector('.notice').textContent='CARTO Basemaps usa teselas raster. El mapa conserva la atribución y utiliza OpenStreetMap si CARTO no está disponible.';
+     provider.querySelector('.notice').textContent='El mapa usa teselas raster. Si el proveedor no responde, se muestra el mapa base alternativo.';
      for(const id of ['cartoApiKey','cartoStyle','cartoBaseUrl']){
        provider.querySelector('#'+id).previousElementSibling.htmlFor=id;
      }
@@ -15647,7 +15786,7 @@ async function loadTripDestinations(root){
     /* Mi ubicación: el botón existente #foodGpsDestination pasa a ser un control
        circular sobre el mapa (bajo el zoom). Conserva su handler original. */
     var gps=document.getElementById('foodGpsDestination');
-    if(gps&&gps.parentNode!==map){
+    if(gps&&gps.parentNode!==map&&!gps.closest('.ve-map-rail')){
       gps.classList.add('ve-map-locate');
       gps.classList.remove('btn','secondary');
       /* Solo el icono: el texto queda como aria-label. */
@@ -15706,17 +15845,10 @@ async function loadTripDestinations(root){
     btn.className='ve-route-btn';
     btn.innerHTML=ICONS.route+'<span>Cómo llegar</span>';
     btn.addEventListener('click',function(){
-      var go=function(){
-        try{if(typeof window.quoteFoodRoute==='function')window.quoteFoodRoute();}catch(e){}
-        var aside=document.querySelector('#foodDeliveryPlanner>aside');
-        if(aside)aside.scrollIntoView({behavior:'smooth',block:'nearest'});
-      };
-      /* Si aún no hay destino, primero intenta el GPS y luego calcula la ruta. */
-      var hasDest=window.checkout&&typeof window.checkout.lat==='number'&&typeof window.checkout.lng==='number';
-      if(hasDest){go();return;}
-      var gps=document.getElementById('foodGpsDestination');
-      if(gps){gps.click();setTimeout(go,1500);}
-      else go();
+      /* v2: igual que la diana del navbar: geolocaliza y dibuja la ruta al local. */
+      var aside=document.querySelector('#foodDeliveryPlanner>aside');
+      if(aside)aside.scrollIntoView({behavior:'smooth',block:'nearest'});
+      if(typeof window.v17RouteToBusiness==='function')window.v17RouteToBusiness();
     });
     card.appendChild(btn);
   }
@@ -16292,6 +16424,278 @@ function fixViButtons(){
 }
 new MutationObserver(fixViButtons).observe(document.body,{childList:true,subtree:true});
 fixViButtons();
+})();
+</script>
+<script id="ve-uniform-v2">
+/* VE-UNIFORM v2: rutas con trafico (hasta 3), "Como llegar" unificado,
+   columna de controles del mapa, chat de pedidos sin cierres en falso
+   y campo de clave de rutas en Admin. No renombra funciones ni cambia IDs.
+   La clave de rutas NUNCA se escribe en este archivo: vive en
+   state.config.map.tomtomApiKey (publicada con la configuracion del
+   negocio) o en localStorage del navegador del administrador. */
+(function(){
+'use strict';
+/* ---------- 3. Clave de rutas y trafico ---------- */
+window.veTomTomKey=function(){
+  try{
+    var k=(typeof state!=='undefined'&&state.config&&state.config.map&&state.config.map.tomtomApiKey)||'';
+    if(String(k).trim())return String(k).trim();
+  }catch(e){}
+  try{return (localStorage.getItem('vibra.tomtom.key.v1')||'').trim();}catch(e){return '';}
+};
+function veTomTomToGeoJSON(points){
+  return {type:'LineString',coordinates:points.map(function(p){return [p.longitude,p.latitude];})};
+}
+/* Rutas: TomTom (trafico en vivo, hasta 3 alternativas) o OSRM (1 ruta). */
+window.veGetRoutes=async function(from,to){
+  var key=window.veTomTomKey();
+  if(key){
+    try{
+      var url='https://api.tomtom.com/routing/1/calculateRoute/'
+        +from.lng+','+from.lat+':'+to.lng+','+to.lat
+        +'/json?key='+encodeURIComponent(key)
+        +'&traffic=true&maxAlternatives=3&routeType=fastest&travelMode=car';
+      var r=await fetch(url,{signal:AbortSignal.timeout(12000)});
+      if(!r.ok)throw new Error('No se pudo calcular la ruta.');
+      var j=await r.json();
+      var routes=(j.routes||[]).map(function(rt){
+        var pts=[];
+        (rt.legs||[]).forEach(function(leg){(leg.points||[]).forEach(function(p){pts.push(p);});});
+        return {
+          geometry:veTomTomToGeoJSON(pts),
+          distance:rt.summary?rt.summary.lengthInMeters:0,
+          duration:rt.summary?rt.summary.travelTimeInSeconds:0,
+          trafficDelay:(rt.summary&&rt.summary.trafficDelayInSeconds)||0,
+          source:'live'
+        };
+      }).filter(function(rt){return rt.geometry.coordinates.length>1&&rt.distance>0;});
+      if(routes.length)return routes.slice(0,3);
+    }catch(e){/* Sin TomTom: sigue el motor estandar. */}
+  }
+  var u='https://router.project-osrm.org/route/v1/driving/'
+    +from.lng+','+from.lat+';'+to.lng+','+to.lat+'?overview=full&geometries=geojson';
+  var r2=await fetch(u,{signal:AbortSignal.timeout(12000)});
+  if(!r2.ok)throw new Error('No se pudo calcular la ruta.');
+  var d=await r2.json();
+  if(!d.routes||!d.routes.length)throw new Error('No se encontró una ruta disponible.');
+  return d.routes.slice(0,1).map(function(rt){
+    return {geometry:rt.geometry,distance:rt.distance,duration:rt.duration,trafficDelay:0,source:'standard'};
+  });
+};
+/* Dibuja las rutas: principal en vino solido, alternativas en vino tenue. */
+window.veDrawBusinessRoutes=function(map,routes){
+  try{(window.__veRouteLayers||[]).forEach(function(l){try{map.removeLayer(l);}catch(e){}});}catch(e){}
+  window.__veRouteLayers=[];
+  routes.forEach(function(rt,i){
+    var layer=L.geoJSON(rt.geometry,{style:i===0
+      ?{color:'#961747',weight:6,opacity:.95}
+      :{color:'#961747',weight:5,opacity:.45,dashArray:'8 8'}}).addTo(map);
+    window.__veRouteLayers.push(layer);
+  });
+  return window.__veRouteLayers[0]||null;
+};
+/* ---------- 3. Trafico en segundo plano (no bloquea la ruta) ---------- */
+window.veTrafficPrefetch=function(){
+  var key=window.veTomTomKey();if(!key)return;
+  var o=null;try{o=state&&state.config&&state.config.origin;}catch(e){}
+  if(!o||o.lat==null||o.lng==null)return;
+  fetch('https://api.tomtom.com/traffic/services/4/flowSegmentData/absolute/10/json?point='
+    +o.lat+','+o.lng+'&key='+encodeURIComponent(key),{signal:AbortSignal.timeout(8000)})
+  .then(function(r){return r.ok?r.json():null;})
+  .then(function(j){
+    var f=j&&j.flowSegmentData;if(!f||!f.freeFlowSpeed)return;
+    var ratio=f.currentSpeed/f.freeFlowSpeed;
+    window.__veTraffic={label:ratio>0.85?'fluido':ratio>0.6?'moderado':'lento',at:Date.now()};
+  }).catch(function(){});
+};
+function veTrafficNote(){
+  var note=document.getElementById('veTrafficNote');if(!note)return;
+  var cached=window.__veTraffic;
+  if(cached&&Date.now()-cached.at<600000){note.textContent='Tráfico en este momento: '+cached.label+'.';return;}
+  var key=window.veTomTomKey();if(!key){note.textContent='';return;}
+  note.textContent='Consultando el tráfico…';
+  var o=null;try{o=state&&state.config&&state.config.origin;}catch(e){}
+  if(!o||o.lat==null){note.textContent='';return;}
+  fetch('https://api.tomtom.com/traffic/services/4/flowSegmentData/absolute/10/json?point='
+    +o.lat+','+o.lng+'&key='+encodeURIComponent(key),{signal:AbortSignal.timeout(8000)})
+  .then(function(r){return r.ok?r.json():null;})
+  .then(function(j){
+    var f=j&&j.flowSegmentData;
+    if(!f||!f.freeFlowSpeed){note.textContent='';return;}
+    var ratio=f.currentSpeed/f.freeFlowSpeed;
+    var label=ratio>0.85?'fluido':ratio>0.6?'moderado':'lento';
+    window.__veTraffic={label:label,at:Date.now()};
+    var n=document.getElementById('veTrafficNote');
+    if(n)n.textContent='Tráfico en este momento: '+label+'.';
+  }).catch(function(){var n=document.getElementById('veTrafficNote');if(n)n.textContent='';});
+}
+/* ---------- 2. Panel de ruta en "Informacion de la ruta" ---------- */
+window.veShowRoutePanel=function(pos,o,routes,km,mins){
+  var quote=document.getElementById('foodQuote');
+  var details=document.querySelector('#foodDeliveryPlanner>aside details');
+  if(details)details.open=true;
+  var panel=document.getElementById('veRoutePanel');
+  if(!panel){
+    panel=document.createElement('div');panel.id='veRoutePanel';
+    if(quote&&quote.parentNode)quote.parentNode.insertBefore(panel,quote.nextSibling);
+    else return;
+  }
+  var g='https://www.google.com/maps/dir/?api=1&origin='+pos.lat+','+pos.lng
+    +'&destination='+o.lat+','+o.lng+'&travelmode=driving';
+  var a='https://maps.apple.com/?daddr='+o.lat+','+o.lng
+    +'&saddr='+pos.lat+','+pos.lng+'&dirflg=d';
+  var html='<h4>Tu ruta al local</h4>';
+  routes.forEach(function(rt,i){
+    var k=(rt.distance/1000).toFixed(1),m=Math.max(1,Math.round(rt.duration/60));
+    html+='<button type="button" class="ve-route-option'+(i===0?' is-active':'')
+      +'" data-ve-route="'+i+'"><strong>'+(i===0?'Ruta recomendada':'Ruta alternativa '+(i+1))
+      +'</strong><span>'+k+' km · '+m+' min'
+      +(rt.trafficDelay>60?' · tráfico +'+Math.round(rt.trafficDelay/60)+' min':'')
+      +'</span></button>';
+  });
+  html+='<p id="veTrafficNote" class="small muted" role="status"></p>'
+    +'<div class="ve-route-actions"><a class="btn" href="'+g+'" target="_blank" rel="noopener">Abrir navegación</a>'
+    +'<a class="btn secondary" href="'+a+'" target="_blank" rel="noopener">Apple Maps</a></div>';
+  panel.innerHTML=html;
+  panel.querySelectorAll('.ve-route-option').forEach(function(b){
+    b.onclick=function(){
+      panel.querySelectorAll('.ve-route-option').forEach(function(x){x.classList.remove('is-active');});
+      b.classList.add('is-active');
+      var layers=window.__veRouteLayers||[];
+      layers.forEach(function(l,i){
+        try{l.setStyle(i===Number(b.dataset.veRoute)
+          ?{color:'#961747',weight:6,opacity:.95}
+          :{color:'#961747',weight:5,opacity:.45,dashArray:'8 8'});}catch(e){}
+      });
+      var sel=layers[Number(b.dataset.veRoute)];
+      try{if(sel&&typeof publicFoodMap!=='undefined'&&publicFoodMap)publicFoodMap.fitBounds(sel.getBounds(),{padding:[35,35]});}catch(e){}
+    };
+  });
+  veTrafficNote();
+};
+/* ---------- 3. routeDistance tambien usa TomTom cuando hay clave ---------- */
+if(typeof window.routeDistance==='function'){
+  var __veRouteDistanceOrig=window.routeDistance;
+  window.routeDistance=async function(aLat,aLng,bLat,bLng){
+    try{
+      var routes=await window.veGetRoutes({lat:aLat,lng:aLng},{lat:bLat,lng:bLng});
+      if(routes&&routes.length)return {km:routes[0].distance/1000,geo:routes[0].geometry};
+    }catch(e){}
+    return __veRouteDistanceOrig(aLat,aLng,bLat,bLng);
+  };
+}
+
+/* ---------- 2. Hero "Como llegar": igual que la diana del navbar ---------- */
+var __veHero=document.querySelector('a.ve-hero-btn-ghost[href="#foodDeliveryPlanner"]');
+if(__veHero)__veHero.addEventListener('click',function(e){
+  e.preventDefault();
+  var planner=document.getElementById('foodDeliveryPlanner');
+  if(planner)planner.scrollIntoView({behavior:'smooth'});
+  if(typeof window.v17RouteToBusiness==='function')window.v17RouteToBusiness();
+});
+/* ---------- 5. Chat: burbuja sin datos obsoletos ---------- */
+if(typeof window.refreshTracking==='function'){
+  var __veRefreshTracking=window.refreshTracking;
+  window.refreshTracking=function(){
+    return __veRefreshTracking.apply(this,arguments).catch(function(e){
+      var b=document.getElementById('orderChatBubble');if(b)b.hidden=true;
+      throw e;
+    });
+  };
+}
+/* ---------- 6. Columna de controles del mapa (solo iconos SVG) ---------- */
+var __veRailTries=0;
+function veSetupMapRail(){
+  var map=document.getElementById('foodPublicMap');
+  if(!map)return false;
+  var rail=map.querySelector('.ve-map-rail');
+  if(!rail){
+    rail=document.createElement('div');
+    rail.className='ve-map-rail';
+    rail.setAttribute('aria-label','Controles del mapa');
+    map.appendChild(rail);
+  }
+  var zin=map.querySelector('.leaflet-control-zoom-in'),
+      zout=map.querySelector('.leaflet-control-zoom-out');
+  if(zin&&!zin.querySelector('svg'))zin.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+  if(zout&&!zout.querySelector('svg'))zout.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>';
+  var gps=document.getElementById('foodGpsDestination');
+  if(gps&&gps.parentNode!==rail)rail.appendChild(gps);
+  var layers=map.querySelector('.vibra-public-layers');
+  if(layers&&layers.parentNode!==rail)rail.appendChild(layers);
+  if(!rail.querySelector('.ve-map-north')){
+    var north=document.createElement('button');
+    north.type='button';north.className='ve-map-north';
+    north.title='Orientar al norte';north.setAttribute('aria-label','Orientar al norte');
+    north.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-3.5-2-3.5 2 3.5 8z"/></svg>';
+    north.onclick=function(){
+      try{
+        if(typeof publicFoodMap!=='undefined'&&publicFoodMap&&typeof publicFoodMap.setBearing==='function')publicFoodMap.setBearing(0);
+      }catch(e){}
+    };
+    rail.appendChild(north);
+  }
+  var fs=map.querySelector('.ve-map-fullscreen');
+  if(fs){
+    var sp=fs.querySelector('span');if(sp)sp.style.display='none';
+    if(fs.parentNode!==rail)rail.appendChild(fs);
+  }
+  var done=!!(map.querySelector('.leaflet-control-zoom')&&gps&&layers&&fs);
+  if(done)setTimeout(window.veTrafficPrefetch,1500);
+  return done;
+}
+function veRailTick(){
+  if(veSetupMapRail())return;
+  if(++__veRailTries<40)setTimeout(veRailTick,400);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',veRailTick,{once:true});
+else veRailTick();
+/* ---------- 3. Admin > Mapas y claves: campo "Clave de rutas y trafico" ---------- */
+function veInjectTomtomField(){
+  var card=document.querySelector('#cartoApiKey')?document.querySelector('#cartoApiKey').closest('.section-card'):null;
+  if(!card||document.getElementById('veTomtomKey'))return;
+  var box=document.createElement('div');
+  box.className='ve-tomtom-box';
+  box.innerHTML='<div class="field"><label for="veTomtomKey">Clave de rutas y tráfico</label>'
+    +'<input class="input" id="veTomtomKey" type="password" autocomplete="off" placeholder="Pega aquí tu clave de rutas"></div>'
+    +'<div class="toolbar"><button type="button" class="btn secondary" id="veSaveTomtomKey">Guardar clave de rutas</button>'
+    +'<button type="button" class="btn ghost" id="veTestTomtomKey">Probar rutas</button></div>'
+    +'<p id="veTomtomStatus" class="small muted" role="status">Se guarda junto con la configuración del negocio. Sin clave, las rutas usan el motor estándar.</p>';
+  var saveBtn=card.querySelector('#saveMapConfig');
+  if(saveBtn)saveBtn.after(box);else card.appendChild(box);
+  var input=box.querySelector('#veTomtomKey'),
+      status=box.querySelector('#veTomtomStatus');
+  input.value=window.veTomTomKey();
+  box.querySelector('#veSaveTomtomKey').onclick=function(){
+    var key=input.value.trim();
+    try{
+      if(typeof state==='undefined'||!state.config)throw new Error('Config no disponible');
+      state.config.map=state.config.map||{};
+      state.config.map.tomtomApiKey=key;
+      if(typeof save==='function')save();
+      try{localStorage.setItem('vibra.tomtom.key.v1',key);}catch(e){}
+      status.textContent=key?'Clave de rutas guardada. Ya puedes probar "Cómo llegar".':'Clave de rutas eliminada. Las rutas vuelven al motor estándar.';
+      if(typeof toast==='function')toast('Clave de rutas guardada.','ok');
+    }catch(e){
+      status.textContent='No se pudo guardar la clave. Inténtalo de nuevo.';
+    }
+  };
+  box.querySelector('#veTestTomtomKey').onclick=function(){
+    var btn=this;btn.disabled=true;status.textContent='Probando una ruta de ejemplo…';
+    (async function(){
+      var o=null;try{o=state&&state.config&&state.config.origin;}catch(e){}
+      if(!o||o.lat==null||o.lng==null)throw new Error('El negocio aún no tiene una ubicación configurada.');
+      var routes=await window.veGetRoutes({lat:o.lat,lng:o.lng},{lat:o.lat+0.02,lng:o.lng});
+      var first=routes[0];
+      status.textContent='Rutas disponibles: '+routes.length+' · ejemplo '
+        +(first.distance/1000).toFixed(1)+' km · '+Math.max(1,Math.round(first.duration/60))+' min.';
+    })().catch(function(){
+      status.textContent='No se pudo calcular la ruta de prueba. Revisa la clave y tu conexión.';
+    }).finally(function(){btn.disabled=false;});
+  };
+}
+new MutationObserver(veInjectTomtomField).observe(document.body,{childList:true,subtree:true});
+veInjectTomtomField();
 })();
 </script>
 </html>
