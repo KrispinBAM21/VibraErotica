@@ -184,7 +184,7 @@ button{cursor:pointer}
 .btn:disabled,.icon-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .fab-whatsapp{position:fixed;right:18px;bottom:18px;z-index:55;width:58px;height:58px;border-radius:50%;border:0;background:var(--brand-600);color:var(--paper);display:grid;place-items:center;box-shadow:0 14px 28px rgba(0,0,0,.22)}
 .fab-whatsapp svg{width:30px;height:30px}
-.overlay{position:fixed;inset:0;background:rgba(15,23,42,.46);z-index:80;opacity:0;pointer-events:none;transition:.2s}
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.90);z-index:80;opacity:0;pointer-events:none;transition:.2s}
 .overlay.show{opacity:1;pointer-events:auto}
 .drawer{position:fixed;inset:0 0 0 auto;width:min(100%,480px);background:var(--card);z-index:90;transform:translateX(100%);transition:.25s ease;display:flex;flex-direction:column}
 .drawer.show{transform:translateX(0)}
@@ -1468,7 +1468,7 @@ html body #adminModal #adminContent .coupon-workspace #v17CouponSave{flex:1;back
 #vsmSave:disabled{opacity:.7;cursor:progress}#vsmStatus{min-height:1.5em}
 #vsmGallery{padding:clamp(12px,3vw,35px)!important;background:rgba(4,7,12,.94)} #vsmGallery .vsm-dialog{width:min(1100px,100%);max-height:96dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;background:var(--ui-surface);border:1px solid var(--ui-border);border-radius:18px;padding:12px;box-shadow:0 24px 70px color-mix(in srgb,var(--ink) 66.67%,transparent)}#vsmGallery .vsm-viewer-header{display:flex;align-items:center;justify-content:space-between;gap:16px;color:var(--brand-100);padding:8px 10px}#vsmGallery h2{font-size:clamp(1.05rem,3vw,1.4rem);margin:0} #vsmGallery .vsm-viewer-header p{margin:4px 0 0;color:var(--ui-muted);font-size:.84rem}#vsmGallery .vsm-close{position:static!important;border-radius:50%;height:44px;width:44px;font-size:28px;line-height:1;flex-shrink:0;padding:0}#vsmGallery .vsm-viewer-stage{display:grid;place-items:center;overflow:hidden;min-height:170px;background:var(--ink);border-radius:12px}#vsmGallery img,#vsmGallery video{max-width:100%;max-height:min(68dvh,720px);width:auto;height:auto;object-fit:contain}#vsmGallery .vsm-actions{padding:3px 0 5px}#vsmGallery .vsm-count{min-width:60px;text-align:center}
 #vibraServiceCatalog .vsm-price{color:var(--primary)!important}#vibraServiceCatalog .vibra-service-content{display:flex;flex-direction:column}#vibraServiceCatalog .vsm-media-button{margin-top:auto}#vibraServiceCatalog .vibra-service-photo{cursor:zoom-in}
-body.dark-mode .hero-card{background:linear-gradient(135deg,var(--primary),var(--brand-900))!important} body.dark-mode #catalogGrid .product-card,body.dark-mode #vibraServiceCatalog article{color:var(--brand-100);background:var(--ui-surface);border-color:var(--ui-border)}
+body.dark-mode .hero-card{background:linear-gradient(135deg,var(--primary),var(--brand-900))!important} body.dark-mode #catalogGrid .product-card,body.dark-mode #vibraServiceCatalog article{color:var(--ui-text);background:var(--ui-surface);border-color:var(--ui-border)}
 
 
 #vsmGallery .vsm-dialog{width:min(1330px,98vw)!important;max-height:96dvh!important}
@@ -1908,7 +1908,7 @@ body.vibra-entry-login #customerProfileModal .auth-tabs [data-auth-view="signup"
 #adminModal .ticket-preview,#adminModal .ticket-preview *{color:var(--ink)!important} 
 
 body:not(.dark-mode) :is(#catalogGrid,#vibraServiceCatalog) :is(.meta,.desc,.unit-label,.status-badge,.vsm-pricing,.vsm-rate){color:var(--ui-text)!important;opacity:1!important}
-body.dark-mode :is(#catalogGrid,#vibraServiceCatalog) :is(.meta,.desc,.unit-label,.status-badge,.vsm-pricing,.vsm-rate){color:var(--brand-100)!important;opacity:1!important} 
+body.dark-mode :is(#catalogGrid,#vibraServiceCatalog) :is(.meta,.desc,.unit-label,.status-badge,.vsm-pricing,.vsm-rate){color:#e8d5db!important;opacity:1!important} 
 #vsmGallery .vsm-viewer-social a{color:var(--paper)!important;background:var(--ui-raised)!important;opacity:1!important}
 #vsmGallery .vsm-viewer-social a svg{color:inherit!important}
 
@@ -2123,9 +2123,9 @@ body.dark-mode #v18BusinessModal .v18-hours-status.closed{background:var(--brand
 html body :is(.modal,.drawer,#vsmGallery) :is(button,a,input,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:2px}
 
 #productViewerModal.product-viewer .modal-body{max-height:calc(94dvh - 65px)!important;gap:6px 14px}
-#productViewerModal.product-viewer .product-large-view{height:clamp(160px,68dvh,750px)!important;background:var(--vibra-ui-stage)}
+#productViewerModal.product-viewer .product-large-view{height:clamp(160px,46dvh,420px)!important;background:var(--vibra-ui-stage)}
 #productViewerModal.product-viewer .product-large-view #productZoomImage{min-width:0;min-height:0}
-#productViewerModal.product-viewer .product-large-view :is(img,svg){max-height:calc(clamp(160px,68dvh,750px) - 12px)!important;max-width:100%!important}
+#productViewerModal.product-viewer .product-large-view :is(img,svg){max-height:calc(clamp(160px,46dvh,420px) - 12px)!important;max-width:100%!important}
 #productViewerModal.product-viewer .modal-body>h3{margin-block:3px}
 #productViewerModal.product-viewer #productZoomRange{accent-color:var(--primary)}
 body:has(#vsmGallery.open){overflow:hidden}
@@ -2466,7 +2466,7 @@ html body #vsmGallery{
   --vsm-paper:var(--paper);--vsm-panel:var(--paper);--vsm-soft:var(--brand-100);--vsm-ink:var(--brand-900);
   --vsm-muted:var(--brand-600);--vsm-gold:var(--brand-700);--vsm-border:var(--brand-600);--vsm-action:var(--brand-600);
   --vsm-action-hover:var(--brand-700);--vsm-focus:var(--brand-700);--vsm-good:var(--brand-900);--vsm-good-bg:var(--brand-100);
-  --vsm-bad:var(--brand-700);--vsm-bad-bg:var(--brand-100);--vsm-overlay:color-mix(in srgb,var(--brand-900) 76.86%,transparent);
+  --vsm-bad:var(--brand-700);--vsm-bad-bg:var(--brand-100);--vsm-overlay:color-mix(in srgb,var(--brand-900) 92%,transparent);
   --vsm-stage:radial-gradient(ellipse at 35% 10%,var(--brand-100),var(--border) 70%,var(--brand-600));
   --vsm-rail:linear-gradient(155deg,var(--brand-100),var(--brand-100));
   background:var(--vsm-overlay)!important;backdrop-filter:blur(7px);
@@ -2741,7 +2741,7 @@ body.dark-mode{
  --art-bg:var(--ui-page);--art-panel:var(--ui-surface);--art-soft:var(--ui-raised);--art-ink:var(--ui-text);--art-muted:var(--ui-muted);
  --art-line:var(--ui-border);--art-main:var(--ui-action);--art-action-end:var(--ui-purple);--art-link:var(--ui-link);--art-focus:var(--ui-focus);
  --art-header:var(--ui-header);--art-header-ink:var(--ui-text);--art-hero:var(--ui-hero);
- --art-shadow:var(--ui-shadow);--art-gold:var(--border);--art-modal:var(--ui-dialog);
+ --art-shadow:var(--ui-shadow);--art-gold:#f2c14e;--art-modal:var(--ui-dialog);
 }
 html body[data-vibra-ref-background]{background:var(--art-bg)!important}
 html body[data-vibra-ref-background]::before{background:var(--art-bg)} 
@@ -5669,6 +5669,146 @@ html body #vsmGallery .vsm-viewer-sidebar{border:0!important}
 
 /* --- 5. Visor de producto: sin marco degradado. --- */
 html body #productViewerModal.product-viewer{background:var(--pv-panel)!important;border:1px solid var(--ui-border)!important}
+</style>
+<style id="ve-uniform-v5">
+/* VE-UNIFORM v5: visores sin scroll con X fija, velos oscuros, ciclo
+   --text/--ui-text roto en oscuro, admin y modales legibles en ambos
+   temas, estrellas amarillas al deslizar, Restablecer junto a Buscar. */
+
+/* --- 4a. Romper el ciclo --text <-> --ui-text en oscuro (L230/L551 contra L5007).
+   En oscuro --text y --muted pasan a valores LITERALES claros (los de L5004);
+   --ui-text/--ui-muted resuelven entonces a esos literales y todo lo que
+   deriva de ellos (--vibra-readable, --art-ink, --vsm-ink, --pv-ink...) se
+   arregla en cadena. La regla para #adminModal vence a L1904/L1970 (1,0,0)/(1,1,1). --- */
+html body.dark-mode{--text:#f3e8ec!important;--muted:#e8d5db!important;--ui-text:#f3e8ec!important;--ui-muted:#e8d5db!important}
+html body.dark-mode #adminModal{--text:#f3e8ec!important;--muted:#e8d5db!important;--ui-text:#f3e8ec!important;--ui-muted:#e8d5db!important}
+
+/* --- 4g. Bordes en oscuro: #332028 (1,15:1 sobre #21161b) -> #6b4256 (~2,1:1),
+   para que los marcos y divisores de las tarjetas se perciban. --- */
+html body.dark-mode{--border:#6b4256!important}
+
+/* --- 4d. Precios del catalogo en oscuro (#a61c44/#ad254c, 2,4-2,6:1 -> #ffabc3, ~9,9:1). --- */
+html body.dark-mode main #catalogGrid .product-card .price{color:#ffabc3!important}
+html body.dark-mode main #catalogGrid .product-card .price del{color:#e8d5db!important}
+html body.dark-mode main #vibraServiceCatalog :is(.price,.vsm-price){color:#ffabc3!important}
+
+/* --- 4e. Duraciones no activas en oscuro. --- */
+html body.dark-mode main #catalogGrid .ve-duration-row button:not(.active){color:#f3e8ec!important}
+/* --- 4e. "Me gusta" / favorito / estrella inactiva en la media de la tarjeta
+   (la activa sigue con su color propio L3445; no se toca). --- */
+html body.dark-mode main #catalogGrid .ve-card-media :is(.product-zoom-label,.ve-card-favorite:not(.active),.ve-service-like:not([aria-pressed="true"])){color:#f3e8ec!important}
+/* --- 4e. "Guardar" (fila social) y marcador de la media; el guardado sigue rosa. --- */
+html body.dark-mode main #catalogGrid .product-card .ve-card-social button:not(.is-saved){color:#e8d5db!important}
+html body.dark-mode main #catalogGrid .product-card .ve-media-actions .ve-card-save:not(.is-saved){color:#f3e8ec!important}
+html body.dark-mode main #catalogGrid .product-card .ve-media-actions .ve-card-save.is-saved{color:#ffabc3!important}
+/* --- 4e. Chips de filtro (el activo sigue vino con texto claro). --- */
+html body.dark-mode .chip:not(.active){color:#f3e8ec!important}
+/* --- 4e. Iconos luna/campana/engranaje de la cabecera en oscuro. --- */
+html body.dark-mode .topbar .header>.icon-btn:not(#cartBtn):not(.account-labelled){color:#f3e8ec!important}
+
+/* --- 4f. Marca y subtitulo con color explicito por tema (heredaban negro del ciclo roto). --- */
+html body:not(.dark-mode) .topbar #brandName{color:#1b1115!important}
+html body.dark-mode .topbar #brandName{color:#f3e8ec!important}
+html body:not(.dark-mode) .topbar .brand-copy p{color:#69415e!important}
+html body.dark-mode .topbar .brand-copy p{color:#e8d5db!important}
+
+/* --- 5a. Admin: texto legible en ambos temas (neutraliza L685/L700/L701/L1832/L1562).
+   Los span NO se tocan directamente: heredan del contenedor por L701
+   (color:inherit); pintar span romperia el texto de los botones, que
+   llevan span dentro. Los .muted/.small van con --ui-muted. --- */
+html body:not(.dark-mode) #adminModal :is(.section-card,.admin-pane,.product-admin,.admin-kpi,.metric,.review-card,.vibra-location-admin,.v12-kpi,.v12-kpis){color:var(--ui-text)!important}
+html body.dark-mode #adminModal :is(.section-card,.admin-pane,.product-admin,.admin-kpi,.metric,.review-card,.vibra-location-admin,.v12-kpi,.v12-kpis){color:var(--ui-text)!important}
+html body:not(.dark-mode) #adminModal :is(.section-card,.admin-pane,.product-admin,.admin-kpi,.metric,.review-card,.vibra-location-admin,.v12-kpi) :is(h1,h2,h3,h4,p,strong,label),
+html body:not(.dark-mode) #adminModal :is(.admin-kpi,.metric,.v12-kpi) span,
+html body:not(.dark-mode) #adminModal .field label,
+html body:not(.dark-mode) #adminModal td,
+html body:not(.dark-mode) #adminModal .vsm-hour,
+html body:not(.dark-mode) #adminModal #tgResult{color:var(--ui-text)!important}
+html body.dark-mode #adminModal :is(.section-card,.admin-pane,.product-admin,.admin-kpi,.metric,.review-card,.vibra-location-admin,.v12-kpi) :is(h1,h2,h3,h4,p,strong,label),
+html body.dark-mode #adminModal :is(.admin-kpi,.metric,.v12-kpi) span,
+html body.dark-mode #adminModal .field label,
+html body.dark-mode #adminModal td,
+html body.dark-mode #adminModal .vsm-hour,
+html body.dark-mode #adminModal #tgResult{color:var(--ui-text)!important}
+html body:not(.dark-mode) #adminModal :is(.section-card,.admin-pane,.product-admin,.admin-kpi,.metric,.review-card,.vibra-location-admin,.v12-kpi) :is(.muted,.small),
+html body:not(.dark-mode) #adminModal :is(.muted,.small){color:var(--ui-muted)!important}
+html body.dark-mode #adminModal :is(.section-card,.admin-pane,.product-admin,.admin-kpi,.metric,.review-card,.vibra-location-admin,.v12-kpi) :is(.muted,.small),
+html body.dark-mode #adminModal :is(.muted,.small){color:var(--ui-muted)!important}
+html body #adminModal .color-input span{color:var(--ui-text)!important}
+/* --- 5b. Cifras KPI en oscuro (refuerzo: ya van con --ui-text por 5a). --- */
+html body.dark-mode #adminModal :is(.v12-kpi,.metric) strong{color:#f3e8ec!important}
+
+/* --- 5c. Shell de Reservar en oscuro: --text claro e inputs legibles. --- */
+html body.dark-mode #vibraReserveShell{--text:#f3e8ec!important;--muted:#e8d5db!important}
+html body.dark-mode #vibraReserveShell :is(input,select,textarea){color:#f3e8ec!important}
+
+/* --- 5d. #v18BusinessModal en oscuro: estados Abierto/Cerrado e icono de reloj claros. --- */
+html body.dark-mode #v18BusinessModal .v18-hours-status.open{color:#bfe8c5!important}
+html body.dark-mode #v18BusinessModal .v18-hours-status.closed{color:#ffd9e2!important}
+html body.dark-mode #v18BusinessModal .v18-hours-line strong svg{color:#e8d5db!important}
+
+/* --- 5e. Controles compactos activos en oscuro. --- */
+html body.dark-mode .vibra-compact-controls button[aria-pressed="true"]{color:#f3e8ec!important}
+
+/* --- 5f. Etiqueta del pin del mapa: oscura en claro (fondo claro), clara en oscuro. --- */
+html body:not(.dark-mode) .food-map-pin span{color:#1b1115!important}
+html body.dark-mode .food-map-pin span{color:#ffffff!important}
+
+/* --- 5g. Hover del menu desplegable en oscuro. --- */
+html body.dark-mode .topbar .header .dropdown-panel a:hover,html body.dark-mode .topbar .header .dropdown-panel button.ve-nav-link:hover{color:#ffabc3!important}
+
+/* --- 5h. Estado de Supabase en oscuro: colores con mas luminosidad. --- */
+html body.dark-mode .supabase-status[data-kind="ok"]{color:#86efac!important}
+html body.dark-mode .supabase-status[data-kind="error"]{color:#fca5a5!important}
+html body.dark-mode .supabase-status[data-kind="warn"]{color:#fcd34d!important}
+
+/* --- 1. Visor de servicio: cabecera compacta (menos padding, titulo mas chico). --- */
+html body #vsmGallery .vsm-viewer-header{padding:6px clamp(10px,1.6vw,18px)!important}
+html body #vsmGallery #vsmViewerName{font-size:clamp(1.05rem,2.2vw,1.4rem)!important}
+html body #vsmGallery #vsmViewerDetails{margin:3px 0 0!important;padding:3px 8px!important}
+/* --- 1. Visor de servicio: filas del sidebar compactas (horarios en menos lineas). --- */
+html body #vsmGallery #vsmProfileInfo>p{padding-block:4px!important;margin:0!important}
+html body #vsmGallery #vsmProfileInfo>p:nth-child(4){font-size:.82rem!important;line-height:1.35!important}
+html body #vsmGallery .vsm-viewer-sidebar h3{margin-bottom:4px!important;padding-bottom:4px!important}
+html body #vsmGallery .vsm-viewer-interact{padding-block:4px!important}
+html body #vsmGallery .vsm-viewer-gallery{padding:clamp(8px,1.5vw,16px)!important;gap:6px!important}
+html body #vsmGallery .vsm-dialog{gap:8px!important}
+html body #vsmGallery .vsm-viewer-sidebar{padding:clamp(8px,1.5vw,14px)!important}
+
+/* --- 1. Visor de producto: la caja es el tope de la imagen (refuerzo de la edicion L2126;
+   L2657 height:100% la igualaba al area del grid). En movil, mas chica. --- */
+html body #productViewerModal.product-viewer .product-large-view{height:clamp(160px,46dvh,420px)!important;max-height:clamp(160px,46dvh,420px)!important}
+@media(max-width:740px){html body #productViewerModal.product-viewer .product-large-view{height:clamp(140px,30dvh,260px)!important;max-height:clamp(140px,30dvh,260px)!important}}
+html body #productViewerModal.product-viewer .modal-head{padding:12px 18px!important}
+/* --- 1. Opiniones del producto colapsadas por defecto (ver <details> en v12DecorateProductViewer). --- */
+html body #productViewerModal.product-viewer .v12-reviews-details>summary{cursor:pointer;font-weight:700;padding:10px 12px;border:1px solid var(--pv-border);border-radius:12px;color:var(--pv-ink)!important;list-style:none}
+html body #productViewerModal.product-viewer .v12-reviews-details>summary::-webkit-details-marker{display:none}
+html body #productViewerModal.product-viewer .v12-reviews-details>summary::before{content:'+ ';color:var(--pv-gold);font-weight:800}
+html body #productViewerModal.product-viewer .v12-reviews-details[open]>summary::before{content:'2 '}
+
+/* --- 2. Cabeceras fijas: la X nunca sale de la vista al bajar.
+   El dialogo del visor de servicio deja de ser grid (un item grid no
+   puede viajar con sticky: su area es su propia altura). --- */
+html body #vsmGallery .vsm-dialog{display:block!important}
+html body #vsmGallery .vsm-viewer-header{position:sticky!important;top:0!important;z-index:10!important}
+html body #productViewerModal.product-viewer .modal-head{position:sticky!important;top:0!important;z-index:10!important;background:var(--pv-panel)!important}
+
+/* --- 3. Dialogos separados del fondo (ademas de los velos mas opacos). --- */
+html body #vsmGallery .vsm-dialog{box-shadow:0 25px 60px rgba(0,0,0,.45)!important}
+html body #productViewerModal.product-viewer{box-shadow:0 25px 60px rgba(0,0,0,.45)!important}
+
+/* --- 6. Estrellas amarillas al deslizar: .on (confirmada) y .preview (bajo el puntero).
+   En claro un ambar oscuro legible (#b45309, ~4,6:1); en oscuro oro #f2c14e. --- */
+html body.dark-mode .v14-star.on,html body.dark-mode .v14-star.preview{color:#f2c14e!important}
+html body:not(.dark-mode) .v14-star.on,html body:not(.dark-mode) .v14-star.preview{color:#b45309!important}
+html body:not(.dark-mode) #v16RateBusinessModal .v14-star.on,html body:not(.dark-mode) #v16RateBusinessModal .v14-star.preview{color:#b45309!important}
+html body #v16RateBusinessModal .v14-star.preview{color:var(--art-gold)!important}
+html body .v14-star.preview svg{fill:currentColor!important}
+html body #v16RateBusinessModal .v14-star.preview svg{fill:currentColor!important}
+html body :is(.v14-stars,.v12-rating-picker){touch-action:pan-y!important}
+
+/* --- 7. Restablecer en la fila de Buscar: alineado abajo con Buscar, sin margen superior. --- */
+html body #foodDeliveryPlanner .address-picker-row .ve-reset-text{margin-top:0!important;align-self:flex-end!important}
 </style>
 </head>
 <body>
@@ -9487,13 +9627,14 @@ async function v12DecorateProductViewer(id){
   const s=v12Stat(id);
   const sec=document.createElement('section');sec.id='v12ProductSocial';sec.className='v11-choice-section';
   sec.innerHTML=`<div class="v12-section-title"><h3>Opiniones del producto</h3><div>${v12SocialButtons(id)}</div></div>
+    <details class="v12-reviews-details"><summary>Ver opiniones y dejar la tuya</summary>
     <div id="v12ProductReviews" class="v12-review-list"><p class="small muted">Cargando opiniones…</p></div>
     <div class="section-card" style="margin-top:12px">
       <strong>Dejar opinión</strong>
       <div class="v12-rating-picker" id="v12ProductRating"></div> 
       <textarea class="textarea" id="v12ProductComment" maxlength="700" placeholder="¿Qué te pareció este producto?"></textarea>
       <button class="btn secondary" id="v12SendProductReview">${V12I.comment}<span>Publicar opinión</span></button>
-    </div>`;
+    </div></details>`;
   body.append(sec);v12BindSocial(sec);
   // NUEVO: trasladar los controles ya enlazados al pie de la foto.
   const reactions=body.querySelector('.vibra-product-gallery [data-vibra-zoom="product"]');
@@ -10599,7 +10740,23 @@ async function openBusinessShowcase(){
 
 async function submitBusinessReview(payload){return v16Community('review',payload)}
 // MODIFICADO: estrella SVG y nombre accesible por puntuación.
-function starPicker(host,initial,onchange){let value=initial;const draw=()=>{host.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" class="v14-star ${i<=value?'on':''}" data-star="${i}" aria-label="${i} de 5" aria-pressed="${i<=value}"><svg class="ve-dialog-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.8 5.8 6.4.9-4.6 4.5 1.1 6.4-5.7-3-5.7 3 1.1-6.4-4.6-4.5 6.4-.9Z"/></svg></button>`).join('');host.querySelectorAll('button').forEach(b=>b.onclick=()=>{value=Number(b.dataset.star);draw();onchange(value)})};draw();}
+function starPicker(host,initial,onchange){let value=initial;let preview=null;let sliding=false;
+const __veStarSvg='<svg class="ve-dialog-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.8 5.8 6.4.9-4.6 4.5 1.1 6.4-5.7-3-5.7 3 1.1-6.4-4.6-4.5 6.4-.9Z"/></svg>';
+const buttons=[1,2,3,4,5].map(i=>{const b=document.createElement('button');b.type='button';b.className='v14-star';b.dataset.star=String(i);b.setAttribute('aria-label',i+' de 5');b.innerHTML=__veStarSvg;return b;});
+/* v5: draw(preview) solo conmuta clases (no reconstruye innerHTML, para
+   que el deslizamiento no pierda el boton bajo el dedo). 'on' = valor
+   confirmado, 'preview' = valor bajo el puntero/dedo. */
+const draw=p=>{const show=p==null?value:p;buttons.forEach((b,i)=>{const on=i+1<=show;b.classList.toggle('on',on&&p==null);b.classList.toggle('preview',on&&p!=null);b.setAttribute('aria-pressed',String(i+1<=value));});};
+const pick=n=>{value=n;preview=null;sliding=false;draw();onchange(value);};
+const starFromPoint=e=>{const el=document.elementFromPoint(e.clientX,e.clientY);const s=el&&el.closest?el.closest('[data-star]'):null;return s?Number(s.dataset.star):null;};
+buttons.forEach(b=>{b.onclick=()=>pick(Number(b.dataset.star));});
+host.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const n=starFromPoint(e);if(n!=null){preview=n;draw(preview);}});
+host.addEventListener('pointerdown',e=>{const n=starFromPoint(e);if(n!=null){sliding=true;preview=n;draw(preview);try{host.setPointerCapture(e.pointerId);}catch(err){}}});
+host.addEventListener('pointermove',e=>{if(!sliding)return;const n=starFromPoint(e);if(n!=null&&n!==preview){preview=n;draw(preview);}});
+host.addEventListener('pointerup',()=>{if(sliding&&preview!=null)pick(preview);});
+host.addEventListener('pointercancel',()=>{sliding=false;preview=null;draw();});
+host.addEventListener('pointerleave',()=>{if(!sliding){preview=null;draw();}});
+host.replaceChildren(...buttons);draw();}
 window.starPicker=starPicker; // NUEVO (rediseño): exponer starPicker para v12DecorateProductViewer (bug preexistente de la consolidación).
 // MODIFICADO: editor y listado de opiniones con los componentes del sitio.
 let businessReviewDraft={owner:null,overall:5,service:5,food:5,comment:''};
@@ -10691,9 +10848,15 @@ async function openRateBusinessModal(viewOnly=false){
    for(const button of buttons)button.onclick=()=>{draft[key]=Number(button.dataset.star);draw()};
    host.onpointerover=event=>{
     const star=event.target.closest('[data-star]');
-    if(event.pointerType==='mouse'&&star)draw(Number(star.dataset.star));
+    if(star)draw(Number(star.dataset.star));
    };
    host.onpointerleave=()=>draw();
+   /* v5: deslizamiento tactil y con raton (como starPicker): pulsar y
+      arrastrar por las estrellas previsualiza; al soltar se confirma. */
+   host.onpointerdown=event=>{const star=event.target.closest('[data-star]');if(star)draw(Number(star.dataset.star));};
+   host.onpointermove=event=>{if(!event.buttons)return;const el=document.elementFromPoint(event.clientX,event.clientY);const star=el&&el.closest?el.closest('[data-star]'):null;if(star)draw(Number(star.dataset.star));};
+   host.onpointerup=()=>{let n=0;for(const b of buttons){if(b.classList.contains('on'))n=Math.max(n,Number(b.dataset.star));}if(n>0){draft[key]=n;}draw();};
+   host.onpointercancel=()=>draw();
    host.onkeydown=event=>{
     const key=event.key;
     if(!['ArrowRight','ArrowLeft','ArrowUp','ArrowDown','Home','End'].includes(key))return;
@@ -17285,27 +17448,23 @@ try{var __veLoc=document.getElementById('vibraLocateBtn');if(__veLoc)__veLoc.rem
    de nodos invisibles del menu "Mi cuenta". */
 (function(){
 'use strict';
-/* ---------- 4. Boton Restablecer bajo el texto del marcador ---------- */
-/* Se inserta como ultimo hijo de #foodDeliveryPlanner>.section-card,
-   inmediatamente despues del <p class="small muted"> del marcador
-   ("El marcador Local indica el punto de salida..."). Llama a la
-   veResetMap() existente (expuesta como window.veResetMap). */
+/* ---------- 7. Boton Restablecer junto a Buscar ---------- */
+/* v5: el boton de texto sale de debajo del texto del marcador (tras el
+   mapa de 360 px quedaba muy abajo) y pasa a ultimo hijo de
+   .address-picker-row, tras el boton "Buscar" (la fila esta encima del
+   mapa en escritorio y movil; #foodGpsDestination ya se mueve a la
+   columna, asi que hay sitio). Sigue llamando a window.veResetMap(). */
 var __veResetTextTries=0;
 function veSetupResetText(){
   try{
-    var card=document.querySelector('#foodDeliveryPlanner>.section-card');
-    if(!card){if(++__veResetTextTries<20)setTimeout(veSetupResetText,500);return;}
-    if(card.querySelector('.ve-reset-text'))return;
-    var note=null;
-    Array.prototype.forEach.call(card.children,function(el){
-      if(el.tagName==='P'&&el.classList.contains('small')&&el.classList.contains('muted'))note=el;
-    });
-    if(!note){if(++__veResetTextTries<20)setTimeout(veSetupResetText,500);return;}
+    var row=document.querySelector('#foodDeliveryPlanner .address-picker-row');
+    if(!row){if(++__veResetTextTries<20)setTimeout(veSetupResetText,500);return;}
+    if(row.querySelector('.ve-reset-text'))return;
     var btn=document.createElement('button');
     btn.type='button';btn.className='btn secondary ve-reset-text';
     btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span>Restablecer</span>';
     btn.onclick=function(){if(typeof window.veResetMap==='function')window.veResetMap();};
-    note.after(btn);
+    row.appendChild(btn);
   }catch(e){}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',veSetupResetText,{once:true});
