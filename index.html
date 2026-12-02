@@ -5884,6 +5884,32 @@ html body #foodDeliveryPlanner .section-card .ve-route-info #foodQuote{font-size
 /* Oculto hasta que haya resultado (gana incluso a L4782, que lo forzaba a block). */
 html body #foodDeliveryPlanner .ve-route-info[hidden]{display:none!important}
 </style>
+<style id="ve-uniform-v8">
+/* VE-UNIFORM v8: calculadora de viajes (origen editable, destino con
+   busqueda real, TomTom/ETA/trafico, SEMOV, cotizacion interna) +
+   indicio de enlaces en la parte principal. */
+
+/* --- 3. Desplegables del admin legibles en ambos temas.
+   Causa raiz (v6 L704): #adminModal option heredaba --brand-100
+   (rosa palido en claro, marron oscuro en oscuro). Mayor
+   especificidad (1,0,3) que L704 (1,0,1) y posterior: tokens --ui-*
+   conscientes del tema. Arregla TODOS los <select> del admin. --- */
+html body #adminModal option{color:var(--ui-text)!important;background:var(--ui-surface)!important}
+html body #adminModal select{color:var(--ui-text)!important;background:var(--ui-surface)!important}
+
+/* --- 4/5. Caja SEMOV y ajuste competitivo en "Resultado de cotizacion". --- */
+html body #adminModal .ve-trip-semov{margin-top:12px!important;padding:12px!important;border:1px solid var(--border)!important;border-radius:12px!important;background:var(--ui-surface)!important;color:var(--ui-text)!important}
+html body #adminModal .ve-trip-semov p{margin:0 0 6px!important}
+html body #adminModal .ve-trip-semov p:last-child{margin-bottom:0!important}
+html body #adminModal .ve-trip-semov .ticket-row{display:flex!important;justify-content:space-between!important;gap:8px!important;padding:2px 0!important}
+html body #adminModal #veTripCompetitive{margin-top:8px!important;color:var(--ui-text)!important}
+
+/* --- 6. Vista previa de la cotizacion guardada. --- */
+html body #adminModal .ve-trip-quote-preview{margin-top:12px!important}
+
+/* --- 7. Indicio de busqueda por enlace en la parte principal. --- */
+html body #foodDeliveryPlanner .ve-map-link-hint{margin:6px 2px 0!important}
+</style>
 </head>
 <body>
 <div class="topbar"><div class="container header">
@@ -7230,7 +7256,7 @@ function bindBusinessAdmin(){const adminStatus=document.getElementById('adminSup
 document.getElementById('retrySupabase').onclick=async()=>{try{await initSupabase();toast('Prueba de Supabase completada.','ok');renderBusinessAdmin(document.getElementById('adminContent'))}catch(e){toast(explainSupabaseError(e),'error')}};
   document.getElementById('saveIdentity').onclick=()=>{state.config.businessName=document.getElementById('bizName').value.trim()||defaults.config.businessName;state.config.tagline=document.getElementById('bizTagline').value.trim();save();renderHeader();toast('Identidad guardada.','ok')};document.getElementById('bizLogo').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{state.config.logo=r.result;save();renderHeader()};r.readAsDataURL(f)};document.getElementById('saveAccess').onclick=()=>{const w=document.getElementById('bizWhatsapp').value.replace(/\D/g,''),p=document.getElementById('bizPin').value.trim();if(!w||!p){toast('Completa WhatsApp y PIN.','error');return}state.config.whatsapp=w;state.config.adminPin=p;save();toast('Datos de acceso guardados.','ok')};document.getElementById('addPayment').onclick=()=>{state.config.payments.push({id:uid('pay'),title:'Nuevo método',data:'Dato para copiar'});save();renderBusinessAdmin(document.getElementById('adminContent'))};document.getElementById('savePayments').onclick=()=>{state.config.payments.forEach(p=>{p.title=document.querySelector(`[data-pay-title="${p.id}"]`)?.value.trim()||p.title;p.data=document.querySelector(`[data-pay-data="${p.id}"]`)?.value.trim()||p.data});save();toast('Métodos guardados.','ok')};document.querySelectorAll('[data-pay-delete]').forEach(b=>b.onclick=()=>{state.config.payments=state.config.payments.filter(p=>p.id!==b.dataset.payDelete);save();renderBusinessAdmin(document.getElementById('adminContent'))});document.getElementById('geocodeOrigin').onclick=()=>geocodeAddress(document.getElementById('originAddress').value,'origin');document.getElementById('deliveryEnabled').onchange=e=>{state.config.deliveryEnabled=e.target.checked;save()}}
 function initOriginMap(){if(!document.getElementById('originMap')||typeof L==='undefined')return;if(originMap){originMap.remove();originMap=null}const o=state.config.origin;originMap=L.map('originMap',{rotate:true,touchRotate:true,dragRotate:true,shiftKeyRotate:true,rotateControl:{position:"topright",behavior:"reset",closeOnZeroBearing:false}}).setView([o.lat,o.lng],14);if(!addConfiguredTileLayer(originMap,'originMap')){originMap.remove();originMap=null;return;}originMarker=L.marker([o.lat,o.lng],{draggable:true}).addTo(originMap);const set=e=>{const ll=e.latlng||e.target.getLatLng();state.config.origin.lat=ll.lat;state.config.origin.lng=ll.lng;save()};originMap.on('click',e=>{originMarker.setLatLng(e.latlng);set(e)});originMarker.on('dragend',set)}
-function renderTripAdmin(c){const s=state.config.shipping;c.innerHTML=`<div class="section-card"><h3>Ruta y distancia</h3><div class="field"><label>Origen</label><input class="input" value="${esc(state.config.origin.address)}" disabled></div><div class="field"><label>Destino</label><input class="input" id="tripDestination" placeholder="Escribe una dirección"></div><button class="btn secondary" id="tripGeocode">${UI.pin}<span>Buscar destino</span></button><div class="small muted" style="margin:8px 0">También puedes dar clic en el mapa para fijar el destino.</div><div id="tripMap" class="map"></div><label class="row" style="margin-top:10px"><input type="checkbox" id="roundTrip" ${s.roundTrip?'checked':''}><span>Ida y vuelta</span></label></div><div class="section-card"><h3>Vehículo y combustible</h3><div class="field"><label>Vehículo</label><select class="select" id="vehicle"><option value="moto" ${s.vehicle==='moto'?'selected':''}>Moto</option><option value="auto" ${s.vehicle==='auto'?'selected':''}>Auto</option><option value="truck" ${s.vehicle==='truck'?'selected':''}>Camioneta</option><option value="bike" ${s.vehicle==='bike'?'selected':''}>Bicicleta u otro</option></select></div><div class="admin-grid two">${[['Moto','moto',UI.moto],['Auto','auto',UI.car],['Camioneta','truck',UI.truck],['Bicicleta u otro','bike',UI.bike]].map(([lab,key,ico])=>`<div class="field"><label class="row">${ico}<span>${lab} km/l</span></label><input class="input" type="number" step="0.1" data-eff="${key}" value="${s.efficiency[key]}"></div>`).join('')}</div><div class="field"><label>Combustible</label><select class="select" id="fuelType">${['Magna','Premium','Diésel'].map(f=>`<option ${s.fuel===f?'selected':''}>${f}</option>`).join('')}</select></div><div class="admin-grid two">${['Magna','Premium','Diésel'].map(f=>`<div class="field"><label>${f} precio por litro</label><input class="input" type="number" step="0.01" data-fuel="${f}" value="${s.fuelPrice[f]}"></div>`).join('')}</div></div><div class="section-card"><h3>Tarifa de envío</h3><div class="admin-grid two"><div class="field"><label>Costo base</label><input class="input" id="shipBase" type="number" step="0.01" value="${s.base}"></div><div class="field"><label>Tarifa por km</label><input class="input" id="shipPerKm" type="number" step="0.01" value="${s.perKm}"></div><div class="field"><label>Margen de ganancia</label><input class="input" id="shipMargin" type="number" step="0.1" value="${s.margin}"></div><div class="field"><label>Redondeo</label><input class="input" id="shipRound" type="number" step="1" value="${s.rounding}"></div><div class="field"><label>Envío gratis desde</label><input class="input" id="shipFree" type="number" step="1" value="${s.freeFrom}"></div></div></div><div class="section-card"><h3>Resultado</h3><div class="result-grid"><div class="metric"><strong id="resKm">0.00 km</strong><span>Distancia</span></div><div class="metric"><strong id="resLiters">0.00 l</strong><span>Litros</span></div><div class="metric"><strong id="resFuel">${money(0)}</strong><span>Costo combustible</span></div><div class="metric"><strong id="resSuggested">${money(0)}</strong><span>Envío sugerido</span></div></div><div class="toolbar" style="margin-top:12px"><button class="btn" id="useRate">${UI.save}<span>Usar esta tarifa</span></button></div></div>`;bindTripAdmin();setTimeout(initTripMap,100)}
+function renderTripAdmin(c){const s=state.config.shipping;c.innerHTML=`<div class="section-card"><h3>Ruta y distancia</h3><div class="field"><label>Origen</label><input class="input" id="tripOrigin" value="${esc(state.config.origin.address)}"></div><div class="field"><label>Destino</label><input class="input" id="tripDestination" placeholder="Escribe una dirección"></div><button class="btn secondary" id="tripGeocode">${UI.pin}<span>Buscar destino</span></button><div class="small muted" style="margin:8px 0">También puedes dar clic en el mapa para fijar el destino.</div><div id="tripMap" class="map"></div><label class="row" style="margin-top:10px"><input type="checkbox" id="roundTrip" ${s.roundTrip?'checked':''}><span>Ida y vuelta</span></label></div><div class="section-card"><h3>Vehículo y combustible</h3><div class="field"><label>Vehículo</label><select class="select" id="vehicle"><option value="moto" ${s.vehicle==='moto'?'selected':''}>Moto</option><option value="auto" ${s.vehicle==='auto'?'selected':''}>Auto</option><option value="truck" ${s.vehicle==='truck'?'selected':''}>Camioneta</option><option value="bike" ${s.vehicle==='bike'?'selected':''}>Bicicleta u otro</option></select></div><div class="admin-grid two">${[['Moto','moto',UI.moto],['Auto','auto',UI.car],['Camioneta','truck',UI.truck],['Bicicleta u otro','bike',UI.bike]].map(([lab,key,ico])=>`<div class="field"><label class="row">${ico}<span>${lab} km/l</span></label><input class="input" type="number" step="0.1" data-eff="${key}" value="${s.efficiency[key]}"></div>`).join('')}</div><div class="field"><label>Combustible</label><select class="select" id="fuelType">${['Magna','Premium','Diésel'].map(f=>`<option ${s.fuel===f?'selected':''}>${f}</option>`).join('')}</select></div><div class="admin-grid two">${['Magna','Premium','Diésel'].map(f=>`<div class="field"><label>${f} precio por litro</label><input class="input" type="number" step="0.01" data-fuel="${f}" value="${s.fuelPrice[f]}"></div>`).join('')}</div></div><div class="section-card"><h3>Tarifa de envío</h3><div class="admin-grid two"><div class="field"><label>Costo base</label><input class="input" id="shipBase" type="number" step="0.01" value="${s.base}"></div><div class="field"><label>Tarifa por km</label><input class="input" id="shipPerKm" type="number" step="0.01" value="${s.perKm}"></div><div class="field"><label>Margen de ganancia</label><input class="input" id="shipMargin" type="number" step="0.1" value="${s.margin}"></div><div class="field"><label>Redondeo</label><input class="input" id="shipRound" type="number" step="1" value="${s.rounding}"></div><div class="field"><label>Envío gratis desde</label><input class="input" id="shipFree" type="number" step="1" value="${s.freeFrom}"></div></div></div><div class="section-card"><h3>Resultado</h3><div class="result-grid"><div class="metric"><strong id="resKm">0.00 km</strong><span>Distancia</span></div><div class="metric"><strong id="resLiters">0.00 l</strong><span>Litros</span></div><div class="metric"><strong id="resFuel">${money(0)}</strong><span>Costo combustible</span></div><div class="metric"><strong id="resSuggested">${money(0)}</strong><span>Envío sugerido</span></div><div class="metric"><strong id="resMinutes">—</strong><span>Duración</span></div><div class="metric"><strong id="resEta">—</strong><span>Llegada estimada</span></div><div class="metric"><strong id="resTraffic">—</strong><span>Tráfico</span></div></div><div id="veTripCompetitive" class="small" hidden></div><div id="veTripSemovBox" class="ve-trip-semov" hidden></div><div class="toolbar" style="margin-top:12px"><button class="btn" id="useRate">${UI.save}<span>Usar esta tarifa</span></button></div><div class="field" style="margin-top:12px"><label for="veQuoteCustomer">Cliente (para guardar la cotización)</label><input class="input" id="veQuoteCustomer" placeholder="Nombre del cliente"></div><div class="toolbar"><button class="btn secondary" id="veSaveQuote">${UI.save}<span>Guardar cotización</span></button></div><label class="row" id="veTicketSemovRow" hidden><input type="checkbox" id="veTicketSemovChk"><span>Incluir comparación SEMOV en el ticket</span></label><div id="veQuotePreview"></div></div>`;bindTripAdmin();setTimeout(initTripMap,100)}
 let tripKm=0;
 // MODIFICADO: ajustes de cotización en memoria; el guardado es explícito.
 function bindTripAdmin(){
@@ -7241,15 +7267,17 @@ function bindTripAdmin(){
    const status=root.querySelector('#veTripStatus'), serial=++panelTripSerial;
    panelRouteReady=false;status.textContent='Buscando dirección…';recalcTrip();
    try{
-     const url=`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(query)}`;
-     const response=await fetch(url,{headers:{Accept:'application/json'}});
-     if(!response.ok)throw Error('El servicio de búsqueda no respondió.');
-     const [point]=await response.json();
+     /* v8: enlaces de Google/Apple Maps o coordenadas peladas, como en la parte principal (veHandleMapLink, v6). */
+     if(window.veHandleMapLink&&await window.veHandleMapLink(query,async p=>{destination.value=p.address;await setTripDestination(p.lat,p.lng);},status,destination,function(){return root.isConnected&&serial===panelTripSerial&&activeAdmin==='trip';}))return;
      if(!root.isConnected||serial!==panelTripSerial||activeAdmin!=='trip')return;
-     if(!point)throw Error('No se encontró la dirección. Puedes marcar el destino en el mapa.');
      if(!tripMap||tripMap.getContainer()!==root.querySelector('#tripMap'))throw Error('El mapa no está disponible.');
-     destination.value=point.display_name;
-     await setTripDestination(Number(point.lat),Number(point.lon));
+     /* v8: busqueda real (envoltorio v6 de addressCandidates: TomTom Search con clave, cache, Photon/Nominatim). */
+     const results=await addressCandidates(query);
+     if(!root.isConnected||serial!==panelTripSerial||activeAdmin!=='trip')return;
+     if(!results.length)throw Error('No se encontró la dirección. Puedes marcar el destino en el mapa.');
+     if(results.length===1){destination.value=results[0].address;await setTripDestination(results[0].lat,results[0].lng);return;}
+     status.textContent='Selecciona una sugerencia de la lista.';
+     if(window.__veTripDestLookup)await window.__veTripDestLookup.search();
    }catch(error){if(root.isConnected&&serial===panelTripSerial&&activeAdmin==='trip')status.textContent='No se pudo calcular la ruta. Inténtalo de nuevo.';}
  };
  destination.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();search.click();}};
@@ -7265,8 +7293,8 @@ function bindTripAdmin(){
 }
 function initTripMap(){const container=document.getElementById('tripMap');if(!container||container.closest('[hidden]')||!document.querySelector('#adminModal.show')||typeof L==='undefined')return;
  // MODIFICADO: reutilizar el mapa al volver a la cotización.
- if(tripMap?.getContainer()===container){tripMap.invalidateSize();return;}if(tripMap){tripMap.remove();tripMap=null}const o=state.config.origin;tripMap=L.map('tripMap',{rotate:true,touchRotate:true,dragRotate:true,shiftKeyRotate:true,rotateControl:{position:"topright",behavior:"reset",closeOnZeroBearing:false}}).setView([o.lat,o.lng],13);if(!addConfiguredTileLayer(tripMap,'tripMap')){tripMap.remove();tripMap=null;return;}tripOriginMarker=L.marker([o.lat,o.lng]).addTo(tripMap);tripMap.on('click',e=>setTripDestination(e.latlng.lat,e.latlng.lng))}
-async function setTripDestination(lat,lng){if(!tripMap)return;if(tripDestMarker)tripDestMarker.setLatLng([lat,lng]);else tripDestMarker=L.marker([lat,lng],{draggable:true}).addTo(tripMap);tripDestMarker.on('dragend',e=>{const ll=e.target.getLatLng();setTripDestination(ll.lat,ll.lng)});const o=state.config.origin,res=await routeDistance(o.lat,o.lng,lat,lng);tripKm=res.km;if(tripRouteLayer){tripMap.removeLayer(tripRouteLayer);tripRouteLayer=null}if(res.geo){tripRouteLayer=L.geoJSON(res.geo).addTo(tripMap);tripMap.fitBounds(tripRouteLayer.getBounds(),{padding:[20,20]})}recalcTrip();if(res.fallback)toast('La ruta no respondió. Se usa una estimación de respaldo.','error')}
+ if(tripMap?.getContainer()===container){tripMap.invalidateSize();return;}if(tripMap){tripMap.remove();tripMap=null}const o=veTripOrigin();tripMap=L.map('tripMap',{rotate:true,touchRotate:true,dragRotate:true,shiftKeyRotate:true,rotateControl:{position:"topright",behavior:"reset",closeOnZeroBearing:false}}).setView([o.lat,o.lng],13);if(!addConfiguredTileLayer(tripMap,'tripMap')){tripMap.remove();tripMap=null;return;}tripOriginMarker=L.marker([o.lat,o.lng],{draggable:true}).addTo(tripMap);tripMap.on('click',e=>setTripDestination(e.latlng.lat,e.latlng.lng))}
+async function setTripDestination(lat,lng){if(!tripMap)return;if(tripDestMarker)tripDestMarker.setLatLng([lat,lng]);else tripDestMarker=L.marker([lat,lng],{draggable:true}).addTo(tripMap);tripDestMarker.on('dragend',e=>{const ll=e.target.getLatLng();setTripDestination(ll.lat,ll.lng)});const o=veTripOrigin(),res=await veTripRoute(o.lat,o.lng,lat,lng);tripKm=res.km;veTripSetRoute(res,lat,lng);if(tripRouteLayer){tripMap.removeLayer(tripRouteLayer);tripRouteLayer=null}if(res.geo){tripRouteLayer=L.geoJSON(res.geo).addTo(tripMap);tripMap.fitBounds(tripRouteLayer.getBounds(),{padding:[20,20]})}recalcTrip();if(res.fallback)toast('La ruta no respondió. Se usa una estimación de respaldo.','error')}
 function recalcTrip(){
  const root=document.querySelector('#adminContent > .ve-trip');
  if(!root)return;
@@ -7275,11 +7303,12 @@ function recalcTrip(){
  action.disabled=!valid;
  if(!valid){
    root.veQuote=null;
-   for(const id of ['resKm','resLiters','resFuel','resSuggested'])root.querySelector('#'+id).textContent='—';
+   for(const id of ['resKm','resLiters','resFuel','resSuggested','resMinutes','resEta','resTraffic'])root.querySelector('#'+id).textContent='—';
+   root.veCompetitiveDiscount=0;root.veSemov=null;{const __veSemovBox=root.querySelector('#veTripSemovBox');if(__veSemovBox){__veSemovBox.hidden=true;__veSemovBox.innerHTML='';}const __veComp=root.querySelector('#veTripCompetitive');if(__veComp)__veComp.hidden=true;const __veTsr=root.querySelector('#veTicketSemovRow');if(__veTsr)__veTsr.hidden=true;}
    return;
  }
  // MODIFICADO: misma fórmula, con transferencia del importe numérico calculado.
- const s=state.config.shipping,km=tripKm*(document.getElementById('roundTrip')?.checked?2:1),veh=document.getElementById('vehicle')?.value||s.vehicle,fuel=document.getElementById('fuelType')?.value||s.fuel,eff=Number(document.querySelector(`[data-eff="${veh}"]`)?.value)||s.efficiency[veh],price=Number(document.querySelector(`[data-fuel="${fuel}"]`)?.value)||s.fuelPrice[fuel],liters=veh==='bike'?0:km/Math.max(eff,.1),fuelCost=liters*price,base=Number(document.getElementById('shipBase')?.value)||0,per=Number(document.getElementById('shipPerKm')?.value)||0,margin=Number(document.getElementById('shipMargin')?.value)||0,round=Number(document.getElementById('shipRound')?.value)||0;let suggested=(base+km*per+fuelCost)*(1+margin/100);if(round>0)suggested=Math.ceil(suggested/round)*round;root.veQuote=suggested;document.getElementById('resKm').textContent=`${km.toFixed(2)} km`;document.getElementById('resLiters').textContent=veh==='bike'?'No aplica':`${liters.toFixed(2)} l`;document.getElementById('resFuel').textContent=veh==='bike'?'No aplica':money(fuelCost);document.getElementById('resSuggested').textContent=money(suggested)}
+ const s=state.config.shipping,km=tripKm*(document.getElementById('roundTrip')?.checked?2:1),veh=document.getElementById('vehicle')?.value||s.vehicle,fuel=document.getElementById('fuelType')?.value||s.fuel,eff=Number(document.querySelector(`[data-eff="${veh}"]`)?.value)||s.efficiency[veh],price=Number(document.querySelector(`[data-fuel="${fuel}"]`)?.value)||s.fuelPrice[fuel],liters=veh==='bike'?0:km/Math.max(eff,.1),fuelCost=liters*price,base=Number(document.getElementById('shipBase')?.value)||0,per=Number(document.getElementById('shipPerKm')?.value)||0,margin=Number(document.getElementById('shipMargin')?.value)||0,round=Number(document.getElementById('shipRound')?.value)||0;let suggested=(base+km*per+fuelCost)*(1+margin/100);if(round>0)suggested=Math.ceil(suggested/round)*round;const __veSemov=veTripSemovData();const __veCap=veTripCompetitiveCap(suggested,__veSemov);let __veDiscount=0;if(__veCap){__veDiscount=__veCap.discount;suggested=__veCap.cap;}root.veQuote=suggested;root.veCompetitiveDiscount=__veDiscount;root.veSemov=__veSemov;document.getElementById('resKm').textContent=`${km.toFixed(2)} km`;document.getElementById('resLiters').textContent=veh==='bike'?'No aplica':`${liters.toFixed(2)} l`;document.getElementById('resFuel').textContent=veh==='bike'?'No aplica':money(fuelCost);document.getElementById('resSuggested').textContent=money(suggested);veTripPaintMetrics();veRenderTripSemov(__veSemov,__veCap);}
 function exportJson(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='respaldo-catalogo-comida.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function importJson(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const data=JSON.parse(r.result);state=merge(defaults,data);save();applyDesign();renderHeader();renderCategories();renderCatalog();renderOrdersAdmin(document.getElementById('adminContent'));toast('Respaldo importado.','ok')}catch(err){toast('El archivo JSON no es válido.','error')}};r.readAsText(f)}
 
@@ -7563,12 +7592,12 @@ async function panelRun(button,task,message){button.disabled=true;try{await task
 renderBusinessAdmin=function(c){panelBaseBusiness(c);const logo=document.getElementById('bizLogo');logo.accept='image/png,image/jpeg,image/webp';const preview=document.createElement('div');preview.className='faithful-logo-preview';preview.innerHTML=(state.config.logo?`<img src="${esc(state.config.logo)}" alt="Logo del negocio">`:'')+panelButton('panelDeleteLogo','Quitar logo',UI.trash,'ghost');logo.after(preview);document.getElementById('panelDeleteLogo').onclick=()=>{state.config.logo='';save();renderHeader();renderBusinessAdmin(c)};logo.onchange=async()=>{try{if(logo.files[0])state.config.logo=await panelReadImage(logo.files[0]);save();renderHeader();renderBusinessAdmin(c)}catch(e){toast(e.message,'error')}};const pay=document.getElementById('paymentAdmin');pay.innerHTML=state.config.payments.map(p=>`<div class="section-card"><div class="admin-grid two">${panelField('pt_'+p.id,'Nombre',p.title)}${panelField('pd_'+p.id,'Cuenta / CLABE / instrucciones',p.data)}${panelField('pb_'+p.id,'Beneficiario',p.beneficiary)}</div><label class="row"><input type="checkbox" data-panel-visible="${esc(p.id)}" ${p.visible!==false?'checked':''}>Mostrar al cliente</label><button class="icon-btn" data-panel-delete="${esc(p.id)}" aria-label="Eliminar método">${UI.trash}</button></div>`).join('');pay.querySelectorAll('[data-panel-delete]').forEach(b=>b.onclick=()=>{if(confirm('¿Eliminar este método de pago?')){state.config.payments=state.config.payments.filter(p=>p.id!==b.dataset.panelDelete);save();renderBusinessAdmin(c)}});document.getElementById('addPayment').onclick=()=>{state.config.payments.push({id:uid('pay'),title:'Nuevo método',data:'',beneficiary:'',visible:true});renderBusinessAdmin(c)};document.getElementById('savePayments').onclick=e=>panelRun(e.currentTarget,async()=>{const copy=state.config.payments.map(p=>({...p,title:document.getElementById('pt_'+p.id).value.trim(),data:document.getElementById('pd_'+p.id).value.trim(),beneficiary:document.getElementById('pb_'+p.id).value.trim(),visible:pay.querySelector(`[data-panel-visible="${p.id}"]`).checked}));if(copy.some(p=>!p.title))throw Error('Escribe el nombre de cada método.');state.config.payments=copy;saveLocal();clearTimeout(cloudSyncTimer);await syncAdminStateToCloud()},'Métodos guardados.');document.getElementById('saveIdentity').onclick=e=>panelRun(e.currentTarget,async()=>{const name=document.getElementById('bizName').value.trim();if(!name)throw Error('Escribe el nombre del negocio.');state.config.businessName=name;state.config.tagline=document.getElementById('bizTagline').value.trim();saveLocal();renderHeader();clearTimeout(cloudSyncTimer);await syncAdminStateToCloud()},'Identidad guardada.')};
 async function panelReadImage(file){if(file.size>5*1024*1024)throw Error('Máximo 5 MB.');const b=await createImageBitmap(file);try{if(b.width*b.height>24000000)throw Error('Máximo 24 megapíxeles.');const canvas=document.createElement('canvas'),scale=Math.min(1,800/Math.max(b.width,b.height));canvas.width=Math.max(1,Math.round(b.width*scale));canvas.height=Math.max(1,Math.round(b.height*scale));canvas.getContext('2d').drawImage(b,0,0,canvas.width,canvas.height);return canvas.toDataURL('image/png')}finally{b.close()}}
 const panelBaseCart=renderCart;renderCart=function(){const payments=state.config.payments;try{state.config.payments=payments.filter(p=>p.visible!==false).map(p=>({...p,data:p.data+(p.beneficiary?' · Beneficiario: '+p.beneficiary:'')}));panelBaseCart()}finally{state.config.payments=payments}};
-setTripDestination=async function(lat,lng){if(!tripMap)return;panelRouteReady=false;const serial=++panelTripSerial;const map=tripMap,view=map.getContainer();const status=document.getElementById('veTripStatus');if(status)status.textContent='Calculando distancia…';recalcTrip();if(tripDestMarker)tripDestMarker.setLatLng([lat,lng]);else{tripDestMarker=L.marker([lat,lng],{draggable:true}).addTo(map);tripDestMarker.on('dragend',e=>{const ll=e.target.getLatLng();setTripDestination(ll.lat,ll.lng)})}try{const o=state.config.origin,res=await routeDistance(o.lat,o.lng,lat,lng);if(serial!==panelTripSerial||map!==tripMap||!view.isConnected||activeAdmin!=='trip')return;tripKm=res.km;if(tripRouteLayer){map.removeLayer(tripRouteLayer);tripRouteLayer=null}if(res.geo){tripRouteLayer=L.geoJSON(res.geo).addTo(map);map.fitBounds(tripRouteLayer.getBounds(),{padding:[20,20]})}panelRouteReady=Number.isFinite(tripKm)&&tripKm>0;
+setTripDestination=async function(lat,lng){if(!tripMap)return;panelRouteReady=false;const serial=++panelTripSerial;const map=tripMap,view=map.getContainer();const status=document.getElementById('veTripStatus');if(status)status.textContent='Calculando distancia…';recalcTrip();if(tripDestMarker)tripDestMarker.setLatLng([lat,lng]);else{tripDestMarker=L.marker([lat,lng],{draggable:true}).addTo(map);tripDestMarker.on('dragend',e=>{const ll=e.target.getLatLng();setTripDestination(ll.lat,ll.lng)})}try{const o=veTripOrigin(),res=await veTripRoute(o.lat,o.lng,lat,lng);if(serial!==panelTripSerial||map!==tripMap||!view.isConnected||activeAdmin!=='trip')return;tripKm=res.km;veTripSetRoute(res,lat,lng);if(tripRouteLayer){map.removeLayer(tripRouteLayer);tripRouteLayer=null}if(res.geo){tripRouteLayer=L.geoJSON(res.geo).addTo(map);map.fitBounds(tripRouteLayer.getBounds(),{padding:[20,20]})}panelRouteReady=Number.isFinite(tripKm)&&tripKm>0;
  if(status)status.textContent=!panelRouteReady?'No hay una distancia válida para cotizar.':res.fallback?'Estimación de respaldo: línea recta ajustada. No es distancia por carretera.':'Distancia calculada por carretera.';
  recalcTrip();
  }catch(e){if(serial===panelTripSerial&&view.isConnected&&activeAdmin==='trip'){if(status)status.textContent=e.message;recalcTrip();}}};
-renderTripAdmin=function(c){panelRouteReady=false;panelTripSerial++;tripKm=0;tripDestMarker=null;tripRouteLayer=null;panelBaseTrip(c);if(!panelAccess.owner){document.getElementById('useRate').disabled=true;document.getElementById('useRate').title='Solo el propietario guarda la tarifa';}c.insertAdjacentHTML('beforeend',`<div class="section-card"><h3>Registrar viaje realizado</h3><div class="admin-grid two">${panelField('panelTripCustomer','Cliente')}${panelField('panelTripReference','Folio de pedido')}${panelField('panelTripAmount','Importe cobrado por el viaje',0,'number')}${panelField('panelTripMaterials','Productos cobrados',0,'number')}${panelField('panelTripTip','Propina del repartidor',0,'number')}</div><div class="field"><label>¿Quién recibió el cobro?</label><select id="panelTripCollector" class="select"><option value="worker">Repartidor</option><option value="business">Negocio</option></select></div><div class="field"><label>Observaciones</label><textarea class="textarea" id="panelTripNotes"></textarea></div>${panelButton('panelTripRegister','Registrar viaje',UI.save)}<p class="small muted">La comisión se calcula al guardar. Los viajes anteriores conservan su desglose.</p></div>`);document.getElementById('panelTripRegister').onclick=e=>panelRun(e.currentTarget,async()=>{if(!panelRouteReady)throw Error('Calcula primero una ruta válida en el mapa.');const customer=document.getElementById('panelTripCustomer').value.trim();if(!customer)throw Error('Escribe el cliente.');const amount=Number(document.getElementById('panelTripAmount').value),materials=Number(document.getElementById('panelTripMaterials').value),tip=Number(document.getElementById('panelTripTip').value);if([amount,materials,tip].some(n=>!Number.isFinite(n)||n<0))throw Error('Los importes deben ser positivos o cero.');await panelCall('trip_save',{id:crypto.randomUUID(),customer,reference:document.getElementById('panelTripReference').value.trim(),origin:state.config.origin,destination:{address:document.getElementById('tripDestination').value,lat:tripDestMarker.getLatLng().lat,lng:tripDestMarker.getLatLng().lng},distance:tripKm,amount,materials,tip,collector:document.getElementById('panelTripCollector').value,notes:document.getElementById('panelTripNotes').value});renderAdminPane('history')},'Viaje registrado.');mountTripWorkspace(c);recalcTrip();};
-async function panelHistory(c,epoch){c.innerHTML=`<div class="section-card"><h3>Viajes realizados</h3><div class="admin-grid two">${panelField('panelFrom','Desde','','date')}${panelField('panelTo','Hasta','','date')}</div>${panelButton('panelHistoryFilter','Consultar',UI.search,'secondary')}<div class="notice" id="panelHistoryTotal" style="margin-top:12px"></div><div id="panelHistoryList"></div></div>`;async function load(){const trips=await panelCall('trips',{from:document.getElementById('panelFrom').value,to:document.getElementById('panelTo').value});if(epoch!==panelEpoch)return;document.getElementById('panelHistoryTotal').textContent=`${trips.length} viajes · ${trips.reduce((a,t)=>a+Number(t.data.distance),0).toFixed(2)} km · Cobrado: ${money(trips.reduce((a,t)=>a+Number(t.data.total),0))} · Hasta 500 registros`;document.getElementById('panelHistoryList').innerHTML=trips.length?trips.map(t=>{const d=t.data;return `<article class="section-card"><strong>${esc(d.customer)} · ${esc(d.reference||'')}</strong><p class="small muted">${esc(new Date(t.created_at).toLocaleString('es-MX'))} · ${esc(d.operator||t.created_by)}</p><p>Salida: ${esc(d.origin?.address||'')}<br>Destino: ${esc(d.destination?.address||'')}</p>${panelSettlement(d)}<p class="small">${esc(d.notes||'')}</p><p>${d.liquidated?'Liquidación confirmada':'Liquidación pendiente'}</p>${panelAccess.owner?`<button class="btn secondary" data-panel-settle="${esc(t.id)}" data-state="${d.liquidated?'false':'true'}">${UI.check}<span>${d.liquidated?'Reabrir liquidación':'Confirmar liquidación'}</span></button>`:''}</article>`}).join(''):'<p>No hay viajes en este periodo.</p>';c.querySelectorAll('[data-panel-settle]').forEach(b=>b.onclick=()=>panelRun(b,async()=>{await panelCall('settle',{id:b.dataset.panelSettle,done:b.dataset.state==='true'});await load()},'Liquidación actualizada.'))}document.getElementById('panelHistoryFilter').onclick=e=>panelRun(e.currentTarget,load);await load()}
+renderTripAdmin=function(c){panelRouteReady=false;panelTripSerial++;tripKm=0;tripDestMarker=null;tripRouteLayer=null;panelBaseTrip(c);if(!panelAccess.owner){document.getElementById('useRate').disabled=true;document.getElementById('useRate').title='Solo el propietario guarda la tarifa';}c.insertAdjacentHTML('beforeend',`<div class="section-card"><h3>Registrar viaje realizado</h3><div class="admin-grid two">${panelField('panelTripCustomer','Cliente')}${panelField('panelTripReference','Folio de pedido')}${panelField('panelTripAmount','Importe cobrado por el viaje',0,'number')}${panelField('panelTripMaterials','Productos cobrados',0,'number')}${panelField('panelTripTip','Propina del repartidor',0,'number')}</div><div class="field"><label>¿Quién recibió el cobro?</label><select id="panelTripCollector" class="select"><option value="worker">Repartidor</option><option value="business">Negocio</option></select></div><div class="field"><label>Observaciones</label><textarea class="textarea" id="panelTripNotes"></textarea></div>${panelButton('panelTripRegister','Registrar viaje',UI.save)}<p class="small muted">La comisión se calcula al guardar. Los viajes anteriores conservan su desglose.</p></div>`);document.getElementById('panelTripRegister').onclick=e=>panelRun(e.currentTarget,async()=>{if(!panelRouteReady)throw Error('Calcula primero una ruta válida en el mapa.');const customer=document.getElementById('panelTripCustomer').value.trim();if(!customer)throw Error('Escribe el cliente.');const amount=Number(document.getElementById('panelTripAmount').value),materials=Number(document.getElementById('panelTripMaterials').value),tip=Number(document.getElementById('panelTripTip').value);if([amount,materials,tip].some(n=>!Number.isFinite(n)||n<0))throw Error('Los importes deben ser positivos o cero.');await panelCall('trip_save',{id:crypto.randomUUID(),customer,reference:document.getElementById('panelTripReference').value.trim(),origin:veTripOrigin(),destination:{address:document.getElementById('tripDestination').value,lat:tripDestMarker.getLatLng().lat,lng:tripDestMarker.getLatLng().lng},distance:tripKm,amount,materials,tip,collector:document.getElementById('panelTripCollector').value,notes:document.getElementById('panelTripNotes').value});renderAdminPane('history')},'Viaje registrado.');mountTripWorkspace(c);recalcTrip();};
+async function panelHistory(c,epoch){c.innerHTML=`<div class="section-card"><h3>Viajes realizados</h3><div class="admin-grid two">${panelField('panelFrom','Desde','','date')}${panelField('panelTo','Hasta','','date')}</div>${panelButton('panelHistoryFilter','Consultar',UI.search,'secondary')}<div class="notice" id="panelHistoryTotal" style="margin-top:12px"></div><div id="panelHistoryList"></div></div>`;async function load(){const trips=await panelCall('trips',{from:document.getElementById('panelFrom').value,to:document.getElementById('panelTo').value});if(epoch!==panelEpoch)return;document.getElementById('panelHistoryTotal').textContent=`${trips.length} viajes · ${trips.reduce((a,t)=>a+Number(t.data.distance),0).toFixed(2)} km · Cobrado: ${money(trips.reduce((a,t)=>a+Number(t.data.total),0))} · Hasta 500 registros`;document.getElementById('panelHistoryList').innerHTML=trips.length?trips.map(t=>{const d=t.data;return `<article class="section-card"><strong>${esc(d.customer)} · ${esc(d.reference||'')}</strong><p class="small muted">${esc(new Date(t.created_at).toLocaleString('es-MX'))} · ${esc(d.operator||t.created_by)}</p><p>Salida: ${esc(d.origin?.address||'')}<br>Destino: ${esc(d.destination?.address||'')}</p>${panelSettlement(d)}<p class="small">${esc(d.notes||'')}</p><p>${d.liquidated?'Liquidación confirmada':'Liquidación pendiente'}</p>${panelAccess.owner?`<button class="btn secondary" data-panel-settle="${esc(t.id)}" data-state="${d.liquidated?'false':'true'}">${UI.check}<span>${d.liquidated?'Reabrir liquidación':'Confirmar liquidación'}</span></button>`:''}</article>`}).join(''):'<p>No hay viajes en este periodo.</p>';veMergeTripQuotesIntoHistory(c,trips);c.querySelectorAll('[data-panel-settle]').forEach(b=>b.onclick=()=>panelRun(b,async()=>{await panelCall('settle',{id:b.dataset.panelSettle,done:b.dataset.state==='true'});await load()},'Liquidación actualizada.'))}document.getElementById('panelHistoryFilter').onclick=e=>panelRun(e.currentTarget,load);await load()}
 function panelSettlement(d){return `<div class="ticket-row"><span>Viaje</span><strong>${money(d.amount)}</strong></div><div class="ticket-row"><span>Productos íntegros para el negocio</span><strong>${money(d.materials)}</strong></div><div class="ticket-row"><span>Comisión del negocio</span><strong>${money(d.commission)}</strong></div><div class="ticket-row"><span>Propina del repartidor</span><strong>${money(d.tip)}</strong></div><div class="ticket-row total"><span>Ingreso del repartidor</span><strong>${money(d.worker_income)}</strong></div><div class="notice">${d.collector==='business'?'El negocio debe pagar al repartidor: '+money(Number(d.amount)-Number(d.commission)):'El repartidor debe entregar al negocio: '+money(Number(d.materials)+Number(d.commission))}</div>`}
 async function panelCommissions(c,epoch){const rule=await panelCall('commission_get');if(epoch!==panelEpoch)return;c.innerHTML=`<div class="section-card"><h3>Comisión del negocio sobre el viaje</h3><div class="notice">La comisión solo se aplica al importe del viaje. Los productos se entregan íntegros al negocio; la propina completa es del repartidor.</div><div class="admin-grid two"><div class="field"><label>Modalidad</label><select id="panelCommissionMode" class="select"><option value="percent">Porcentaje del viaje</option><option value="fixed">Cuota fija por viaje</option></select></div>${panelField('panelCommissionValue','Porcentaje o cuota',rule.value||0,'number')}</div>${panelButton('panelSaveCommission','Guardar comisión general')}<p class="small muted">Los viajes anteriores conservan su cálculo. Una cuota fija se limita al importe del viaje.</p></div><div id="panelCommissionHistory"></div>`;document.getElementById('panelCommissionMode').value=rule.mode||'percent';document.getElementById('panelSaveCommission').onclick=e=>panelRun(e.currentTarget,async()=>{const mode=document.getElementById('panelCommissionMode').value,value=Number(document.getElementById('panelCommissionValue').value);if(!Number.isFinite(value)||value<0||mode==='percent'&&value>100)throw Error('Captura una comisión válida.');await panelCall('commission_save',{mode,value})},'Comisión guardada para próximos viajes.');const history=document.getElementById('panelCommissionHistory');await panelHistory(history,epoch)}
 async function panelUsers(c,epoch){const users=await panelCall('staff_list');if(epoch!==panelEpoch)return;c.innerHTML=`<div class="section-card"><h3>Usuarios y permisos</h3><p class="small">Cada colaborador inicia sesión con su propio correo y contraseña. Primero crea su cuenta en Supabase Authentication; aquí asigna los módulos a su ID de usuario.</p><div class="admin-grid two">${panelField('panelStaffId','ID del usuario (UUID)')}${panelField('panelStaffName','Nombre del colaborador')}</div><div class="permission-grid">${adminTabs.filter(t=>['history','trip','deliveries','ticket','customers'].includes(t[0])).map(([id,label])=>`<label class="permission-option"><input type="checkbox" data-panel-module="${id}"><span>${esc(label)}</span></label>`).join('')}</div><p class="small muted">Productos, Personalización, Negocio e Integraciones requieren rol propietario en esta adaptación. Los permisos de datos se verifican en el servidor.</p>${panelButton('panelStaffSave','Guardar permisos')} ${panelButton('panelStaffClear','Limpiar',UI.close,'ghost')}</div><div class="section-card"><h3>Colaboradores</h3>${users.map(u=>`<div class="product-admin"><div><strong>${esc(u.data.name||u.id)}</strong><p class="small">${esc(u.id)} · ${u.data.enabled===false?'Inactivo':'Activo'}<br>${esc((u.data.modules||[]).join(', '))}</p></div><div class="row"><button class="icon-btn" data-panel-staff-edit="${esc(u.id)}" aria-label="Editar">${UI.edit}</button><button class="icon-btn" data-panel-staff-remove="${esc(u.id)}" aria-label="Revocar permisos">${UI.trash}</button></div></div>`).join('')||'<p>No hay colaboradores registrados.</p>'}</div>`;const clear=()=>{document.getElementById('panelStaffId').value='';document.getElementById('panelStaffName').value='';c.querySelectorAll('[data-panel-module]').forEach(x=>x.checked=false)};document.getElementById('panelStaffClear').onclick=clear;document.getElementById('panelStaffSave').onclick=e=>panelRun(e.currentTarget,async()=>{const id=document.getElementById('panelStaffId').value.trim();if(!/^[0-9a-f-]{36}$/i.test(id))throw Error('Escribe un UUID válido.');await panelCall('staff_save',{id,name:document.getElementById('panelStaffName').value.trim(),modules:[...c.querySelectorAll('[data-panel-module]:checked')].map(x=>x.dataset.panelModule)});renderAdminPane('users')},'Permisos guardados.');c.querySelectorAll('[data-panel-staff-edit]').forEach(b=>b.onclick=()=>{const u=users.find(x=>x.id===b.dataset.panelStaffEdit);document.getElementById('panelStaffId').value=u.id;document.getElementById('panelStaffName').value=u.data.name;c.querySelectorAll('[data-panel-module]').forEach(x=>x.checked=u.data.modules.includes(x.dataset.panelModule));c.scrollTop=0});c.querySelectorAll('[data-panel-staff-remove]').forEach(b=>b.onclick=()=>{if(confirm('¿Revocar todos los permisos de este colaborador?'))panelRun(b,async()=>{await panelCall('staff_remove',{id:b.dataset.panelStaffRemove});renderAdminPane('users')},'Permisos revocados.')})}
@@ -17940,5 +17969,468 @@ function veSetupRouteInfo(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',veSetupRouteInfo,{once:true});
 else veSetupRouteInfo();
 })();
+</script>
+<script id="ve-uniform-v8">
+/* VE-UNIFORM v8: calculadora de viajes del admin + indicio de enlaces
+   en la parte principal.
+   1. Origen editable: el input de origen ya no va disabled; se elige
+      por sugerencias (attachAddressLookup) o arrastrando el marcador
+      de origen; setTripDestination/initTripMap/trip_save usan el
+      origen elegido (veTripOrigin()) en vez de state.config.origin
+      (el del local no cambia).
+   2. Destino con busqueda real: el fetch Nominatim limit=1 sin
+      timeout se sustituye por addressCandidates (envoltorio v6:
+      TomTom Search con clave, cache, Photon/Nominatim) +
+      attachAddressLookup (debounce 300 ms, lista de sugerencias);
+      el boton Buscar y Enter disparan lo mismo; los enlaces de
+      Google/Apple Maps pasan por veHandleMapLink (v6).
+   4. TomTom + ETA: setTripDestination usa veGetRoutes (trafico en
+      vivo, hasta 3 alternativas, 12 s) con respaldo routeDistance;
+      se guardan minutos, ETA y demora de trafico y se muestran como
+      metricas en "Resultado de cotizacion".
+   5. SEMOV: datos y geometria extraidos del Cotizador v4.3 en tiempo
+      de construccion (zonas + matriz 43x43, semovFare +
+      semovZoneOfApprox); interruptores en "Tarifas y condiciones"
+      (comparacion on/off, precio competitivo on/off con margen 0-20%,
+      por defecto 5%); la caja de comparacion vive en el resultado.
+   6. Cotizacion interna: "Guardar cotizacion" guarda el registro con
+      estado Cotizada (panelCall('quote_save') si el servidor lo
+      acepta; si no, en este dispositivo en vibra.tripQuotes.v1),
+      genera el ticket del viaje en PDF y lo muestra en "Viajes
+      realizados", desde donde se vuelve a descargar.
+   7. Parte principal: indicio visible bajo el campo de destino
+      ("Tambien puedes pegar un enlace de Google Maps o Apple Maps");
+      el enganche v6 ya cubre teclear, Enter y Buscar (los tres pasan
+      por search() de attachAddressLookup). */
+'use strict';
+/* ---------- Datos SEMOV (Cotizador v4.3; extraidos en construccion, sin transcripcion) ---------- */
+const SEMOV_MZ_ZONES=[{"n":1,"b":[19.05353,19.06547,-104.22681,-104.2082],"p":[[[[-104.22442,19.05353],[-104.22468,19.05437],[-104.22479,19.05622],[-104.2252,19.05707],[-104.22595,19.05764],[-104.2266,19.05857],[-104.22681,19.05946],[-104.22205,19.06007],[-104.21986,19.05989],[-104.21721,19.06123],[-104.21331,19.06431],[-104.2111,19.06547],[-104.21073,19.06506],[-104.21014,19.06407],[-104.20971,19.06302],[-104.2082,19.06127],[-104.20831,19.06099],[-104.20939,19.06101],[-104.21058,19.06125],[-104.21244,19.06091],[-104.21373,19.06021],[-104.21457,19.05922],[-104.2154,19.058],[-104.21653,19.05662],[-104.21845,19.05516],[-104.22078,19.05437],[-104.22442,19.05353]]]]},{"n":2,"b":[19.04865,19.06191,-104.2445,-104.22442],"p":[[[[-104.2445,19.0519],[-104.23984,19.05579],[-104.23955,19.06191],[-104.23676,19.0604],[-104.23438,19.06001],[-104.23159,19.06001],[-104.22681,19.05946],[-104.2266,19.05857],[-104.22595,19.05764],[-104.2252,19.05707],[-104.22479,19.05622],[-104.22468,19.05437],[-104.22442,19.05353],[-104.22554,19.05346],[-104.22612,19.05323],[-104.22675,19.05258],[-104.22702,19.05192],[-104.2276,19.05125],[-104.22814,19.0508],[-104.22894,19.05037],[-104.2325,19.04918],[-104.23413,19.04897],[-104.23559,19.04865],[-104.23603,19.04903],[-104.23663,19.05049],[-104.23705,19.05088],[-104.23891,19.05108],[-104.24174,19.05234],[-104.2431,19.0524],[-104.2445,19.0519]]]]},{"n":3,"b":[19.05069,19.06394,-104.25895,-104.23955],"p":[[[[-104.25861,19.05827],[-104.256,19.06394],[-104.25547,19.06275],[-104.25346,19.05978],[-104.25085,19.05844],[-104.24987,19.05847],[-104.24841,19.05924],[-104.24472,19.06287],[-104.23955,19.06191],[-104.23984,19.05579],[-104.2445,19.0519],[-104.24645,19.05069],[-104.2471,19.05245],[-104.25046,19.05424],[-104.25895,19.05655],[-104.25861,19.05827]]]]},{"n":4,"b":[19.05111,19.07068,-104.27042,-104.25569],"p":[[[[-104.26867,19.05228],[-104.26867,19.05328],[-104.26849,19.05458],[-104.26882,19.05543],[-104.26947,19.05634],[-104.26982,19.05723],[-104.26976,19.05794],[-104.2694,19.0593],[-104.26938,19.06038],[-104.27007,19.06162],[-104.27022,19.06241],[-104.26972,19.06578],[-104.27013,19.0682],[-104.27042,19.07068],[-104.27016,19.07041],[-104.26984,19.07023],[-104.26899,19.07033],[-104.26866,19.07017],[-104.26853,19.06986],[-104.26823,19.06954],[-104.26779,19.06934],[-104.26574,19.06949],[-104.26353,19.06853],[-104.26305,19.06844],[-104.26001,19.06872],[-104.2592,19.06853],[-104.25694,19.0675],[-104.25573,19.06474],[-104.25569,19.06415],[-104.25601,19.06394],[-104.25861,19.05827],[-104.25895,19.05655],[-104.2642,19.05644],[-104.26581,19.05372],[-104.26832,19.05111],[-104.26867,19.05228]]]]},{"n":5,"b":[19.05228,19.0682,-104.28164,-104.26849],"p":[[[[-104.27013,19.0682],[-104.26972,19.06578],[-104.27022,19.06241],[-104.27007,19.06162],[-104.26938,19.06038],[-104.2694,19.0593],[-104.26976,19.05794],[-104.26982,19.05723],[-104.26947,19.05634],[-104.26882,19.05543],[-104.26849,19.05458],[-104.26867,19.05328],[-104.26867,19.05228],[-104.27556,19.05501],[-104.28164,19.0559],[-104.28019,19.0592],[-104.27989,19.06069],[-104.27618,19.06139],[-104.27376,19.06334],[-104.27082,19.06812],[-104.27013,19.0682]]]]},{"n":6,"b":[19.04249,19.0559,-104.29296,-104.26832],"p":[[[[-104.26832,19.05111],[-104.26931,19.05018],[-104.27192,19.0489],[-104.27657,19.04947],[-104.27991,19.0503],[-104.28132,19.04957],[-104.2818,19.04833],[-104.28147,19.04751],[-104.28124,19.04702],[-104.28084,19.04654],[-104.27998,19.04583],[-104.27945,19.04585],[-104.27908,19.0441],[-104.27912,19.0434],[-104.27965,19.04256],[-104.28054,19.04249],[-104.28118,19.04286],[-104.283,19.04568],[-104.28598,19.04919],[-104.28692,19.05],[-104.28861,19.04944],[-104.2904,19.04942],[-104.29053,19.04977],[-104.29078,19.0499],[-104.29105,19.05023],[-104.29143,19.05051],[-104.29146,19.05115],[-104.29172,19.05151],[-104.29135,19.05171],[-104.29134,19.05193],[-104.29196,19.05228],[-104.2923,19.05261],[-104.29273,19.05276],[-104.29296,19.05397],[-104.28924,19.05424],[-104.28633,19.05556],[-104.28517,19.05536],[-104.28293,19.05536],[-104.28271,19.05555],[-104.28164,19.0559],[-104.27556,19.05501],[-104.26866,19.05229],[-104.26832,19.05111]]]]},{"n":7,"b":[19.04656,19.05984,-104.31083,-104.29036],"p":[[[[-104.29357,19.0568],[-104.29273,19.05276],[-104.2923,19.05261],[-104.29196,19.05228],[-104.29134,19.05193],[-104.29135,19.05171],[-104.29172,19.05151],[-104.29146,19.05115],[-104.29143,19.05051],[-104.29105,19.05023],[-104.29078,19.0499],[-104.29053,19.04977],[-104.29036,19.04941],[-104.29147,19.04933],[-104.294,19.04967],[-104.29505,19.04966],[-104.29625,19.04937],[-104.29679,19.04846],[-104.29721,19.04691],[-104.29872,19.04656],[-104.30296,19.04751],[-104.30505,19.04769],[-104.30729,19.0481],[-104.31083,19.04926],[-104.31032,19.05321],[-104.31012,19.05353],[-104.30948,19.0541],[-104.30824,19.05487],[-104.30743,19.0561],[-104.30666,19.05636],[-104.30597,19.0568],[-104.30552,19.05668],[-104.30493,19.05694],[-104.30413,19.05806],[-104.30343,19.05963],[-104.30141,19.05984],[-104.30115,19.05946],[-104.3029,19.05573],[-104.30269,19.05554],[-104.29357,19.0568]]]]},{"n":8,"b":[19.04127,19.05724,-104.32735,-104.31032],"p":[[[[-104.31474,19.04389],[-104.31584,19.04402],[-104.3189,19.04362],[-104.32102,19.04367],[-104.321,19.04458],[-104.32214,19.04475],[-104.3246,19.04363],[-104.32587,19.04231],[-104.32591,19.0413],[-104.32735,19.04127],[-104.32724,19.04272],[-104.32638,19.04306],[-104.32528,19.04447],[-104.32612,19.04511],[-104.3256,19.04557],[-104.32385,19.04557],[-104.32163,19.04661],[-104.32141,19.04723],[-104.32222,19.04844],[-104.32186,19.04961],[-104.32078,19.05122],[-104.31922,19.05327],[-104.31977,19.05443],[-104.32026,19.05519],[-104.3199,19.05684],[-104.31871,19.05724],[-104.31805,19.05653],[-104.31763,19.05566],[-104.31762,19.05454],[-104.31032,19.05321],[-104.31083,19.04926],[-104.31252,19.04907],[-104.31376,19.04845],[-104.31411,19.04743],[-104.31474,19.04389]]]]},{"n":9,"b":[19.03096,19.04132,-104.33395,-104.32548],"p":[[[[-104.32614,19.04132],[-104.32591,19.0413],[-104.3257,19.04095],[-104.32548,19.03995],[-104.32558,19.03968],[-104.32583,19.03926],[-104.32607,19.0392],[-104.32634,19.03937],[-104.3269,19.03931],[-104.32731,19.03908],[-104.32763,19.0386],[-104.32763,19.03766],[-104.32813,19.0368],[-104.32805,19.03648],[-104.32819,19.0359],[-104.32835,19.03255],[-104.3282,19.03219],[-104.32836,19.03191],[-104.32876,19.03193],[-104.3291,19.03205],[-104.33053,19.03213],[-104.33074,19.03198],[-104.33107,19.03119],[-104.33141,19.03096],[-104.33309,19.03106],[-104.33394,19.03133],[-104.33395,19.03159],[-104.33356,19.03162],[-104.33315,19.03181],[-104.33299,19.03217],[-104.33306,19.03282],[-104.33344,19.03372],[-104.33335,19.03422],[-104.33301,19.03479],[-104.33224,19.03518],[-104.33156,19.03519],[-104.33114,19.03576],[-104.33081,19.03705],[-104.33078,19.03769],[-104.33077,19.03895],[-104.3309,19.04],[-104.33092,19.04102],[-104.32735,19.04127],[-104.32614,19.04132]]]]},{"n":10,"b":[19.0185,19.03226,-104.33273,-104.31556],"p":[[[[-104.33273,19.03079],[-104.33137,19.03069],[-104.33058,19.03033],[-104.32662,19.02998],[-104.32676,19.02919],[-104.32641,19.02883],[-104.3256,19.02903],[-104.3251,19.02942],[-104.32516,19.02982],[-104.32359,19.02962],[-104.31999,19.02958],[-104.31961,19.02972],[-104.31898,19.03019],[-104.31857,19.03071],[-104.31905,19.03114],[-104.31984,19.03144],[-104.31821,19.03187],[-104.31556,19.03226],[-104.3156,19.02566],[-104.31611,19.02124],[-104.31669,19.0185],[-104.31802,19.01876],[-104.32374,19.01951],[-104.32691,19.01966],[-104.32837,19.01957],[-104.32933,19.01925],[-104.32948,19.02089],[-104.33196,19.02763],[-104.33273,19.03079]]]]},{"n":11,"b":[19.01519,19.0299,-104.31669,-104.30105],"p":[[[[-104.31669,19.0185],[-104.31611,19.02124],[-104.3156,19.02566],[-104.31558,19.0299],[-104.31381,19.02954],[-104.31072,19.02919],[-104.30764,19.02868],[-104.30105,19.02698],[-104.30451,19.01519],[-104.31669,19.0185]]]]},{"n":12,"b":[19.05397,19.06368,-104.29357,-104.27989],"p":[[[[-104.27989,19.06069],[-104.28019,19.0592],[-104.28164,19.0559],[-104.28271,19.05555],[-104.28293,19.05536],[-104.28517,19.05536],[-104.28633,19.05556],[-104.28924,19.05424],[-104.29296,19.05397],[-104.29357,19.0568],[-104.2921,19.05733],[-104.29167,19.05764],[-104.29113,19.05844],[-104.29029,19.06268],[-104.28902,19.0624],[-104.28843,19.06205],[-104.28768,19.06214],[-104.28732,19.06233],[-104.28611,19.06362],[-104.28568,19.06368],[-104.28344,19.06357],[-104.27989,19.06069]]]]},{"n":13,"b":[19.06069,19.07556,-104.29029,-104.27082],"p":[[[[-104.28458,19.07391],[-104.285,19.07556],[-104.28377,19.0747],[-104.27821,19.07157],[-104.27635,19.07121],[-104.27381,19.07021],[-104.27274,19.06921],[-104.27082,19.06812],[-104.27376,19.06334],[-104.27618,19.06139],[-104.27989,19.06069],[-104.28344,19.06357],[-104.28568,19.06368],[-104.28611,19.06362],[-104.28732,19.06233],[-104.28768,19.06214],[-104.28843,19.06205],[-104.28902,19.0624],[-104.29029,19.06268],[-104.28969,19.06422],[-104.28911,19.06537],[-104.28752,19.0666],[-104.2869,19.06725],[-104.28609,19.06877],[-104.28518,19.07077],[-104.28465,19.07219],[-104.28458,19.07391]]]]},{"n":14,"b":[19.06812,19.09412,-104.28717,-104.26794],"p":[[[[-104.28717,19.0784],[-104.2758,19.09412],[-104.26899,19.08727],[-104.26875,19.08693],[-104.26794,19.0811],[-104.26833,19.07939],[-104.26997,19.07735],[-104.27075,19.07617],[-104.27099,19.07523],[-104.27013,19.0682],[-104.27082,19.06812],[-104.27153,19.0685],[-104.27274,19.06921],[-104.27381,19.07021],[-104.27635,19.07121],[-104.27821,19.07157],[-104.28377,19.0747],[-104.285,19.07556],[-104.28717,19.0784]]]]},{"n":15,"b":[19.08693,19.11443,-104.2773,-104.2636],"p":[[[[-104.2773,19.09607],[-104.27288,19.11278],[-104.27278,19.1137],[-104.2723,19.11443],[-104.27163,19.11418],[-104.26925,19.11169],[-104.2689,19.11173],[-104.26498,19.10935],[-104.26404,19.10862],[-104.26483,19.10787],[-104.26425,19.10732],[-104.2636,19.10621],[-104.26629,19.09752],[-104.26875,19.08693],[-104.2758,19.09412],[-104.27591,19.09436],[-104.2773,19.09607]]]]},{"n":16,"b":[19.10393,19.12066,-104.2689,-104.2538],"p":[[[[-104.26404,19.10862],[-104.2689,19.11173],[-104.26821,19.11226],[-104.26721,19.11357],[-104.2665,19.11479],[-104.26604,19.11625],[-104.2655,19.11747],[-104.26433,19.11774],[-104.26324,19.11897],[-104.26212,19.11987],[-104.26158,19.12066],[-104.26041,19.11869],[-104.25765,19.11845],[-104.25753,19.11016],[-104.25686,19.10962],[-104.2538,19.10803],[-104.25571,19.10395],[-104.25707,19.10393],[-104.25914,19.10448],[-104.2606,19.10515],[-104.2636,19.10621],[-104.26425,19.10732],[-104.26483,19.10787],[-104.26404,19.10862]]]]},{"n":17,"b":[19.11169,19.12919,-104.27649,-104.26158],"p":[[[[-104.26158,19.12066],[-104.26212,19.11987],[-104.26324,19.11897],[-104.26433,19.11774],[-104.2655,19.11747],[-104.26604,19.11625],[-104.2665,19.11479],[-104.26721,19.11357],[-104.26821,19.11226],[-104.2689,19.11173],[-104.26925,19.11169],[-104.27163,19.11418],[-104.2723,19.11443],[-104.27278,19.1137],[-104.27288,19.11278],[-104.27649,19.11508],[-104.27513,19.11747],[-104.27319,19.12172],[-104.27094,19.12571],[-104.26865,19.12919],[-104.2671,19.12917],[-104.26458,19.1287],[-104.26437,19.12748],[-104.26158,19.12066]]]]},{"n":18,"b":[19.07729,19.09893,-104.29603,-104.2758],"p":[[[[-104.29472,19.08785],[-104.29009,19.08985],[-104.2876,19.09162],[-104.29004,19.09482],[-104.28543,19.09881],[-104.28452,19.09893],[-104.28365,19.09884],[-104.27877,19.09752],[-104.27799,19.09691],[-104.27591,19.09436],[-104.2758,19.09412],[-104.28714,19.07839],[-104.28771,19.07843],[-104.28928,19.07729],[-104.29227,19.08076],[-104.29252,19.0809],[-104.29337,19.08191],[-104.29263,19.0825],[-104.29583,19.0862],[-104.29603,19.08659],[-104.29599,19.0871],[-104.29472,19.08785]]]]},{"n":19,"b":[19.062,19.08554,-104.30986,-104.29822],"p":[[[[-104.30334,19.062],[-104.30309,19.0657],[-104.30369,19.07053],[-104.30507,19.07565],[-104.30986,19.08435],[-104.30672,19.08538],[-104.30596,19.08554],[-104.30443,19.08333],[-104.30475,19.08315],[-104.30249,19.0776],[-104.30105,19.07277],[-104.30043,19.07001],[-104.29994,19.0686],[-104.29959,19.06685],[-104.30028,19.06536],[-104.29932,19.06452],[-104.29822,19.06414],[-104.29948,19.0628],[-104.30334,19.062]]]]},{"n":20,"b":[19.08669,19.10265,-104.30464,-104.28543],"p":[[[[-104.30464,19.09699],[-104.29743,19.10265],[-104.2967,19.10227],[-104.29215,19.09912],[-104.29138,19.09877],[-104.28999,19.09847],[-104.28543,19.09881],[-104.29004,19.09482],[-104.2876,19.09162],[-104.29009,19.08985],[-104.29472,19.08785],[-104.29599,19.0871],[-104.29689,19.0873],[-104.30068,19.08669],[-104.29889,19.08853],[-104.30307,19.09502],[-104.30464,19.09699]]]]},{"n":21,"b":[19.08435,19.10332,-104.32779,-104.30672],"p":[[[[-104.30986,19.08435],[-104.31447,19.0899],[-104.31962,19.09447],[-104.32779,19.09935],[-104.32673,19.10187],[-104.32565,19.10315],[-104.32479,19.10332],[-104.32191,19.10033],[-104.31768,19.09694],[-104.31218,19.092],[-104.30892,19.08852],[-104.30672,19.08538],[-104.30986,19.08435]]]]},{"n":22,"b":[19.09699,19.11132,-104.31273,-104.29743],"p":[[[[-104.30707,19.11],[-104.30586,19.10999],[-104.30484,19.11132],[-104.30242,19.11013],[-104.29873,19.1064],[-104.2997,19.10397],[-104.29743,19.10268],[-104.30464,19.09699],[-104.30695,19.09962],[-104.3085,19.10189],[-104.31009,19.10398],[-104.31273,19.10494],[-104.3126,19.10709],[-104.30707,19.11]]]]},{"n":23,"b":[19.10709,19.12614,-104.32359,-104.30707],"p":[[[[-104.31711,19.12614],[-104.3155,19.12541],[-104.31386,19.1243],[-104.31277,19.12261],[-104.30866,19.11427],[-104.30707,19.11001],[-104.3126,19.10709],[-104.31814,19.11153],[-104.32359,19.1141],[-104.32309,19.11549],[-104.32211,19.11722],[-104.321,19.11978],[-104.31711,19.12614]]]]},{"n":24,"b":[19.09933,19.11519,-104.33506,-104.31259],"p":[[[[-104.33506,19.10228],[-104.33377,19.10527],[-104.33448,19.10585],[-104.3333,19.10669],[-104.3277,19.11311],[-104.3275,19.1131],[-104.32645,19.11519],[-104.32359,19.1141],[-104.31814,19.11153],[-104.31259,19.10709],[-104.31273,19.10494],[-104.31433,19.10557],[-104.31506,19.10572],[-104.31619,19.10528],[-104.32237,19.1038],[-104.32348,19.1033],[-104.32433,19.10279],[-104.32479,19.10332],[-104.32565,19.10315],[-104.32673,19.10187],[-104.3278,19.09933],[-104.33506,19.10228]]]]},{"n":25,"b":[19.09057,19.10969,-104.35615,-104.34396],"p":[[[[-104.35079,19.10969],[-104.34917,19.10948],[-104.34816,19.10896],[-104.34803,19.10854],[-104.34804,19.10815],[-104.3478,19.10786],[-104.34651,19.10897],[-104.3454,19.10858],[-104.34531,19.10811],[-104.34553,19.10775],[-104.34603,19.10742],[-104.34662,19.10628],[-104.34625,19.10605],[-104.3462,19.1055],[-104.3457,19.10549],[-104.34531,19.10591],[-104.34453,19.10611],[-104.34439,19.10553],[-104.34464,19.10507],[-104.34423,19.10365],[-104.34537,19.10311],[-104.34686,19.10157],[-104.34689,19.10069],[-104.34643,19.10025],[-104.34544,19.10012],[-104.34435,19.09954],[-104.34396,19.09865],[-104.34414,19.09835],[-104.34486,19.09809],[-104.34685,19.09777],[-104.34765,19.09774],[-104.34847,19.09716],[-104.3491,19.09624],[-104.34922,19.09516],[-104.34856,19.09462],[-104.34868,19.09428],[-104.34899,19.09439],[-104.34916,19.0939],[-104.34915,19.09303],[-104.34943,19.09234],[-104.35002,19.09192],[-104.35026,19.0913],[-104.35017,19.09073],[-104.35046,19.09057],[-104.35109,19.09083],[-104.35151,19.09132],[-104.35273,19.09119],[-104.35359,19.09092],[-104.35412,19.091],[-104.35518,19.09237],[-104.35504,19.09302],[-104.35417,19.09439],[-104.35449,19.09478],[-104.35495,19.09511],[-104.35553,19.09534],[-104.35512,19.09573],[-104.35528,19.09607],[-104.35604,19.09637],[-104.35615,19.09698],[-104.35587,19.0974],[-104.35525,19.09752],[-104.35452,19.0981],[-104.35401,19.09882],[-104.35333,19.09915],[-104.35273,19.09927],[-104.35244,19.10021],[-104.35184,19.10049],[-104.35137,19.10045],[-104.3509,19.10053],[-104.3506,19.1009],[-104.351,19.10159],[-104.3507,19.1022],[-104.34995,19.10294],[-104.34978,19.10394],[-104.35051,19.10493],[-104.35162,19.10526],[-104.35264,19.10469],[-104.35322,19.10398],[-104.35394,19.10404],[-104.35441,19.10527],[-104.35383,19.10548],[-104.35301,19.10591],[-104.35254,19.10637],[-104.35141,19.10777],[-104.3512,19.10834],[-104.35135,19.10868],[-104.35083,19.10933],[-104.35079,19.10969]]]]},{"n":26,"b":[19.10228,19.11315,-104.34662,-104.33377],"p":[[[[-104.34186,19.11315],[-104.33933,19.11186],[-104.33759,19.11041],[-104.33643,19.10908],[-104.33544,19.10656],[-104.33377,19.10527],[-104.33506,19.10228],[-104.33924,19.1039],[-104.3402,19.10411],[-104.34059,19.10399],[-104.34061,19.10359],[-104.34107,19.10307],[-104.34135,19.1032],[-104.34153,19.10354],[-104.34188,19.10345],[-104.34209,19.103],[-104.34242,19.10282],[-104.34294,19.10323],[-104.34334,19.1038],[-104.34423,19.10365],[-104.34464,19.10507],[-104.34439,19.10553],[-104.34453,19.10611],[-104.34531,19.10591],[-104.3457,19.10549],[-104.3462,19.1055],[-104.34625,19.10605],[-104.34662,19.10628],[-104.34603,19.10742],[-104.34553,19.10775],[-104.34531,19.10811],[-104.3454,19.10858],[-104.34651,19.10897],[-104.34186,19.11315]]]]},{"n":27,"b":[19.10585,19.12082,-104.34186,-104.32645],"p":[[[[-104.34186,19.11315],[-104.34102,19.11393],[-104.34083,19.11565],[-104.34079,19.11695],[-104.34018,19.1176],[-104.33936,19.11972],[-104.3383,19.12082],[-104.32998,19.11656],[-104.32645,19.11519],[-104.3275,19.1131],[-104.3277,19.11311],[-104.3333,19.10669],[-104.33448,19.10585],[-104.33544,19.10656],[-104.33643,19.10908],[-104.33759,19.11041],[-104.33933,19.11186],[-104.34186,19.11315]]]]},{"n":28,"b":[19.1141,19.1318,-104.3383,-104.31711],"p":[[[[-104.31894,19.12711],[-104.31711,19.12614],[-104.321,19.11978],[-104.32211,19.11722],[-104.32309,19.11549],[-104.32359,19.1141],[-104.32998,19.11656],[-104.3383,19.12082],[-104.33751,19.12201],[-104.33642,19.12234],[-104.33594,19.12321],[-104.33482,19.12386],[-104.33242,19.12599],[-104.32812,19.1318],[-104.31894,19.12711]]]]},{"n":29,"b":[19.1271,19.1454,-104.3341,-104.31476],"p":[[[[-104.3341,19.13495],[-104.32894,19.13921],[-104.32776,19.13998],[-104.32608,19.1398],[-104.31811,19.1454],[-104.31476,19.13851],[-104.31854,19.13243],[-104.31926,19.12888],[-104.31888,19.1271],[-104.32812,19.1318],[-104.3341,19.13495]]]]},{"n":30,"b":[19.16291,19.17679,-104.3548,-104.33621],"p":[[[[-104.34848,19.16352],[-104.3492,19.16458],[-104.35157,19.16665],[-104.35229,19.16783],[-104.35256,19.16956],[-104.35231,19.17006],[-104.35254,19.17047],[-104.35325,19.17042],[-104.35365,19.17168],[-104.35359,19.17265],[-104.35379,19.17359],[-104.35337,19.17418],[-104.35345,19.17491],[-104.35412,19.17537],[-104.35472,19.17607],[-104.3548,19.17679],[-104.34176,19.17679],[-104.33987,19.17548],[-104.33954,19.17485],[-104.33854,19.16959],[-104.33845,19.1678],[-104.33717,19.16432],[-104.33621,19.16291],[-104.34842,19.16353],[-104.34848,19.16352]]]]},{"n":31,"b":[19.15023,19.16353,-104.34842,-104.32989],"p":[[[[-104.34606,19.15187],[-104.34591,19.15379],[-104.34562,19.15453],[-104.3455,19.15554],[-104.3451,19.15632],[-104.34556,19.16001],[-104.34698,19.16225],[-104.34819,19.1626],[-104.34842,19.16353],[-104.33621,19.16291],[-104.33522,19.16168],[-104.33388,19.15939],[-104.32989,19.15493],[-104.33001,19.15345],[-104.33091,19.15353],[-104.33108,19.15023],[-104.33268,19.15042],[-104.34606,19.15187]]]]},{"n":32,"b":[19.1373,19.15186,-104.34777,-104.33268],"p":[[[[-104.34777,19.14007],[-104.34765,19.14187],[-104.34734,19.14318],[-104.34749,19.14486],[-104.34721,19.14657],[-104.34709,19.14856],[-104.34608,19.15186],[-104.33268,19.15042],[-104.33298,19.14904],[-104.33384,19.14918],[-104.3352,19.14318],[-104.33591,19.14323],[-104.339,19.1373],[-104.3432,19.13908],[-104.34777,19.14007]]]]},{"n":33,"b":[19.12528,19.13908,-104.34915,-104.32812],"p":[[[[-104.3432,19.13908],[-104.33702,19.13643],[-104.32812,19.1318],[-104.33242,19.12599],[-104.33328,19.12528],[-104.34239,19.12673],[-104.34915,19.12832],[-104.3432,19.13908]]]]},{"n":34,"b":[19.11565,19.12832,-104.35221,-104.33328],"p":[[[[-104.33328,19.12528],[-104.33482,19.12386],[-104.33594,19.12321],[-104.33642,19.12234],[-104.33751,19.12201],[-104.3383,19.12082],[-104.33936,19.11972],[-104.34018,19.1176],[-104.34079,19.11695],[-104.34083,19.11565],[-104.34558,19.11819],[-104.34551,19.11867],[-104.34573,19.11903],[-104.34698,19.11927],[-104.34719,19.11984],[-104.34849,19.11996],[-104.34904,19.12026],[-104.34939,19.12005],[-104.34962,19.1201],[-104.34946,19.12112],[-104.35051,19.12322],[-104.35059,19.12363],[-104.35152,19.12389],[-104.35221,19.12447],[-104.35123,19.1255],[-104.34915,19.12832],[-104.34239,19.12673],[-104.33328,19.12528]]]]},{"n":35,"b":[19.10786,19.12684,-104.36262,-104.34083],"p":[[[[-104.36262,19.11832],[-104.36221,19.11901],[-104.3599,19.11985],[-104.35839,19.12023],[-104.35842,19.12124],[-104.35767,19.12419],[-104.35763,19.12457],[-104.3577,19.12495],[-104.35756,19.12522],[-104.3564,19.12583],[-104.35622,19.12609],[-104.35505,19.12684],[-104.35434,19.12589],[-104.3527,19.12517],[-104.35269,19.12499],[-104.35221,19.12447],[-104.35152,19.12389],[-104.35059,19.12363],[-104.35051,19.12322],[-104.34946,19.12112],[-104.34962,19.1201],[-104.34939,19.12005],[-104.34904,19.12026],[-104.34849,19.11996],[-104.34719,19.11984],[-104.34698,19.11927],[-104.34573,19.11903],[-104.34551,19.11867],[-104.34558,19.11819],[-104.34083,19.11565],[-104.34102,19.11393],[-104.3478,19.10786],[-104.34804,19.10815],[-104.34803,19.10854],[-104.34816,19.10896],[-104.34917,19.10948],[-104.35079,19.10969],[-104.35068,19.11068],[-104.35156,19.11259],[-104.3526,19.11361],[-104.35354,19.11447],[-104.35665,19.11611],[-104.36262,19.11832]]]]},{"n":36,"b":[19.12447,19.1404,-104.36358,-104.3432],"p":[[[[-104.36358,19.13691],[-104.36056,19.137],[-104.35286,19.14016],[-104.35185,19.14033],[-104.35026,19.1404],[-104.34777,19.14007],[-104.3432,19.13908],[-104.34915,19.12832],[-104.35123,19.1255],[-104.35221,19.12447],[-104.35269,19.12499],[-104.3527,19.12517],[-104.35434,19.12589],[-104.35505,19.12684],[-104.35499,19.12739],[-104.35543,19.12836],[-104.3562,19.12887],[-104.35717,19.12909],[-104.36358,19.13691]]]]},{"n":37,"b":[19.11832,19.13691,-104.36917,-104.35499],"p":[[[[-104.36917,19.13084],[-104.36784,19.13354],[-104.36697,19.13506],[-104.36646,19.1357],[-104.36611,19.13601],[-104.36536,19.13646],[-104.3644,19.13681],[-104.36358,19.13691],[-104.35717,19.1291],[-104.3562,19.12887],[-104.35543,19.12836],[-104.35499,19.12739],[-104.35505,19.12684],[-104.35622,19.12609],[-104.3564,19.12583],[-104.35756,19.12522],[-104.3577,19.12495],[-104.35763,19.12457],[-104.35767,19.12419],[-104.35842,19.12124],[-104.35839,19.12023],[-104.3599,19.11985],[-104.36221,19.11901],[-104.36262,19.11832],[-104.36718,19.11921],[-104.36646,19.12272],[-104.36555,19.12375],[-104.36917,19.13084]]]]},{"n":38,"b":[19.11921,19.13246,-104.38026,-104.36555],"p":[[[[-104.37969,19.11958],[-104.38026,19.12446],[-104.37706,19.13246],[-104.37351,19.12945],[-104.37276,19.12933],[-104.37175,19.1295],[-104.37027,19.13018],[-104.36917,19.13084],[-104.36555,19.12375],[-104.36643,19.12271],[-104.36718,19.11921],[-104.37969,19.11958]]]]},{"n":39,"b":[19.11765,19.13621,-104.39922,-104.37706],"p":[[[[-104.39707,19.1256],[-104.39896,19.12571],[-104.39915,19.1263],[-104.39922,19.12746],[-104.3948,19.12778],[-104.38981,19.13035],[-104.3857,19.13165],[-104.38424,19.1325],[-104.38111,19.13564],[-104.38022,19.13621],[-104.37918,19.13613],[-104.37813,19.13517],[-104.37706,19.13246],[-104.38026,19.12446],[-104.37969,19.11958],[-104.38818,19.11765],[-104.38945,19.11835],[-104.39102,19.12022],[-104.39404,19.12418],[-104.39707,19.1256]]]]},{"n":40,"b":[19.11422,19.12746,-104.4028,-104.38818],"p":[[[[-104.39433,19.11422],[-104.39817,19.11876],[-104.40157,19.12062],[-104.40207,19.12345],[-104.40264,19.12531],[-104.4028,19.1272],[-104.39922,19.12746],[-104.39915,19.1263],[-104.39896,19.12571],[-104.39707,19.1256],[-104.39404,19.12418],[-104.39102,19.12022],[-104.38945,19.11835],[-104.38818,19.11765],[-104.3891,19.11717],[-104.39433,19.11422]]]]},{"n":41,"b":[19.10435,19.12062,-104.40466,-104.39433],"p":[[[[-104.40157,19.12062],[-104.39817,19.11876],[-104.39433,19.11422],[-104.39732,19.11143],[-104.39842,19.10935],[-104.39882,19.10803],[-104.39897,19.10674],[-104.3985,19.10473],[-104.39897,19.10435],[-104.39979,19.10554],[-104.40041,19.10557],[-104.4006,19.10594],[-104.40057,19.10671],[-104.40093,19.10732],[-104.40103,19.10874],[-104.40126,19.10945],[-104.40274,19.11051],[-104.40443,19.11157],[-104.40466,19.11198],[-104.40424,19.11323],[-104.40426,19.11413],[-104.4046,19.11494],[-104.40443,19.1161],[-104.4032,19.11727],[-104.40197,19.11888],[-104.40157,19.12062]]]]},{"n":42,"b":[19.12345,19.13387,-104.42472,-104.40207],"p":[[[[-104.42472,19.13065],[-104.42184,19.13387],[-104.41358,19.12949],[-104.40951,19.12902],[-104.4028,19.1272],[-104.40264,19.12531],[-104.40207,19.12345],[-104.41761,19.12591],[-104.42472,19.13065]]]]},{"n":43,"b":[19.13065,19.14781,-104.44349,-104.42219],"p":[[[[-104.43584,19.14698],[-104.43343,19.14512],[-104.43484,19.14352],[-104.42219,19.13349],[-104.42472,19.13065],[-104.43466,19.13871],[-104.43648,19.1376],[-104.44216,19.13915],[-104.44349,19.14673],[-104.44011,19.14781],[-104.43742,19.14601],[-104.43584,19.14698]]]]}];
+const SEMOV_MZ_FARES=[40,50,60,65,75,85,95,105,110,120,130,85,85,95,105,110,110,105,110,110,120,120,130,130,150,140,140,140,150,175,165,155,150,150,150,155,155,165,175,185,195,195,200,50,40,50,60,67,76,85,94,103,112,121,76,76,85,94,103,103,94,103,103,112,112,121,121,139,130,130,130,139,166,157,148,139,139,139,148,148,157,166,175,184,184,193,58,49,40,49,58,67,76,85,94,103,112,67,67,76,85,94,94,85,94,94,103,103,112,112,130,121,121,121,130,157,148,139,130,130,130,139,139,148,157,166,175,175,184,67,58,49,40,49,58,67,76,85,94,103,58,58,67,76,85,85,76,85,85,94,94,103,103,121,112,112,112,121,148,139,130,121,121,121,130,130,139,148,157,166,166,175,76,67,58,49,40,49,58,67,76,85,94,49,49,58,67,76,76,67,76,76,85,85,94,94,112,103,103,103,112,139,130,121,112,112,112,121,121,130,139,148,157,157,166,85,76,67,58,49,40,49,58,67,76,85,49,58,67,76,85,85,76,85,85,94,94,103,103,121,112,112,112,121,148,139,130,121,121,121,130,130,139,148,157,166,166,175,94,85,76,67,58,49,40,49,58,67,76,49,58,67,76,85,85,76,85,85,94,94,103,103,121,112,112,112,121,148,139,130,121,121,121,130,130,139,148,157,166,166,175,103,94,85,76,67,58,49,40,49,58,67,58,67,76,85,94,94,85,94,94,103,103,112,112,130,121,121,121,130,157,148,139,130,130,130,139,139,148,157,166,175,175,184,112,103,94,85,76,67,58,49,40,49,58,67,76,85,94,103,103,94,103,103,112,112,121,121,139,130,130,130,139,166,157,148,139,139,139,148,148,157,166,175,184,184,193,121,112,103,94,85,76,67,58,49,40,49,76,85,94,103,112,112,103,112,112,121,121,130,130,148,139,139,139,148,175,166,157,148,148,148,157,157,166,175,184,193,193,202,130,121,112,103,94,85,76,67,58,49,40,85,94,103,112,121,121,112,121,121,130,130,139,139,157,148,148,148,157,184,175,166,157,157,157,166,166,175,184,193,202,202,211,85,76,67,58,49,49,49,58,67,76,85,40,49,58,67,76,76,67,76,76,85,85,94,94,112,103,103,103,112,139,130,121,112,112,112,121,121,130,139,148,157,157,166,85,76,67,58,49,58,58,67,76,85,94,49,40,49,58,67,67,58,67,67,76,76,85,85,103,94,94,94,103,130,121,112,103,103,103,112,112,121,130,139,148,148,157,94,85,76,67,58,67,67,76,85,94,103,58,49,40,49,58,58,49,58,58,67,67,76,76,94,85,85,85,94,121,112,103,94,94,94,103,103,112,121,130,139,139,148,103,94,85,76,67,76,76,85,94,103,112,67,58,49,40,49,49,49,58,58,67,67,76,76,94,85,85,85,94,121,112,103,94,94,94,103,103,112,121,130,139,139,148,112,103,94,85,76,85,85,94,103,112,121,76,67,58,49,40,49,58,67,67,76,76,85,85,103,94,94,94,103,130,121,112,103,103,103,112,112,121,130,139,148,148,157,112,103,94,85,76,85,85,94,103,112,121,76,67,58,49,49,40,58,67,67,76,76,85,85,103,58,94,94,103,130,121,112,103,103,103,112,112,121,130,139,148,148,157,103,94,85,76,67,76,76,85,94,103,112,67,58,49,49,58,58,40,49,49,58,58,67,67,85,76,76,76,85,112,103,94,85,85,85,94,94,103,112,121,130,130,139,112,103,94,85,76,85,85,94,103,112,121,76,67,58,58,67,67,49,40,58,49,67,67,58,76,67,67,76,85,112,103,94,85,76,76,85,85,94,103,112,121,121,130,112,103,94,85,76,85,85,94,103,112,121,76,67,58,58,67,67,49,58,40,67,49,58,67,85,76,76,67,76,103,94,85,76,76,85,85,94,103,112,121,130,130,139,121,112,103,94,85,94,94,103,112,121,130,85,76,67,67,76,76,58,49,67,40,67,58,49,67,58,58,67,76,103,94,85,76,67,67,76,76,85,94,103,112,112,121,121,112,103,94,85,94,94,103,112,121,130,85,76,67,67,76,76,58,67,49,67,40,49,58,76,67,67,58,67,94,85,76,67,67,76,76,85,94,103,112,121,121,130,130,121,112,103,94,103,103,112,121,130,139,94,85,76,76,85,85,67,67,58,58,49,40,49,67,58,58,49,58,85,76,67,58,58,67,67,76,85,94,103,112,112,121,130,121,112,103,94,103,103,112,121,130,139,94,85,76,76,85,85,67,58,67,49,58,49,40,58,49,49,58,67,94,85,76,67,58,58,67,67,76,85,94,103,103,112,148,139,130,121,112,121,121,130,139,148,157,112,103,94,94,103,103,85,76,85,67,76,67,58,40,49,58,67,76,94,85,76,67,58,49,58,58,67,76,85,94,94,103,139,130,121,112,103,112,112,121,130,139,148,103,94,85,85,94,58,76,67,76,58,67,58,49,49,40,49,58,67,94,85,76,67,58,49,58,58,67,76,85,94,94,103,139,130,121,112,103,112,112,121,130,139,148,103,94,85,85,94,94,76,67,76,58,67,58,49,58,49,40,49,58,85,76,67,58,49,49,58,67,76,85,94,103,103,112,139,130,121,112,103,112,112,121,130,139,148,103,94,85,85,94,94,76,76,67,67,58,49,58,67,58,49,40,49,76,67,58,49,49,58,58,67,76,85,94,103,103,112,148,139,130,121,112,121,121,130,139,148,157,112,103,94,94,103,103,85,85,76,76,67,58,67,76,67,58,49,40,76,67,58,49,58,67,58,67,76,85,94,103,103,112,175,166,157,148,139,148,148,157,166,175,184,139,130,121,121,130,130,112,112,103,103,94,85,94,94,94,85,76,76,40,49,58,67,76,85,67,76,85,94,103,112,112,121,166,157,148,139,130,139,139,148,157,166,175,130,121,112,112,121,121,103,103,94,94,85,76,85,85,85,76,67,67,49,40,49,58,67,76,58,67,76,85,94,103,103,112,157,148,139,130,121,130,130,139,148,157,166,121,112,103,103,112,112,94,94,85,85,76,67,76,76,76,67,58,58,58,49,40,49,58,67,49,58,67,76,85,94,94,103,148,139,130,121,112,121,121,130,139,148,157,112,103,94,94,103,103,85,85,76,76,67,58,67,67,67,58,49,49,67,58,49,40,49,58,49,58,67,76,85,94,94,103,148,139,130,121,112,121,121,130,139,148,157,112,103,94,94,103,103,85,76,76,67,67,58,58,58,58,49,49,58,76,67,58,49,40,49,49,58,67,76,85,94,94,103,148,139,130,121,112,121,121,130,139,148,157,112,103,94,94,103,103,85,76,85,67,76,67,58,49,49,49,58,67,85,76,67,58,49,40,49,49,58,67,76,85,85,94,157,148,139,130,121,130,130,139,148,157,166,121,112,103,103,112,112,94,85,85,76,76,67,67,58,58,58,58,58,67,58,49,49,49,49,40,49,58,67,76,85,85,94,157,148,139,130,121,130,130,139,148,157,166,121,112,103,103,112,112,94,85,94,76,85,76,67,58,58,67,67,67,76,67,58,58,58,49,49,40,49,58,67,76,76,85,166,157,148,139,130,139,139,148,157,166,175,130,121,112,112,121,121,103,94,103,85,94,85,76,67,67,76,76,76,85,76,67,67,67,58,58,49,40,49,58,67,67,76,175,166,157,148,139,148,148,157,166,175,184,139,130,121,121,130,130,112,103,112,94,103,94,85,76,76,85,85,85,94,85,76,76,76,67,67,58,49,40,49,58,58,67,184,175,166,157,148,157,157,166,175,184,193,148,139,130,130,139,139,121,112,121,103,112,103,94,85,85,94,94,94,103,94,85,85,85,76,76,67,58,49,40,49,49,58,193,184,175,166,157,166,166,175,184,193,202,157,148,139,139,148,148,130,121,130,112,121,112,103,94,94,103,103,103,112,103,94,94,94,85,85,76,67,58,49,40,58,67,193,184,175,166,157,166,166,175,184,193,202,157,148,139,139,148,148,130,121,130,112,121,112,103,94,94,103,103,103,112,103,94,94,94,85,85,76,67,58,49,58,40,49,202,193,184,175,166,175,175,184,193,202,211,166,157,148,148,157,157,139,130,139,121,130,121,112,103,103,112,112,112,121,112,103,103,103,94,94,85,76,67,58,67,49,40];
+/* ============ Comparación con tarifario oficial SEMOV (v3.5) ============
+   Detección de zona por point-in-polygon (ray casting, con prechequeo de
+   bounding box por zona y respeto a huecos del polígono) sobre
+   SEMOV_MZ_ZONES, y tarifa oficial por SEMOV_MZ_FARES (matriz 43x43,
+   origen -> destino en ese orden: la matriz NO es simétrica).
+   La caja #fareComparison solo se muestra cuando el interruptor de
+   Admin > Tarifas está activo y la ruta está calculada. Si ambos puntos
+   caen en zonas del tarifario muestra la comparación; si no, muestra
+   una nota neutra (v3.8). Nunca va en el ticket. */
+function semovPointInRing(lat,lng,ring){
+  let inside=false;
+  for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+    const xi=ring[i][0], yi=ring[i][1], xj=ring[j][0], yj=ring[j][1];
+    if(((yi>lat)!==(yj>lat))&&(lng<(xj-xi)*(lat-yi)/(yj-yi)+xi))inside=!inside;
+  }
+  return inside;
+}
+function semovZoneOf(lat,lng){
+  if(typeof lat!=='number'||typeof lng!=='number'||!isFinite(lat)||!isFinite(lng))return null;
+  for(const z of SEMOV_MZ_ZONES){
+    const b=z.b;
+    if(lat<b[0]||lat>b[1]||lng<b[2]||lng>b[3])continue;
+    for(const poly of z.p){
+      if(!poly.length||!semovPointInRing(lat,lng,poly[0]))continue;
+      let inHole=false;
+      for(let h=1;h<poly.length;h++){if(semovPointInRing(lat,lng,poly[h])){inHole=true;break;}}
+      if(!inHole)return z.n;
+    }
+  }
+  return null;
+}
+/* v3.8: distancia mínima (m) del punto a un anillo, en proyección
+   equirectangular local (suficiente para distancias <= 1 km). */
+function semovDistToRingM(lat,lng,ring){
+  const kx=111320*Math.cos(lat*Math.PI/180), ky=110600;
+  let best=Infinity;
+  for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+    const ax=ring[j][0], ay=ring[j][1], bx=ring[i][0], by=ring[i][1];
+    const dx=(bx-ax)*kx, dy=(by-ay)*ky, len2=dx*dx+dy*dy;
+    let tt=0;
+    if(len2>0){tt=(((lng-ax)*kx*dx)+((lat-ay)*ky*dy))/len2; tt=Math.max(0,Math.min(1,tt));}
+    const cx=ax+(bx-ax)*tt, cy=ay+(by-ay)*tt;
+    const d=Math.sqrt(Math.pow((lng-cx)*kx,2)+Math.pow((lat-cy)*ky,2));
+    if(d<best)best=d;
+  }
+  return best;
+}
+/* v3.8: zona del punto, con tolerancia de 1 km. Primero la contención
+   exacta (semovZoneOf, huecos respetados: un punto dentro de un agujero
+   no cuenta como dentro). Si el punto no cae en ninguna zona, se busca
+   la zona más cercana medida al borde exterior de sus polígonos; si
+   está a <= 1000 m se devuelve esa zona marcada como aproximada. Más
+   allá de 1 km sigue devolviendo null (ej. Aeropuerto). */
+function semovZoneOfApprox(lat,lng){
+  if(typeof lat!=='number'||typeof lng!=='number'||!isFinite(lat)||!isFinite(lng))return null;
+  const exact=semovZoneOf(lat,lng);
+  if(exact!=null)return {zona:exact,aproximada:false};
+  let best=null, bestD=1000;
+  for(const z of SEMOV_MZ_ZONES){
+    const b=z.b;
+    if(lat<b[0]-0.010||lat>b[1]+0.010||lng<b[2]-0.011||lng>b[3]+0.011)continue;
+    for(const poly of z.p){
+      if(!poly.length)continue;
+      const d=semovDistToRingM(lat,lng,poly[0]);
+      if(d<bestD){bestD=d;best=z.n;}
+    }
+  }
+  if(best==null)return null;
+  return {zona:best,aproximada:true,distanciaM:Math.round(bestD)};
+}
+function semovFare(zo,zd){
+  zo=Number(zo); zd=Number(zd);
+  if(!Number.isInteger(zo)||!Number.isInteger(zd)||zo<1||zo>43||zd<1||zd>43)return null;
+  const v=SEMOV_MZ_FARES[(zo-1)*43+(zd-1)];
+  return (typeof v==='number'&&isFinite(v))?v:null;
+}
+/* ---------- 1. Origen del viaje (por calculo; el del local no cambia) ---------- */
+var tripMinutes=0, tripTrafficDelay=0, tripEta=null, tripRouteSource='', tripDestLat=null, tripDestLng=null;
+function veTripOrigin(){try{var o=window.__veTripOrigin;if(o&&isFinite(o.lat)&&isFinite(o.lng))return o;}catch(e){}return state.config.origin;}
+async function veTripRoute(aLat,aLng,bLat,bLng){
+  try{
+    var routes=await window.veGetRoutes({lat:aLat,lng:aLng},{lat:bLat,lng:bLng});
+    if(routes&&routes.length){var rt=routes[0];return {km:rt.distance/1000,geo:rt.geometry,duration:rt.duration,trafficDelay:rt.trafficDelay||0,source:rt.source||'standard',fallback:false};}
+  }catch(e){}
+  var r=await routeDistance(aLat,aLng,bLat,bLng);
+  return {km:r.km,geo:r.geo||null,duration:null,trafficDelay:0,source:'estimate',fallback:!!r.fallback};
+}
+function veTripSetRoute(res,lat,lng){
+  tripDestLat=lat; tripDestLng=lng;
+  tripMinutes=(res.duration!=null&&isFinite(res.duration))?res.duration/60:0;
+  tripTrafficDelay=res.trafficDelay||0;
+  tripRouteSource=res.source||'standard';
+  tripEta=tripMinutes>0?new Date(Date.now()+tripMinutes*60000):null;
+}
+function veTripTrafficLabel(){
+  if(!tripRouteSource||tripRouteSource==='estimate')return 'sin datos en vivo';
+  var d=Math.round((tripTrafficDelay||0)/60);
+  if(d>=3)return 'congestión · +'+d+' min';
+  if(d>=1)return 'moderado · +'+d+' min';
+  return 'fluido · +0 min';
+}
+function veTripPaintMetrics(){
+  var minEl=document.getElementById('resMinutes'),etaEl=document.getElementById('resEta'),trEl=document.getElementById('resTraffic');
+  var rt=document.getElementById('roundTrip')&&document.getElementById('roundTrip').checked;
+  var totalMin=tripMinutes>0?Math.round(tripMinutes*(rt?2:1)):0;
+  if(minEl)minEl.textContent=tripMinutes>0?totalMin+' min':'—';
+  if(etaEl)etaEl.textContent=tripEta?tripEta.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'}):'—';
+  if(trEl)trEl.textContent=veTripTrafficLabel();
+}
+/* ---------- 5. Ajustes SEMOV (locales; la clave TomTom sigue en Admin > Ubicacion y pin) ---------- */
+function veSemovSettings(){
+  try{
+    var o=JSON.parse(localStorage.getItem('vibra.semov.v1')||'{}');
+    var m=(typeof o.competitiveMarginPct==='number')?o.competitiveMarginPct:5;
+    return {showFareComparison:o.showFareComparison!==false,competitiveVsSemov:o.competitiveVsSemov!==false,competitiveMarginPct:Math.max(0,Math.min(20,isFinite(m)?m:5))};
+  }catch(e){return {showFareComparison:true,competitiveVsSemov:true,competitiveMarginPct:5};}
+}
+function veSemovSaveSettings(s){try{localStorage.setItem('vibra.semov.v1',JSON.stringify(s));}catch(e){}}
+/* Adaptacion de computeFareComparison del Cotizador: origen y destino
+   son los del viaje en curso y "nuestro precio" es el envio sugerido
+   (root.veQuote, ya con el descuento competitivo aplicado). */
+function veTripSemovData(){
+  try{
+    if(!panelRouteReady||!tripKm||tripKm<=0)return null;
+    if(tripDestLat==null||tripDestLng==null)return null;
+    var o=veTripOrigin();
+    var zoA=semovZoneOfApprox(o.lat,o.lng);if(!zoA)return null;
+    var zdA=semovZoneOfApprox(tripDestLat,tripDestLng);if(!zdA)return null;
+    var oficial=semovFare(zoA.zona,zdA.zona);if(oficial==null)return null;
+    return {oficial:oficial,zonaOrigen:zoA.zona,zonaDestino:zdA.zona,aproximada:!!(zoA.aproximada||zdA.aproximada)};
+  }catch(e){return null;}
+}
+/* Adaptacion de competitiveCapInfo del Cotizador: tope = tarifa oficial
+   x (1 - margen/100); la oficial se duplica en ida y vuelta, igual que
+   la distancia. Solo descuenta; nunca deja el total por debajo de $0. */
+function veTripCompetitiveCap(normalTotal,semovData){
+  var s=veSemovSettings();
+  if(s.showFareComparison===false)return null;
+  if(s.competitiveVsSemov===false)return null;
+  if(!semovData)return null;
+  var rt=document.getElementById('roundTrip')&&document.getElementById('roundTrip').checked;
+  var oficialEf=semovData.oficial*(rt?2:1);
+  var cap=Math.max(0,Math.round(oficialEf*(1-s.competitiveMarginPct/100)*100)/100);
+  var nt=Math.round(Number(normalTotal)*100)/100;
+  if(!(nt>cap))return null;
+  return {cap:cap,discount:Math.round((nt-cap)*100)/100,oficial:semovData.oficial,oficialEfectiva:oficialEf};
+}
+/* Adaptacion de renderFareComparison del Cotizador: la caja vive en la
+   tarjeta "Resultado de cotizacion". Con ruta calculada pero sin tarifa
+   oficial muestra la nota neutra en vez de esconderse. */
+function veRenderTripSemov(semovData,capInfo){
+  try{
+    var box=document.getElementById('veTripSemovBox');
+    var compEl=document.getElementById('veTripCompetitive');
+    var tsr=document.getElementById('veTicketSemovRow');
+    var s=veSemovSettings();
+    if(compEl){if(capInfo){compEl.hidden=false;compEl.textContent='Ajuste competitivo vs SEMOV: −'+money(capInfo.discount)+' (tope '+money(capInfo.cap)+')';}else compEl.hidden=true;}
+    if(!box)return;
+    if(s.showFareComparison===false){box.hidden=true;box.innerHTML='';if(tsr)tsr.hidden=true;return;}
+    var root=document.querySelector('#adminContent > .ve-trip');
+    var hasRoute=panelRouteReady&&tripKm>0&&root&&root.veQuote!=null;
+    if(!hasRoute){box.hidden=true;box.innerHTML='';if(tsr)tsr.hidden=true;return;}
+    if(!semovData){
+      box.hidden=false;
+      box.innerHTML='<p><strong>Comparación con tarifa oficial de taxi (SEMOV Manzanillo)</strong></p><p class="small muted">Sin tarifa oficial SEMOV para esta ruta: el origen o el destino está fuera de las zonas del tarifario.</p>';
+      if(tsr)tsr.hidden=true;return;
+    }
+    var nuestro=Math.round((root?root.veQuote:0)*100)/100;
+    var diferencia=Math.round((semovData.oficial-nuestro)*100)/100;
+    var porcentaje=semovData.oficial>0?Math.round(Math.abs(diferencia)/semovData.oficial*100):0;
+    var diffLine='';
+    if(diferencia>0)diffLine='<p class="small"><strong>Ahorras '+money(diferencia)+' ('+porcentaje+'% menos que el taxi oficial)</strong></p>';
+    else if(diferencia<0)diffLine='<p class="small"><strong>Tu cotización está '+money(-diferencia)+' por arriba de la tarifa oficial de taxi.</strong></p>';
+    else diffLine='<p class="small"><strong>Tu cotización es igual a la tarifa oficial de taxi.</strong></p>';
+    box.hidden=false;
+    box.innerHTML='<p><strong>Comparación con tarifa oficial de taxi (SEMOV Manzanillo)</strong></p>'
+      +'<div class="ticket-row"><span>Tarifa oficial de taxi</span><strong>'+money(semovData.oficial)+'</strong></div>'
+      +'<div class="ticket-row"><span>Tu cotización</span><strong>'+money(nuestro)+'</strong></div>'
+      +diffLine
+      +'<p class="small muted">Zonas SEMOV: '+semovData.zonaOrigen+' → '+semovData.zonaDestino+(semovData.aproximada?' (zona aproximada)':'')+' · Datos del tarifario oficial, versión 6 (oct 2026). <a href="https://servicios-semov.col.gob.mx/tarifario/consulta/manzanillo" target="_blank" rel="noopener">Ver tarifario oficial</a></p>';
+    if(tsr)tsr.hidden=false;
+  }catch(e){}
+}
+/* ---------- 6. Cotizaciones internas (estado Cotizada) ---------- */
+function veTripQuotesLoad(){try{var a=JSON.parse(localStorage.getItem('vibra.tripQuotes.v1')||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
+function veTripQuotesSave(q){try{var a=veTripQuotesLoad();a.unshift(q);while(a.length>200)a.pop();localStorage.setItem('vibra.tripQuotes.v1',JSON.stringify(a));}catch(e){}}
+/* Ticket del viaje, modelado en panelBuildTicket (vectorial jsPDF):
+   folio, cliente, origen/destino, km, minutos, ETA, trafico y total;
+   con el bloque SEMOV si la casilla del ticket esta activa. */
+async function veBuildTripTicket(q){
+  var jsPDF=window.jspdf.jsPDF;
+  var tk=(state.config&&state.config.ticket)||{};
+  var title=tk.title||'VIAJE';
+  var color=tk.color||'#16324f';
+  var doc=new jsPDF({unit:'mm',format:[80,240]});
+  var margin=5,usable=70,y=8;
+  function line(text,bold){
+    var lines=doc.splitTextToSize(String(text||''),usable);
+    if(y+lines.length*4>232){doc.addPage([80,240]);y=8;}
+    if(bold)doc.setFont('helvetica','bold');else doc.setFont('helvetica','normal');
+    doc.text(lines,margin,y);y+=lines.length*4+2;
+  }
+  doc.setFillColor(color);doc.rect(margin,y,usable,12,'F');
+  doc.setTextColor(255);doc.setFontSize(13);doc.setFont('helvetica','bold');
+  doc.text(title+' #'+String(q.folio),margin+2,y+8);y+=18;
+  doc.setTextColor(0);doc.setFontSize(9);doc.setFont('helvetica','normal');
+  line(state.config.businessName);
+  line(new Date(q.created_at).toLocaleString('es-MX'));
+  line('Cliente: '+q.customer);
+  line('Origen: '+((q.origin&&q.origin.address)||''));
+  line('Destino: '+((q.destination&&q.destination.address)||''));
+  line('Distancia: '+Number(q.km||0).toFixed(2)+' km');
+  line('Duración: '+Number(q.minutes||0)+' min'+(q.roundTrip?' (ida y vuelta)':''));
+  line('Llegada estimada: '+(q.eta?new Date(q.eta).toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'}):'—'));
+  line('Tráfico: '+(q.trafficLabel||'—'));
+  if(q.competitiveDiscount>0)line('Ajuste competitivo vs SEMOV: −'+money(q.competitiveDiscount));
+  doc.setFont('helvetica','bold');line('TOTAL: '+money(q.total));doc.setFont('helvetica','normal');
+  if(q.includeSemov&&q.semov){
+    line('Comparación SEMOV (tarifa oficial vs tu precio)');
+    line('Tarifa oficial: '+money(q.semov.oficial));
+    line('Tu precio: '+money(q.semov.nuestro));
+    line(q.semov.diferencia>0?'Ahorro: '+money(q.semov.diferencia):q.semov.diferencia<0?'Por arriba: '+money(-q.semov.diferencia):'Igual a la tarifa oficial');
+    line('Zonas SEMOV: '+q.semov.zonaOrigen+' → '+q.semov.zonaDestino+(q.semov.aproximada?' (zona aproximada)':''));
+  }
+  line('Estado: Cotizada');
+  line(tk.footer||'Gracias por tu compra');
+  return doc.output('blob');
+}
+async function veSaveTripQuote(){
+  var root=document.querySelector('#adminContent > .ve-trip');
+  if(!root||!panelRouteReady||root.veQuote==null){toast('Calcula primero una ruta válida en el mapa.','error');return;}
+  var customer=((document.getElementById('veQuoteCustomer')||{}).value||'').trim();
+  var o=veTripOrigin();
+  var destAddr=((document.getElementById('tripDestination')||{}).value||'').trim();
+  var semov=root.veSemov||null;
+  var nuestro=Math.round(root.veQuote*100)/100;
+  var semovBlock=null;
+  if(semov){
+    var diferencia=Math.round((semov.oficial-nuestro)*100)/100;
+    var porcentaje=semov.oficial>0?Math.round(Math.abs(diferencia)/semov.oficial*100):0;
+    semovBlock={oficial:semov.oficial,nuestro:nuestro,diferencia:diferencia,porcentaje:porcentaje,zonaOrigen:semov.zonaOrigen,zonaDestino:semov.zonaDestino,aproximada:!!semov.aproximada};
+  }
+  var includeSemov=!!(document.getElementById('veTicketSemovChk')&&document.getElementById('veTicketSemovChk').checked&&semovBlock);
+  var folio='COT-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+  var q={id:'quote-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),folio:folio,customer:customer||'Sin cliente',origin:{address:o.address,lat:o.lat,lng:o.lng},destination:{address:destAddr,lat:tripDestLat,lng:tripDestLng},km:Math.round(tripKm*100)/100,minutes:tripMinutes>0?Math.round(tripMinutes):0,eta:tripEta?tripEta.toISOString():null,trafficLabel:veTripTrafficLabel(),trafficDelayMin:Math.round((tripTrafficDelay||0)/60),total:nuestro,competitiveDiscount:root.veCompetitiveDiscount||0,roundTrip:!!(document.getElementById('roundTrip')&&document.getElementById('roundTrip').checked),vehicle:((document.getElementById('vehicle')||{}).value||''),semov:semovBlock,includeSemov:includeSemov,status:'cotizada',created_at:new Date().toISOString()};
+  /* El servidor (RPC catalog_panel) hoy no conoce la accion quote_save:
+     se intenta y, si la rechaza, la cotizacion queda guardada en este
+     dispositivo. La copia local se guarda siempre para poder volver a
+     descargar el ticket desde el historial. */
+  var serverOk=false;
+  try{await panelCall('quote_save',{id:q.id,folio:q.folio,customer:q.customer,origin:q.origin,destination:q.destination,distance:q.km,minutes:q.minutes,eta:q.eta,traffic:q.trafficLabel,amount:q.total,competitiveDiscount:q.competitiveDiscount,semov:q.semov,status:'cotizada'});serverOk=true;}catch(e){serverOk=false;}
+  veTripQuotesSave(q);
+  try{
+    var blob=await veBuildTripTicket(q);
+    var url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download='ticket-viaje-'+q.folio+'.pdf';a.click();setTimeout(function(){URL.revokeObjectURL(url);},1000);
+  }catch(e){toast('Cotización guardada, pero no se pudo generar el ticket: '+e.message,'error');}
+  var prev=document.getElementById('veQuotePreview');
+  if(prev){
+    prev.innerHTML='<div class="section-card ve-trip-quote-preview"><strong>Cotización '+esc(q.folio)+' guardada · '+money(q.total)+'</strong><p class="small muted">'+esc(q.customer)+' · '+esc(q.origin.address)+' → '+esc(q.destination.address)+'<br>'+q.km.toFixed(2)+' km · '+q.minutes+' min · Llegada '+(q.eta?new Date(q.eta).toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'}):'—')+' · Tráfico: '+esc(q.trafficLabel)+(serverOk?'':' · Guardada en este dispositivo (el servidor no aceptó la cotización).')+'</p><div class="toolbar"><button class="btn secondary" id="veQuoteTicketDl">Descargar ticket (PDF)</button></div></div>';
+    var dl=document.getElementById('veQuoteTicketDl');
+    if(dl)dl.onclick=function(){veBuildTripTicket(q).then(function(b){var u=URL.createObjectURL(b),x=document.createElement('a');x.href=u;x.download='ticket-viaje-'+q.folio+'.pdf';x.click();setTimeout(function(){URL.revokeObjectURL(u);},1000);}).catch(function(e){toast(e.message,'error');});};
+  }
+  toast(serverOk?'Cotización guardada.':'Cotización guardada en este dispositivo.','ok');
+}
+/* Mezcla las cotizaciones internas en la lista "Viajes realizados"
+   (panelHistory): mismo listado, con estado Cotizada y boton para
+   volver a descargar el ticket. Se deduce por id si el servidor
+   tambien devolviera la cotizacion. */
+function veMergeTripQuotesIntoHistory(c,serverTrips){
+  try{
+    var list=c.querySelector('#panelHistoryList');if(!list)return;
+    var serverIds={};(serverTrips||[]).forEach(function(x){serverIds[x.id]=true;});
+    var from=((c.querySelector('#panelFrom')||{}).value||''),to=((c.querySelector('#panelTo')||{}).value||'');
+    var quotes=veTripQuotesLoad().filter(function(q){return !serverIds[q.id]&&(!from||String(q.created_at||'').slice(0,10)>=from)&&(!to||String(q.created_at||'').slice(0,10)<=to);});
+    if(!quotes.length)return;
+    var html=quotes.map(function(q){
+      var eta=q.eta?new Date(q.eta).toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'}):'—';
+      return '<article class="section-card"><strong>Cotización '+esc(q.folio)+' · '+money(q.total)+'</strong><p class="small muted">'+esc(new Date(q.created_at).toLocaleString('es-MX'))+' · Estado: Cotizada</p><p>Salida: '+esc((q.origin&&q.origin.address)||'')+'<br>Destino: '+esc((q.destination&&q.destination.address)||'')+'</p><p class="small">'+Number(q.km||0).toFixed(2)+' km · '+Number(q.minutes||0)+' min · Llegada '+eta+' · Tráfico: '+esc(q.trafficLabel||'—')+'</p>'+(q.semov?'<p class="small">SEMOV oficial '+money(q.semov.oficial)+' · Tu precio '+money(q.semov.nuestro)+' · '+(q.semov.diferencia>0?'Ahorro '+money(q.semov.diferencia):q.semov.diferencia<0?'Por arriba '+money(-q.semov.diferencia):'Igual a la oficial')+'</p>':'')+'<div class="toolbar"><button class="btn secondary" data-ve-quote-ticket="'+esc(q.id)+'"><span>Descargar ticket</span></button></div></article>';
+    }).join('');
+    list.insertAdjacentHTML('afterbegin',html);
+    list.insertAdjacentHTML('beforeend','<p class="small muted">Cotizaciones internas guardadas en este dispositivo (estado Cotizada). No son viajes realizados.</p>');
+    list.querySelectorAll('[data-ve-quote-ticket]').forEach(function(b){b.onclick=function(){try{var q=veTripQuotesLoad().filter(function(x){return x.id===b.dataset.veQuoteTicket;})[0];if(!q)throw Error('No se encontró la cotización.');veBuildTripTicket(q).then(function(blob){var u=URL.createObjectURL(blob),x=document.createElement('a');x.href=u;x.download='ticket-viaje-'+q.folio+'.pdf';x.click();setTimeout(function(){URL.revokeObjectURL(u);},1000);}).catch(function(e){toast(e.message,'error');});}catch(e){toast(e.message,'error');}};});
+  }catch(e){}
+}
+/* ---------- 1+2. Cableado de origen y destino en bindTripAdmin ---------- */
+function veBindTripLookups(){
+  try{
+    var dest=document.getElementById('tripDestination');
+    if(dest&&typeof attachAddressLookup==='function'&&!dest.__veTripLookup){
+      var chooseDest=async function(p){dest.value=p.address;await setTripDestination(p.lat,p.lng);};
+      var lookup=attachAddressLookup(dest,function(){return dest.value;},chooseDest,function(){
+        panelTripSerial++;panelRouteReady=false;
+        var st=document.getElementById('veTripStatus');if(st)st.textContent='Busca la dirección para actualizar la ruta.';
+      });
+      dest.__veTripLookup=lookup;
+      window.__veTripDestLookup=lookup;
+      /* Enter: NO se reasigna onkeydown. bindTripAdmin ya puso un
+         handler Enter (buscar) y attachAddressLookup anade otro con
+         addEventListener; un tercero haria que Enter disparase la
+         busqueda dos veces. Con onkeydown=null, Enter queda solo con
+         el listener de attachAddressLookup (enlaces + sugerencias) y
+         el boton Buscar usa el handler de la base (elige solo el
+         unico resultado). Escape lo limpia attachAddressLookup. */
+      dest.onkeydown=null;
+    }
+    var org=document.getElementById('tripOrigin');
+    if(org&&typeof attachAddressLookup==='function'&&!org.__veTripLookup){
+      var chooseOrg=async function(p){
+        org.value=p.address;
+        window.__veTripOrigin={address:p.address,lat:p.lat,lng:p.lng};
+        if(tripOriginMarker&&tripMap){tripOriginMarker.setLatLng([p.lat,p.lng]);tripMap.setView([p.lat,p.lng],13);}
+        if(tripDestMarker){var ll=tripDestMarker.getLatLng();await setTripDestination(ll.lat,ll.lng);}
+        else recalcTrip();
+      };
+      var lookupOrg=attachAddressLookup(org,function(){return org.value;},chooseOrg,function(){
+        panelTripSerial++;panelRouteReady=false;
+        var st=document.getElementById('veTripStatus');if(st)st.textContent='Elige una sugerencia para cambiar el origen.';
+      });
+      org.__veTripLookup=lookupOrg;
+    }
+  }catch(e){}
+}
+function veTripOriginMarkerSetup(){
+  try{
+    if(!tripMap||!tripOriginMarker||tripOriginMarker.__veOriginDraggable)return;
+    tripOriginMarker.__veOriginDraggable=true;
+    tripOriginMarker.on('dragend',async function(e){
+      try{
+        var ll=e.target.getLatLng();
+        var label=null;
+        try{label=await veReverseGeocode(ll.lat,ll.lng);}catch(err){label=null;}
+        label=label||'Punto de origen';
+        window.__veTripOrigin={address:label,lat:ll.lat,lng:ll.lng};
+        var org=document.getElementById('tripOrigin');if(org)org.value=label;
+        if(tripDestMarker){var d=tripDestMarker.getLatLng();await setTripDestination(d.lat,d.lng);}
+        else recalcTrip();
+      }catch(err){toast(err.message,'error');}
+    });
+  }catch(e){}
+}
+/* ---------- 5. Interruptores SEMOV en "Tarifas y condiciones" ---------- */
+function veSetupTripSemov(host){
+  try{
+    var rates=host.querySelector('#veTrip-rates');
+    if(!rates||rates.querySelector('#veSemovShow'))return;
+    var s=veSemovSettings();
+    var card=document.createElement('div');
+    card.className='section-card ve-trip-semov-controls';
+    card.innerHTML='<h3>Tarifa oficial SEMOV</h3>'
+      +'<label class="row"><input type="checkbox" id="veSemovShow"'+(s.showFareComparison?' checked':'')+'><span>Comparación con tarifario oficial (SEMOV)</span></label>'
+      +'<p class="small muted">Muestra en el resultado de la cotización la comparación entre tu envío sugerido y la tarifa oficial de taxi de SEMOV Manzanillo. Si el origen o el destino queda fuera de las zonas del tarifario, aparece una nota en su lugar. Datos del tarifario oficial, versión 6 (oct 2026), 43 zonas, $40–$211. <a href="https://servicios-semov.col.gob.mx/tarifario/consulta/manzanillo" target="_blank" rel="noopener">Ver tarifario oficial</a></p>'
+      +'<label class="row"><input type="checkbox" id="veSemovCompetitive"'+(s.competitiveVsSemov?' checked':'')+(s.showFareComparison?'':' disabled')+'><span>Precio competitivo vs tarifa oficial</span></label>'
+      +'<p class="small muted">Cuando la comparación está activa y tu cotización supera la tarifa oficial, aplica un descuento automático para quedar por debajo de ella.</p>'
+      +'<div class="field"><label for="veSemovMarginPct">Margen por debajo de la oficial (%)</label><input class="input" id="veSemovMarginPct" type="number" min="0" max="20" step="1" value="'+s.competitiveMarginPct+'"'+(s.showFareComparison?'':' disabled')+'></div>'
+      +'<p class="small muted" id="veSemovNote"'+(s.showFareComparison?' hidden':'')+'>Activa la comparación para usar el precio competitivo.</p>';
+    rates.append(card);
+    var show=card.querySelector('#veSemovShow'),comp=card.querySelector('#veSemovCompetitive'),marg=card.querySelector('#veSemovMarginPct'),note=card.querySelector('#veSemovNote');
+    var sync=function(){
+      var on=show.checked;
+      comp.disabled=!on;marg.disabled=!on;note.hidden=on;
+      if(!on)comp.checked=false;
+    };
+    show.onchange=function(){var st=veSemovSettings();st.showFareComparison=show.checked;if(!show.checked)st.competitiveVsSemov=false;veSemovSaveSettings(st);sync();recalcTrip();};
+    comp.onchange=function(){var st=veSemovSettings();st.competitiveVsSemov=comp.checked;veSemovSaveSettings(st);recalcTrip();};
+    marg.onchange=function(){var v=Math.round(Number(marg.value)||0);v=Math.max(0,Math.min(20,v));marg.value=v;var st=veSemovSettings();st.competitiveMarginPct=v;veSemovSaveSettings(st);recalcTrip();};
+    sync();
+  }catch(e){}
+}
+function veSetupTripQuoteSave(host){
+  try{
+    var btn=host.querySelector('#veSaveQuote');
+    if(btn)btn.onclick=function(){veSaveTripQuote();};
+  }catch(e){}
+}
+function veSetupTripOriginHint(host){
+  try{
+    var org=host.querySelector('#tripOrigin');
+    if(!org||host.querySelector('.ve-trip-origin-hint'))return;
+    var field=org.closest('.field');
+    if(!field)return;
+    var p=document.createElement('p');
+    p.className='small muted ve-trip-origin-hint';
+    p.textContent='Escribe el origen y elige una sugerencia, o arrastra el marcador de origen en el mapa. El origen del local no cambia.';
+    field.after(p);
+  }catch(e){}
+}
+/* ---------- 7. Indicio visible de busqueda por enlace en la parte principal ---------- */
+/* Verificado: el enganche v6 ya cubre las tres rutas (teclear con
+   debounce, Enter y el boton Buscar pasan por search() de
+   attachAddressLookup, que llama a veHandleMapLink antes de la
+   busqueda normal); solo faltaba que la usuaria lo percibiera. */
+var __veMapLinkHintTries=0;
+function veSetupMapLinkHint(){
+  try{
+    if(document.querySelector('.ve-map-link-hint'))return;
+    var row=document.querySelector('#foodDeliveryPlanner>.section-card>.address-picker-row');
+    if(!row){if(++__veMapLinkHintTries<20)setTimeout(veSetupMapLinkHint,500);return;}
+    var p=document.createElement('p');
+    p.className='small muted ve-map-link-hint';
+    p.textContent='También puedes pegar un enlace de Google Maps o Apple Maps en el campo de destino.';
+    row.after(p);
+  }catch(e){}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',veSetupMapLinkHint,{once:true});
+else veSetupMapLinkHint();
+/* ---------- Envoltorios (la base no se toca salvo los reemplazos del constructor) ---------- */
+if(typeof bindTripAdmin==='function'){
+  var __veBindTripOrig=bindTripAdmin;
+  bindTripAdmin=function(){__veBindTripOrig();veBindTripLookups();};
+}
+if(typeof initTripMap==='function'){
+  var __veInitTripOrig=initTripMap;
+  initTripMap=function(){__veInitTripOrig();veTripOriginMarkerSetup();};
+}
+if(typeof renderTripAdmin==='function'){
+  var __veRenderTripOrig=renderTripAdmin;
+  renderTripAdmin=function(c){
+    window.__veTripOrigin=null;tripMinutes=0;tripTrafficDelay=0;tripEta=null;tripRouteSource='';tripDestLat=null;tripDestLng=null;
+    return __veRenderTripOrig(c);
+  };
+}
+if(typeof mountTripWorkspace==='function'){
+  var __veMountTripOrig=mountTripWorkspace;
+  mountTripWorkspace=function(host){__veMountTripOrig(host);veSetupTripSemov(host);veSetupTripQuoteSave(host);veSetupTripOriginHint(host);};
+}
 </script>
 </html>
