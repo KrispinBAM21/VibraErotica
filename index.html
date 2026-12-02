@@ -5650,14 +5650,11 @@ html body #foodDeliveryPlanner #foodPublicMap{min-height:360px!important}
   html body #foodDeliveryPlanner #foodPublicMap .ve-map-rail :is(.ve-map-locate,.ve-map-topbtn,.vibra-public-layers,.ve-map-north) svg{width:18px!important;height:18px!important}
   html body #foodDeliveryPlanner #foodPublicMap .ve-map-rail .vibra-public-layers summary{width:32px!important;height:32px!important;min-height:32px!important}
   html body #foodDeliveryPlanner #foodPublicMap .ve-map-rail .vibra-public-layers fieldset{left:40px!important;max-height:150px!important;overflow-y:auto!important}
-  html body #foodDeliveryPlanner .ve-reset-text{order:4!important}
 }
 /* --- 3. Capas: el desplegable cabe entero dentro del mapa. --- */
 html body #foodDeliveryPlanner #foodPublicMap .ve-map-rail .vibra-public-layers fieldset{max-height:180px!important;overflow-y:auto!important}
 
-/* --- 4. Boton Restablecer bajo el texto del marcador. --- */
-html body #foodDeliveryPlanner .ve-reset-text{justify-self:start!important;align-self:flex-start!important;margin-top:10px!important}
-html body #foodDeliveryPlanner .ve-reset-text svg{width:18px!important;height:18px!important}
+/* v6: reglas v4 de .ve-reset-text retiradas (el boton ya no vive bajo el texto del marcador; su icono 18px esta en la capa v6). */
 
 /* --- 5. Visor de servicio: filas TARIFA/ESTADO limpias, sin cajas. --- */
 html body #vsmGallery #vsmProfileInfo>p:nth-child(2){border:0!important;border-left:0!important;background:transparent!important;border-radius:0!important;padding:9px 2px!important;margin:0!important}
@@ -5809,6 +5806,57 @@ html body :is(.v14-stars,.v12-rating-picker){touch-action:pan-y!important}
 
 /* --- 7. Restablecer en la fila de Buscar: alineado abajo con Buscar, sin margen superior. --- */
 html body #foodDeliveryPlanner .address-picker-row .ve-reset-text{margin-top:0!important;align-self:flex-end!important}
+</style>
+<style id="ve-uniform-v6">
+/* VE-UNIFORM v6: visores con una sola superficie tintada en claro y
+   scrollbar tematizada, visor de servicio sin scroll en escritorio,
+   Restablecer en la fila de entrega y resistente a re-renders. Los
+   enlaces de mapas viven en la capa JS ve-uniform-v6. */
+
+/* --- 1a. Una sola superficie tintada en CLARO (no #fff puro): dialogo,
+   cabecera y sidebar del visor de servicio y modal/cabecera del visor
+   de producto comparten --brand-50 (#fdf2f6, ya en la paleta). En
+   OSCURO nada cambia (el dialogo ya se funde con el velo). --- */
+html body:not(.dark-mode) #vsmGallery .vsm-dialog,
+html body:not(.dark-mode) #vsmGallery .vsm-viewer-header,
+html body:not(.dark-mode) #vsmGallery .vsm-viewer-sidebar{background:var(--brand-50)!important}
+html body:not(.dark-mode) #productViewerModal.product-viewer,
+html body:not(.dark-mode) #productViewerModal.product-viewer .modal-head{background:var(--brand-50)!important}
+
+/* --- 1b. Cabecera sticky con el mismo radio superior del dialogo
+   (18px servicio, 22px producto); el fondo ya lo pone 1a / la base. --- */
+html body #vsmGallery .vsm-viewer-header{border-radius:18px 18px 0 0!important}
+html body #productViewerModal.product-viewer .modal-head{border-radius:22px 22px 0 0!important}
+
+/* --- 1c. Scrollbar del dialogo/modal tematizada (pista transparente,
+   pulgar fino vino) en ambos temas: no pinta franja blanca cuadrada
+   sobre las esquinas redondeadas. --- */
+html body #vsmGallery .vsm-dialog,
+html body #productViewerModal.product-viewer,
+html body #productViewerModal.product-viewer .modal-body{scrollbar-width:thin!important;scrollbar-color:var(--brand-600) transparent!important}
+html body #vsmGallery .vsm-dialog::-webkit-scrollbar,
+html body #productViewerModal.product-viewer::-webkit-scrollbar,
+html body #productViewerModal.product-viewer .modal-body::-webkit-scrollbar{width:8px!important}
+html body #vsmGallery .vsm-dialog::-webkit-scrollbar-track,
+html body #productViewerModal.product-viewer::-webkit-scrollbar-track,
+html body #productViewerModal.product-viewer .modal-body::-webkit-scrollbar-track{background:transparent!important}
+html body #vsmGallery .vsm-dialog::-webkit-scrollbar-thumb,
+html body #productViewerModal.product-viewer::-webkit-scrollbar-thumb,
+html body #productViewerModal.product-viewer .modal-body::-webkit-scrollbar-thumb{background:var(--brand-600)!important;border-radius:8px!important}
+
+/* --- 2. Visor de servicio sin scroll en escritorio (~52 px ganados):
+   filas 2 y 5 con el mismo padding vertical que las demas (la regla v4
+   con !important las dejaba en 9px 2px), sidebar con menos padding y
+   menos margen en el bloque social/Reservar/nota. --- */
+html body #vsmGallery #vsmProfileInfo>p:nth-child(2){padding-block:4px!important}
+html body #vsmGallery #vsmProfileInfo>p:nth-child(5){padding-block:4px!important}
+html body #vsmGallery .vsm-viewer-sidebar{padding:clamp(6px,1.2vw,10px)!important}
+html body #vsmGallery #vsmProfileSocial:not(:empty){margin:6px 0!important}
+html body #vsmGallery .vibra-book-service{margin:8px 0!important}
+html body #vsmGallery .vibra-availability-note{margin:0 0 4px!important}
+
+/* --- 3. Restablecer: icono 18px (regla v4 retirada; mismo tamano). --- */
+html body #foodDeliveryPlanner .address-picker-row .ve-reset-text svg{width:18px!important;height:18px!important}
 </style>
 </head>
 <body>
@@ -7751,6 +7799,8 @@ function renderSavedAddressShortcut(){
  select.onchange=()=>{if(!logged){select.value='';signIn()}else if(select.value){useFoodAddress(select.value)}};
  host.querySelector('button').onclick=logged?()=>openFoodAddressEditor():signIn;
 }
+/* v6: renderSavedAddressShortcut() reescribe host.innerHTML en cada carga de la nube; el boton Restablecer vive en la fila de entrega (no en esa fila), pero se repone aqui al final por si algun re-render futuro lo toca (mismo patron que resetCheckout). */
+const __veRenderSavedV6=renderSavedAddressShortcut;renderSavedAddressShortcut=function(){__veRenderSavedV6();if(typeof window.veSetupResetText==='function')window.veSetupResetText();};
 async function useFoodAddress(id){const a=customerAddresses.find(x=>x.id===id);if(!a)return;checkout.savedAddressId=id;checkout.address=addressText(a);checkout.notes=a.reference_text||checkout.notes;checkout.delivery='delivery';document.getElementById('foodDestination').value=checkout.address;await chooseFoodDestination(a.lat,a.lng);renderSavedAddressShortcut();if(document.getElementById('cartDrawer').classList.contains('show'))renderCart()}
 function labeledFoodPin(kind){return L.divIcon({className:'food-map-pin',html:`<span>${kind==='origin'?'Local':'Entrega'}</span>${FOOD.pin}`,iconSize:[44,56],iconAnchor:[22,52]})}
 function initFoodPublicMap(){if(typeof L==='undefined')return;const host=document.getElementById('foodPublicMap');if(!host||publicFoodMap)return;const o=state.config.origin;publicFoodMap=L.map(host,{rotate:true,touchRotate:true,dragRotate:true,shiftKeyRotate:true,rotateControl:{position:"topright",behavior:"reset",closeOnZeroBearing:false}}).setView([o.lat,o.lng],13);addConfiguredTileLayer(publicFoodMap,'foodPublicMap');publicFoodOrigin=L.marker([o.lat,o.lng],{icon:labeledFoodPin('origin'),bubblingMouseEvents:false}).addTo(publicFoodMap).bindPopup('Local: '+esc(state.config.businessName));publicFoodMap.on('click',e=>chooseFoodDestination(e.latlng.lat,e.latlng.lng).catch(err=>toast(err.message,'error')));publicFoodMap.invalidateSize()}
@@ -8265,7 +8315,10 @@ foodSearch=async function(query){const results=await addressCandidates(query);if
 function invalidateDestination(){checkout.lat=checkout.lng=null;checkout.distance=checkout.shipping=0;checkout.savedAddressId='';invalidateCommerceQuote();if(customerMarker&&clientMap){clientMap.removeLayer(customerMarker);customerMarker=null}if(publicFoodPin&&publicFoodMap){publicFoodMap.removeLayer(publicFoodPin);publicFoodPin=null}if(publicFoodRoute&&publicFoodMap){publicFoodMap.removeLayer(publicFoodRoute);publicFoodRoute=null}const info=document.getElementById('distanceInfo');if(info)info.textContent='Selecciona una dirección o marca la entrada.';document.getElementById('foodQuote').textContent='Confirma el nuevo destino para calcular el recorrido.';updateCommerceTotals()}
 async function setCustomerDestination(p,target){checkout.address=p.address||checkout.address||'Punto de entrega';checkout.delivery='delivery';checkout.lat=p.lat;checkout.lng=p.lng;invalidateCommerceQuote();for(const id of ['foodDestination','clientAddress']){const field=document.getElementById(id);if(field)field.value=checkout.address}if(publicFoodMap){if(publicFoodPin)publicFoodPin.setLatLng([p.lat,p.lng]);else{publicFoodPin=L.marker([p.lat,p.lng],{draggable:true,icon:labeledFoodPin('destination')}).addTo(publicFoodMap);publicFoodPin.on('dragend',e=>{const ll=e.target.getLatLng();setCustomerDestination({lat:ll.lat,lng:ll.lng,address:checkout.address},'public').catch(err=>toast(err.message,'error'))})}publicFoodMap.setView([p.lat,p.lng],17)}if(target==='cart'&&clientMap){if(customerMarker)customerMarker.setLatLng([p.lat,p.lng]);else{customerMarker=L.marker([p.lat,p.lng],{draggable:true,icon:labeledFoodPin('destination')}).addTo(clientMap);customerMarker.on('dragend',e=>{const ll=e.target.getLatLng();setCustomerDestination({lat:ll.lat,lng:ll.lng,address:checkout.address},'cart').catch(err=>toast(err.message,'error'))})}clientMap.setView([p.lat,p.lng],17)}await quoteFoodRoute()}
 chooseFoodDestination=async function(lat,lng){return setCustomerDestination({lat,lng,address:checkout.address||'Punto de entrega'},'public')};
-function attachAddressLookup(input,query,choose,changed,current=()=>true){let timer,serial=0;const host=document.createElement('div');host.className='address-suggestions';host.setAttribute('aria-live','polite');input.after(host);input.setAttribute('autocomplete','off');const search=async()=>{clearTimeout(timer);const value=query().trim();const turn=++serial,epoch=customerSerial;if(value.length<4){host.replaceChildren();return}host.textContent='Buscando direcciones…';try{const results=await addressCandidates(value);if(turn!==serial||epoch!==customerSerial||!host.isConnected||!current())return;host.innerHTML=results.length?results.map((r,i)=>`<button type="button" class="address-suggestion" data-suggestion="${i}">${UI.pin}<span>${esc(r.address)}<small>${['building','amenity'].includes(r.precision)?'Revisa el pin de la entrada':'Ubicación aproximada; ajusta el pin a la entrada'}</small></span></button>`).join(''):'<p class="small">Sin coincidencias. Añade colonia y municipio, utiliza GPS o marca la entrada.</p>';host.querySelectorAll('[data-suggestion]').forEach(b=>b.onclick=async()=>{if(epoch!==customerSerial||!current())return;serial++;clearTimeout(timer);host.replaceChildren();try{await choose(results[Number(b.dataset.suggestion)])}catch(e){toast(e.message,'error')}})}catch(e){if(turn===serial&&host.isConnected)host.textContent=e.message}};input.oninput=()=>{serial++;host.replaceChildren();changed();clearTimeout(timer);timer=setTimeout(search,300) } ;input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();search()}if(e.key==='Escape'){serial++;clearTimeout(timer);host.replaceChildren()} });return{search,invalidate:()=>{serial++;clearTimeout(timer);host.replaceChildren()}};}
+function attachAddressLookup(input,query,choose,changed,current=()=>true){let timer,serial=0;const host=document.createElement('div');host.className='address-suggestions';host.setAttribute('aria-live','polite');input.after(host);input.setAttribute('autocomplete','off');const search=async()=>{clearTimeout(timer);const value=query().trim();const turn=++serial,epoch=customerSerial;if(value.length<4){host.replaceChildren();return}
+/* v6: enlaces de Google/Apple Maps o coordenadas peladas: si veHandleMapLink lo resuelve, no se busca como texto (cubre teclear + debounce, Enter y el boton Buscar: los tres pasan por search()). */
+try{if(window.veHandleMapLink&&await window.veHandleMapLink(value,choose,host,input,function(){return turn===serial&&host.isConnected&&current();}))return;}catch(e){/* cae a la busqueda normal */}
+host.textContent='Buscando direcciones…';try{const results=await addressCandidates(value);if(turn!==serial||epoch!==customerSerial||!host.isConnected||!current())return;host.innerHTML=results.length?results.map((r,i)=>`<button type="button" class="address-suggestion" data-suggestion="${i}">${UI.pin}<span>${esc(r.address)}<small>${['building','amenity'].includes(r.precision)?'Revisa el pin de la entrada':'Ubicación aproximada; ajusta el pin a la entrada'}</small></span></button>`).join(''):'<p class="small">Sin coincidencias. Añade colonia y municipio, utiliza GPS o marca la entrada.</p>';host.querySelectorAll('[data-suggestion]').forEach(b=>b.onclick=async()=>{if(epoch!==customerSerial||!current())return;serial++;clearTimeout(timer);host.replaceChildren();try{await choose(results[Number(b.dataset.suggestion)])}catch(e){toast(e.message,'error')}})}catch(e){if(turn===serial&&host.isConnected)host.textContent=e.message}};input.oninput=()=>{serial++;host.replaceChildren();changed();clearTimeout(timer);timer=setTimeout(search,300) } ;input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();search()}if(e.key==='Escape'){serial++;clearTimeout(timer);host.replaceChildren()} });return{search,invalidate:()=>{serial++;clearTimeout(timer);host.replaceChildren()}};}
 const destinationLookups=new Map();function bindDestinationSearch(input,target){if(!input)return;const lookup=attachAddressLookup(input,()=>input.value,p=>setCustomerDestination(p,target),()=>{checkout.address=input.value;invalidateDestination()});destinationLookups.set(input.id,lookup)}
 function runDestinationSearch(id,target){destinationLookups.get(id)?.search()}
 bindDestinationSearch(document.getElementById('foodDestination'),'public');document.getElementById('foodSearchDestination').onclick=()=>runDestinationSearch('foodDestination','public');
@@ -8348,7 +8401,7 @@ trackingCredentials=[];
 const stageLabels={recibido:'Recibido',aceptado:'Orden confirmada',preparando:'En preparación',listo:'Listo',en_camino:'En camino',entregado:'Entregado'};
 function persistTracking(){if(!customerSession?.user?.id)return;try{localStorage.setItem(TRACKING_KEY+':account:'+customerSession.user.id,JSON.stringify({seen:trackingSeen,chatSeen}))}catch{}}
 function credentialFor(orderId){return null} // El servidor autoriza por el usuario autenticado.
-async function trackingCall(action,data={}){if(!supabaseClient)throw Error('Espera a que conecte el sitio.');const{data:result,error}=await supabaseClient.functions.invoke('catalog-tracking',{body:{action,data}});if(error||result?.error)throw Error(await commerceError(result,error,'No se pudo consultar el seguimiento.'));return result}
+async function trackingCall(action,data={}){if(!supabaseClient)throw Error('Espera a que conecte el sitio.');const{data:result,error}=await supabaseClient.functions.invoke('catalog-tracking',{body:{action,data},signal:AbortSignal.timeout(12000)});if(error||result?.error)throw Error(await commerceError(result,error,'No se pudo consultar el seguimiento.'));return result}
 async function registerTracking(order){
   // Los pedidos de usuarios registrados ya están asociados a su cuenta en Supabase.
   // Nunca convertir un pedido anónimo anterior en pedido de otra cuenta por token local.
@@ -8362,7 +8415,7 @@ function veHasTrackingSnapshot(owner,epoch){
  return veTrackingSnapshot?.owner===owner&&veTrackingSnapshot.epoch===epoch;
 }
 async function refreshTracking(){if(!customerSession?.user?.id){trackingOrders=[];trackingEvents=[];renderTrackingButtons();return}if(!supabaseClient)return;const epoch=trackingEpoch,userId=customerSession.user.id;if(veTrackingRequest?.epoch===epoch&&veTrackingRequest.userId===userId)return veTrackingRequest.promise;const request={epoch,userId};veTrackingRequest=request;trackingBusy=true;request.promise=(async()=>{try{const r=await trackingCall('list',{tokens:[]});if(epoch!==trackingEpoch||customerSession?.user?.id!==userId)return;trackingOrders=(r.orders||[]).filter(o=>!o.customer_user_id||o.customer_user_id===userId);trackingEvents=r.events||[];trackingConfig=r.settings||trackingConfig;veTrackingSnapshot={owner:userId,epoch,at:Date.now()};const closed=new Set(trackingOrders.filter(o=>!o.chat_open).map(o=>o.id));for(const id of closed){chatDrafts.delete(id);delete chatSeen[id]}if(activeChat?.role==='customer'&&closed.has(activeChat.orderId)){closeChat('La conversación se cerró porque el pedido terminó o el chat fue desactivado.')}renderTrackingButtons();renderPreparation();if(document.getElementById('myOrdersModal')?.classList.contains('show'))paintMyOrders();if(document.getElementById('notificationsModal')?.classList.contains('show'))paintNotifications();}finally{if(veTrackingRequest===request){veTrackingRequest=null;trackingBusy=false}}})();return request.promise}
-function renderTrackingButtons(){const adminBtn=document.getElementById('adminBtn');let orders=document.getElementById('myOrdersBtn');if(!orders){orders=document.createElement('button');orders.id='myOrdersBtn';orders.className='icon-btn followup-button';orders.innerHTML=UI.receipt;orders.setAttribute('aria-label','Mis reservaciones');orders.title='Mis reservaciones';adminBtn.before(orders);orders.onclick=openMyOrders}orders.hidden=!customerSession?.user?.id;orders.style.display=orders.hidden?'none':'';let bell=document.getElementById('notificationsBtn');if(!bell){bell=document.createElement('button');bell.id='notificationsBtn';bell.className='icon-btn followup-button';bell.title='Notificaciones';bell.setAttribute('aria-label','Notificaciones');adminBtn.before(bell);bell.onclick=openNotifications}bell.hidden=!customerSession?.user?.id;bell.style.display=bell.hidden?'none':'';const count=customerSession?.user?.id&&trackingConfig.notifications_enabled?trackingEvents.filter(e=>Number(e.id)>trackingSeen).length+trackingOrders.filter(o=>o.chat_open&&o.last_message_sender==='admin'&&Number(o.last_message_id)>(chatSeen[o.id]||0)).length:0;bell.innerHTML=BELL_ICON+(count?'<span class="followup-count">'+count+'</span>':'');let bubble=document.getElementById('orderChatBubble');if(!bubble){bubble=document.createElement('button');bubble.id='orderChatBubble';bubble.className='btn order-chat-bubble';document.body.append(bubble);bubble.onclick=()=>{const open=trackingOrders.filter(o=>o.chat_open);if(open.length===1)openOrderChat(open[0].id);else openMyOrders()}}const open=trackingOrders.filter(o=>o.chat_open);bubble.hidden=!open.length;bubble.innerHTML=CHAT_ICON+'<span>Chat de '+(open.length===1?'pedido '+esc(open[0].folio):'mis pedidos')+'</span>';}
+function renderTrackingButtons(){const adminBtn=document.getElementById('adminBtn');let orders=document.getElementById('myOrdersBtn');if(!orders){orders=document.createElement('button');orders.id='myOrdersBtn';orders.className='icon-btn followup-button';orders.innerHTML=UI.receipt;orders.setAttribute('aria-label','Mis reservaciones');orders.title='Mis reservaciones';adminBtn.before(orders);orders.onclick=openMyOrders}orders.hidden=!customerSession?.user?.id;orders.style.display=orders.hidden?'none':'';let bell=document.getElementById('notificationsBtn');if(!bell){bell=document.createElement('button');bell.id='notificationsBtn';bell.className='icon-btn followup-button';bell.title='Notificaciones';bell.setAttribute('aria-label','Notificaciones');adminBtn.before(bell);bell.onclick=openNotifications}bell.hidden=!customerSession?.user?.id;bell.style.display=bell.hidden?'none':'';const count=customerSession?.user?.id&&trackingConfig.notifications_enabled?trackingEvents.filter(e=>Number(e.id)>trackingSeen).length+trackingOrders.filter(o=>o.chat_open&&o.last_message_sender==='admin'&&Number(o.last_message_id)>(chatSeen[o.id]||0)).length:0;bell.innerHTML=BELL_ICON+(count?'<span class="followup-count">'+count+'</span>':'');/* v6: burbuja flotante "Chat de mis pedidos" retirada (solo la entrada flotante; "Mis reservaciones", la campana, "Abrir chat" por pedido y openMyOrders/openOrderChat siguen intactos). */}
 function preparationText(o){if(o?.fulfillment_stage==='listo')return 'Tu pedido está listo.';if(o?.fulfillment_stage==='en_camino')return 'Entrega en camino.';if(o?.status==='entregado')return 'Pedido entregado.';if(o?.estimated_ready_at){const seconds=Math.ceil((new Date(o.estimated_ready_at)-Date.now())/1000);return seconds>0?'Preparación estimada: '+Math.floor(seconds/60)+' min '+String(seconds%60).padStart(2,'0')+' s restantes.':'El tiempo estimado se cumplió; consulta al local.'}return 'Preparación estimada: '+(o?.preparation_minutes??trackingConfig.preparation_minutes)+' minutos desde la confirmación del local.'}
 function renderPreparation(){document.querySelectorAll('[data-prep-order]').forEach(el=>el.textContent=preparationText(trackingOrders.find(o=>o.id===el.dataset.prepOrder)));const info=document.getElementById('catalogPreparation');if(info)info.textContent='Tiempo habitual de preparación: '+trackingConfig.preparation_minutes+' min. El local confirma el tiempo de tu pedido.'}
 // MODIFICADO: usar también las respuestas vacías confirmadas.
@@ -10680,7 +10733,8 @@ paintNotifications=function(){
   [...host.querySelectorAll('[data-v16-notif]')].forEach(btn=>btn.onclick=()=>{const all=[...reminders,...dynamic];const item=all.find(x=>x.id===btn.dataset.v16Notif);item?.action?.();if(dynamic.find(x=>x.id===btn.dataset.v16Notif))markNotificationRead(btn.dataset.v16Notif)});
   [...host.querySelectorAll('[data-v16-read]')].forEach(btn=>btn.onclick=()=>markNotificationRead(btn.dataset.v16Read));
 };
-openNotifications=async function(){v4Modal('notificationsModal','Notificaciones');openModal('notificationsModal');try{await refreshTracking();paintNotifications();renderTrackingButtons()}catch(e){document.getElementById('notificationsModal').querySelector('.modal-body').textContent=e.message}};
+/* v6: abre al instante con lo que hay en memoria (mismo patron que openMyOrders): pinta primero, muestra "Consultando…" solo si no hay instantanea, salta la red si la instantanea tiene <10 s, y si la red falla pinta lo cacheado en vez de dejar el cuerpo vacio. */
+openNotifications=async function(){var m=v4Modal('notificationsModal','Notificaciones');var host=m.querySelector('.modal-body');var owner=customerSession&&customerSession.user?customerSession.user.id:null;var epoch=trackingEpoch;var hasSnapshot=veHasTrackingSnapshot(owner,epoch);if(hasSnapshot)paintNotifications();else host.innerHTML='<p class="ve-orders-status" role="status">Consultando tus notificaciones…</p>';openModal('notificationsModal');if(hasSnapshot&&Date.now()-veTrackingSnapshot.at<10000&&!veTrackingRequest)return;try{await refreshTracking();paintNotifications();renderTrackingButtons()}catch(e){if((customerSession&&customerSession.user&&customerSession.user.id!==owner)||trackingEpoch!==epoch||!m.classList.contains('show'))return;if(veHasTrackingSnapshot(owner,epoch)||trackingEvents.length||trackingOrders.length)paintNotifications();else host.innerHTML='<p class="ve-orders-status" role="status">No se pudo consultar tus notificaciones en este momento. Revisa tu conexión e inténtalo de nuevo.</p>';}};
 
 function socialLabel(k){return ({facebook:'Facebook',instagram:'Instagram',tiktok:'TikTok',x:'X',telegram:'Telegram',whatsapp:'WhatsApp',youtube:'YouTube',website:'Sitio web'})[k]||k}
 function statStars(n){n=Math.max(0,Math.min(5,Math.round(Number(n||0))));return Array.from({length:n},()=>UI.star).join('')+Array.from({length:5-n},()=>`<span class="ve-star-off">${UI.star}</span>`).join('')} 
@@ -17457,7 +17511,7 @@ try{var __veLoc=document.getElementById('vibraLocateBtn');if(__veLoc)__veLoc.rem
 var __veResetTextTries=0;
 function veSetupResetText(){
   try{
-    var row=document.querySelector('#foodDeliveryPlanner .address-picker-row');
+    var row=document.querySelector('#foodDeliveryPlanner>.section-card>.address-picker-row');
     if(!row){if(++__veResetTextTries<20)setTimeout(veSetupResetText,500);return;}
     if(row.querySelector('.ve-reset-text'))return;
     var btn=document.createElement('button');
@@ -17467,6 +17521,7 @@ function veSetupResetText(){
     row.appendChild(btn);
   }catch(e){}
 }
+window.veSetupResetText=veSetupResetText; /* v6: expuesto para reponerlo tras cada renderSavedAddressShortcut(). */
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',veSetupResetText,{once:true});
 else veSetupResetText();
 /* ---------- 2. Menu "Mi cuenta": quita nodos invisibles de la lista ---------- */
@@ -17489,6 +17544,313 @@ if(typeof window.v12OpenMore==='function'){
     return r;
   };
 }
+})();
+</script>
+<script id="ve-uniform-v6">
+/* VE-UNIFORM v6: enlaces de Google/Apple Maps en el campo de destino
+   (replica del Cotizador v4.3: parseMapUrl + resolucion de enlaces
+   cortos con cache local; sin claves nuevas). */
+(function(){
+'use strict';
+/* La cache es propia de Vibra: mismo origen que el Cotizador
+   (krispinbam21.github.io) y localStorage compartido, asi que
+   reutilizar su clave mezclaria las caches. */
+const LS_LINK='vibra.linkCache.v1';
+/* ============ Parser de enlaces de Google Maps / Apple Maps ============ */
+/* Global y testeable: window.parseMapUrl(texto) -> {type:'coords',lat,lng,source}
+   | {type:'address',address,source} | {short:true,source,raw} | {error:'...'}.
+   NO inventa coordenadas: sin lat/lng ni dirección reconocible devuelve error. */
+function parseMapUrl(input){
+  const raw=String(input||'').trim();
+  if(!raw) return {error:'Pega un enlace de Google Maps o Apple Maps, o unas coordenadas.'};
+  let source='generic';
+  if(/google\.com|maps\.app\.goo\.gl|goo\.gl/i.test(raw)) source='google';
+  else if(/apple/i.test(raw)) source='apple';
+  if(/maps\.app\.goo\.gl|goo\.gl\/maps|maps\.apple\/p\//i.test(raw)) return {short:true, source, raw};
+  let m=raw.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);
+  if(m) return {type:'coords', lat:parseFloat(m[1]), lng:parseFloat(m[2]), source};
+  m=raw.match(/@(-?\d+\.\d+),\s*(-?\d+\.\d+)/);
+  if(m) return {type:'coords', lat:parseFloat(m[1]), lng:parseFloat(m[2]), source};
+  try{
+    const u=new URL(/^https?:\/\//i.test(raw)?raw:'https://x/'+raw);
+    const q=u.searchParams;
+    const coord=q.get('coordinate');
+    if(coord){const p=String(coord).replace(/%2C/gi,',').split(','); if(p.length===2&&isFinite(+p[0])&&isFinite(+p[1])) return {type:'coords', lat:+p[0], lng:+p[1], source};}
+    const ll=q.get('ll');
+    if(ll){const p=ll.split(','); if(p.length===2&&isFinite(+p[0])&&isFinite(+p[1])) return {type:'coords', lat:+p[0], lng:+p[1], source};}
+    const center=q.get('center');
+    if(center){const p=center.split(','); if(p.length===2&&isFinite(+p[0])&&isFinite(+p[1])) return {type:'coords', lat:+p[0], lng:+p[1], source};}
+    if(source==='apple'){
+      const nm=q.get('name'), ad=q.get('address');
+      if(nm||ad) return {type:'address', address:[nm,ad].filter(Boolean).join(', '), source};
+    }
+    const qq=q.get('q')||q.get('query')||q.get('destination')||q.get('daddr')||q.get('saddr')||q.get('address');
+    if(qq){
+      const cm=qq.trim().match(/^(-?\d{1,3}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)$/);
+      if(cm) return {type:'coords', lat:+cm[1], lng:+cm[2], source};
+      return {type:'address', address:qq.trim(), source};
+    }
+  }catch(e){/* no es URL válida: seguir con patrones genéricos */}
+  m=raw.match(/^(-?\d{1,3}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)$/);
+  if(m) return {type:'coords', lat:+m[1], lng:+m[2], source};
+  m=raw.match(/(-?\d{1,2}\.\d{4,})\s*,\s*(-?\d{1,3}\.\d{4,})/);
+  if(m) return {type:'coords', lat:+m[1], lng:+m[2], source};
+  return {error:'No se reconocieron coordenadas ni dirección en el enlace. Ejemplos válidos: https://www.google.com/maps/place/.../@19.1024,-104.3411,17z · https://maps.apple.com/place?coordinate=19.1024,-104.3411 · https://maps.apple/p/… · 19.1024, -104.3411'};
+}
+window.parseMapUrl=parseMapUrl;
+/* ============ Resolver enlaces cortos (v3.2) ============ */
+/* Por qué hacía falta: el fetch directo a maps.app.goo.gl siempre falla
+   porque ese dominio no envía cabeceras CORS, así que el navegador
+   bloquea la petición antes de ver la redirección. La cadena es:
+   1) Jina Reader (https://r.jina.ai/<url>, CORS abierto, sin clave),
+      que devuelve la URL final ("Final URL: ...") y el texto de la
+      página; 2) AllOrigins raw; 3) el fetch directo de siempre, por
+   si el navegador lo permite en algún caso. NO inventa coordenadas:
+   sin lat/lng en ninguna respuesta, devuelve error. */
+let linkResolving=false;
+function _coordsFromText(text){
+  const t=String(text||'');
+  const src=/apple/i.test(t)?'apple':'google';
+  let m=t.match(/@(-?\d{1,3}\.\d+),\s*\+?(-?\d{1,3}\.\d+)/);
+  if(m) return {type:'coords', lat:+m[1], lng:+m[2], source:src};
+  m=t.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);
+  if(m) return {type:'coords', lat:+m[1], lng:+m[2], source:src};
+  /* coordinate=19.087439,-104.295746 (Apple) y con %2C en el texto de Jina. */
+  m=t.match(/coordinate=(-?\d{1,3}\.\d{4,})(?:%2C|,)\s*(-?\d{1,3}\.\d{4,})/i);
+  if(m){const lat=+m[1], lng=+m[2];
+    if(isFinite(lat)&&isFinite(lng)&&Math.abs(lat)<=90&&Math.abs(lng)<=180)
+      return {type:'coords', lat, lng, source:src};}
+  /* "19.080817, -104.285551" (también con el "+-" que Google pone en la
+     URL final: "19.080817,+-104.285551"). Con validación de rango. */
+  m=t.match(/(-?\d{1,3}\.\d{4,})\s*,\s*\+?(-?\d{1,3}\.\d{4,})/);
+  if(m){const lat=+m[1], lng=+m[2];
+    if(isFinite(lat)&&isFinite(lng)&&Math.abs(lat)<=90&&Math.abs(lng)<=180)
+      return {type:'coords', lat, lng, source:src};}
+  return null;
+}
+function _finalUrlFromText(text){
+  const m=String(text||'').match(/Final URL:\s*(\S+)/i);
+  return m?m[1].trim():null;
+}
+async function _fetchText(url, ms, extSignal){
+  const ctl=new AbortController();
+  const to=setTimeout(()=>ctl.abort(), ms);
+  const onExt=function(){ctl.abort();};
+  if(extSignal){if(extSignal.aborted)ctl.abort();else extSignal.addEventListener('abort',onExt,{once:true});}
+  try{
+    const r=await fetch(url, {signal:ctl.signal});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    return await r.text();
+  } finally { clearTimeout(to); if(extSignal)extSignal.removeEventListener('abort',onExt); }
+}
+/* Global y testeable: window.resolveShortLink(url) ->
+   {type:'coords',lat,lng,source} | {type:'address',address,source} | {error}. */
+/* ============ Caché de enlaces resueltos (v4.3) ============
+   Un enlace repetido se resuelve sin red: la clave es la URL sin
+   parámetros de seguimiento (utm_*, fbclid, gclid...); se guardan
+   como mucho 50 entradas, las más recientes, con TTL de 30 días. */
+const LINK_CACHE_TTL_MS=30*24*60*60*1000, LINK_CACHE_MAX=50;
+function linkCacheKey(raw){
+  const clean=String(raw||'').trim();
+  try{
+    const u=new URL(/^https?:\/\//i.test(clean)?clean:'https://x/'+clean);
+    ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','fbclid','gclid','gclsrc','si','igshid','mc_cid','mc_eid'].forEach(function(k){u.searchParams.delete(k);});
+    return u.toString();
+  }catch(e){return clean;}
+}
+function linkCacheRead(){
+  try{const o=JSON.parse(localStorage.getItem(LS_LINK)||'{}'); return (o&&typeof o==='object')?o:{};}catch(e){return {};}
+}
+function linkCacheGet(raw){
+  const o=linkCacheRead(); const e=o[linkCacheKey(raw)];
+  if(!e||typeof e.lat!=='number'||typeof e.lng!=='number')return null;
+  if(!e.ts||Date.now()-e.ts>LINK_CACHE_TTL_MS)return null;
+  return {type:'coords', lat:e.lat, lng:e.lng, source:e.source||'google'};
+}
+function linkCachePut(raw,res){
+  if(!res||res.type!=='coords'||typeof res.lat!=='number'||typeof res.lng!=='number')return;
+  try{
+    const o=linkCacheRead();
+    o[linkCacheKey(raw)]={lat:res.lat,lng:res.lng,source:res.source||'google',ts:Date.now()};
+    const keys=Object.keys(o).sort(function(a,b){return (o[a].ts||0)-(o[b].ts||0);});
+    while(keys.length>LINK_CACHE_MAX)delete o[keys.shift()];
+    localStorage.setItem(LS_LINK,JSON.stringify(o));
+  }catch(e){}
+}
+/* Intentos de resolución en paralelo (v4.3): cada uno resuelve con el
+   primer resultado válido o rechaza; el timeout propio es 8 s. Los
+   parsers son los mismos de siempre (parseMapUrl, _coordsFromText,
+   _finalUrlFromText); solo cambia la espera, no el resultado. */
+async function _tryJina(clean,normFinal,signal){
+  const txt=await _fetchText('https://r.jina.ai/'+clean, 8000, signal);
+  const fu=_finalUrlFromText(txt);
+  if(fu){const r=parseMapUrl(normFinal(fu)); if(!r.error&&!r.short)return r;}
+  const c=_coordsFromText(txt);
+  if(c)return c;
+  throw new Error('Jina sin coordenadas');
+}
+async function _tryAllOrigins(clean,normFinal,signal){
+  const html=await _fetchText('https://api.allorigins.win/raw?url='+encodeURIComponent(clean), 8000, signal);
+  const m=html.match(/<link[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)
+    ||html.match(/<meta[^>]*property=["']og:url["'][^>]*content=["']([^"']+)["']/i)
+    ||html.match(/<meta[^>]*content=["']([^"']+)["'][^>]*property=["']og:url["']/i);
+  if(m&&m[1]){const r=parseMapUrl(normFinal(m[1])); if(!r.error&&!r.short)return r;}
+  const c=_coordsFromText(html);
+  if(c)return c;
+  throw new Error('AllOrigins sin coordenadas');
+}
+async function _tryDirect(clean,normFinal,signal){
+  const ctl=new AbortController();
+  const to=setTimeout(()=>ctl.abort(), 8000);
+  const onExt=function(){ctl.abort();};
+  if(signal){if(signal.aborted)ctl.abort();else signal.addEventListener('abort',onExt,{once:true});}
+  try{
+    const r=await fetch(clean, {redirect:'follow', signal:ctl.signal});
+    const finalUrl=r.url||clean;
+    if(finalUrl&&finalUrl!==clean){
+      const p=parseMapUrl(normFinal(finalUrl));
+      if(!p.error&&!p.short)return p;
+    }
+    throw new Error('directo sin redirección útil');
+  } finally { clearTimeout(to); if(signal)signal.removeEventListener('abort',onExt); }
+}
+async function resolveShortLink(raw){
+  const clean=String(raw||'').trim();
+  /* v4.3: primero la caché local; un enlace repetido no toca la red. */
+  const cached=linkCacheGet(clean);
+  if(cached)return cached;
+  const normFinal=u=>String(u||'').replace(/,\+-/g, ',-').replace(/,\+/g, ','); /* ",+-104" -> ",-104": el primer reemplazo CONSERVA el signo menos; ",+104" -> ",104". */
+  const ctl=new AbortController(); /* cancela los intentos que sigan en curso cuando uno acierta */
+  try{
+    /* v4.3: los tres intentos EN PARALELO; gana el primero con resultado
+       válido (antes iban en cadena: 12 s + 10 s + sin límite). */
+    const res=await Promise.any([
+      _tryJina(clean,normFinal,ctl.signal),
+      _tryAllOrigins(clean,normFinal,ctl.signal),
+      _tryDirect(clean,normFinal,ctl.signal)
+    ]);
+    ctl.abort();
+    linkCachePut(clean,res);
+    return res;
+  }catch(e){
+    const apple=/apple/i.test(clean);
+    return {error: apple
+      ? 'No se pudo resolver el enlace corto. Ábrelo en Apple Maps y copia la dirección larga, o pega las coordenadas (ej. 19.087439, -104.295746).'
+      : 'No se pudo resolver el enlace corto. Ábrelo en Google Maps y copia la dirección larga, o pega las coordenadas (ej. 19.080817, -104.285551).'};
+  }
+}
+window.resolveShortLink=resolveShortLink;
+/* ---------- 6d. Reverse-geocode minimo con Photon (sin clave) ---------- */
+/* Etiqueta las coordenadas con el nombre de la calle (calle + numero +
+   municipio); si no hay nombre, null y el llamador usa el respaldo
+   'Punto de entrega' (nunca el enlace crudo). */
+async function veReverseGeocode(lat,lng){
+  try{
+    var signal;
+    try{signal=window.veAddrSignal?window.veAddrSignal(6000):AbortSignal.timeout(6000);}catch(e){signal=AbortSignal.timeout(6000);}
+    var r=await fetch('https://photon.komoot.io/reverse?lat='+encodeURIComponent(lat)+'&lon='+encodeURIComponent(lng),{signal:signal});
+    if(!r.ok)return null;
+    var j=await r.json();
+    var f=j&&j.features&&j.features[0];
+    if(!f||!f.properties)return null;
+    var p=f.properties,bits=[];
+    if(p.street)bits.push(p.street+(p.housenumber?' '+p.housenumber:''));
+    else if(p.name)bits.push(p.name);
+    if(p.city)bits.push(p.city);
+    else if(p.county)bits.push(p.county);
+    var label=bits.join(', ');
+    if(!label&&p.name)label=p.name;
+    return label||null;
+  }catch(e){return null;}
+}
+window.veReverseGeocode=veReverseGeocode;
+/* ---------- 6e. Error al resolver: mensaje + boton para abrir el enlace crudo ---------- */
+function veShowMapLinkError(host,raw,msg,source){
+  var apple=source==='apple';
+  try{
+    if(host){
+      host.innerHTML='';
+      var p=document.createElement('p');
+      p.className='small';p.textContent=msg;
+      var b=document.createElement('button');
+      b.type='button';b.className='btn secondary';
+      b.textContent='Abrir el enlace en '+(apple?'Apple Maps':'Google Maps');
+      b.onclick=function(){window.open(raw,'_blank');};
+      host.append(p,b);
+    }
+  }catch(e){}
+  try{if(typeof toast==='function')toast(msg,'error');}catch(e){}
+}
+/* ---------- 6c. Aplica un resultado {coords|address} al destino ---------- */
+/* choose es el `choose` de attachAddressLookup (en el destino:
+   p=>setCustomerDestination(p,'public'), que ya corre quoteFoodRoute()).
+   Siempre se suministra una direccion: nombre del reverse-geocode, nombre
+   del enlace, o el respaldo 'Punto de entrega' (nunca el enlace crudo). */
+async function veApplyMapLinkResult(res,choose,host,input,isCurrent,source){
+  var provider=source==='apple'?'Apple Maps':'Google Maps';
+  var label=null;
+  if(res.type==='coords'){
+    try{label=await veReverseGeocode(res.lat,res.lng);}catch(e){label=null;}
+    if(isCurrent&&!isCurrent())return true;
+    label=label||'Punto de entrega';
+    try{await choose({lat:res.lat,lng:res.lng,address:label});}
+    catch(e){if(host)host.textContent=(e&&e.message)||'No se pudo aplicar el enlace.';try{if(typeof toast==='function')toast((e&&e.message)||'No se pudo aplicar el enlace.','error');}catch(err){}return true;}
+    if(host)host.replaceChildren();
+    try{if(typeof toast==='function')toast('Destino: '+label+' (desde enlace de '+provider+').','ok');}catch(e){}
+    return true;
+  }
+  if(res.type==='address'){
+    if(host)host.textContent='Buscando la dirección del enlace…';
+    var list=null;
+    try{list=await addressCandidates(res.address);}
+    catch(e){if(isCurrent&&!isCurrent())return true;if(host)host.textContent=(e&&e.message)||'No se pudo buscar la dirección del enlace.';try{if(typeof toast==='function')toast((e&&e.message)||'No se pudo buscar la dirección del enlace.','error');}catch(err){}return true;}
+    if(isCurrent&&!isCurrent())return true;
+    if(!list||!list.length){if(host)host.textContent='No se encontró la dirección del enlace: '+res.address;try{if(typeof toast==='function')toast('No se encontró la dirección del enlace: '+res.address,'error');}catch(e){}return true;}
+    try{await choose(list[0]);}
+    catch(e){if(host)host.textContent=(e&&e.message)||'No se pudo aplicar el enlace.';try{if(typeof toast==='function')toast((e&&e.message)||'No se pudo aplicar el enlace.','error');}catch(err){}return true;}
+    if(host)host.replaceChildren();
+    try{if(typeof toast==='function')toast('Destino: '+list[0].address+' (desde enlace de '+provider+').','ok');}catch(e){}
+    return true;
+  }
+  return false;
+}
+/* ---------- 6b. Punto de entrada desde attachAddressLookup/search() ---------- */
+/* Devuelve true si el texto era un enlace/coordenadas y se hizo cargo
+   (la busqueda normal no sigue); false si no era un enlace (la busqueda
+   normal sigue). isCurrent() protege contra resultados obsoletos si el
+   usuario siguio escribiendo. */
+window.veHandleMapLink=async function(value,choose,host,input,isCurrent){
+  var parsed=null;
+  try{parsed=parseMapUrl(value);}catch(e){return false;}
+  if(!parsed||parsed.error)return false;
+  if(parsed.short){
+    if(host)host.textContent='Resolviendo tu enlace de Google/Apple Maps…';
+    if(input)input.disabled=true;
+    try{
+      var res=await resolveShortLink(value);
+      if(isCurrent&&!isCurrent())return true;
+      if(res.error){veShowMapLinkError(host,value,res.error,parsed.source);return true;}
+      return await veApplyMapLinkResult(res,choose,host,input,isCurrent,parsed.source);
+    }catch(e){
+      if(isCurrent&&!isCurrent())return true;
+      veShowMapLinkError(host,value,(e&&e.message)||'No se pudo resolver el enlace.',parsed.source);
+      return true;
+    }finally{if(input)input.disabled=false;}
+  }
+  if(parsed.type==='coords'||parsed.type==='address'){
+    if(host)host.textContent=parsed.type==='coords'?'Resolviendo tu enlace de Google/Apple Maps…':'Buscando la dirección del enlace…';
+    if(input)input.disabled=true;
+    try{
+      return await veApplyMapLinkResult(parsed,choose,host,input,isCurrent,parsed.source);
+    }catch(e){
+      if(isCurrent&&!isCurrent())return true;
+      if(host)host.textContent=(e&&e.message)||'No se pudo aplicar el enlace.';
+      try{if(typeof toast==='function')toast((e&&e.message)||'No se pudo aplicar el enlace.','error');}catch(err){}
+      return true;
+    }finally{if(input)input.disabled=false;}
+  }
+  return false;
+};
 })();
 </script>
 </html>
