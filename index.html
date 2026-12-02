@@ -5910,6 +5910,46 @@ html body #adminModal .ve-trip-quote-preview{margin-top:12px!important}
 /* --- 7. Indicio de busqueda por enlace en la parte principal. --- */
 html body #foodDeliveryPlanner .ve-map-link-hint{margin:6px 2px 0!important}
 </style>
+<style id="ve-uniform-v9">
+/* VE-UNIFORM v9: texto doble bajo el destino + cuadro publico sin
+   cotizacion ni precio (solo vias de llegada). */
+
+/* --- 1. Indicio con colocacion propia en el grid (fila 5, libre).
+   Causa raiz: el indicio v8 es un p.small hijo directo de la tarjeta,
+   asi que casaba con la regla v1 `p.small{grid-column:1;grid-row:4}` y
+   caia en la MISMA celda que la nota del marcador: dos items en una
+   celda se apilan uno sobre otro (el doble texto de las capturas).
+   La nota sigue en la fila 4; el indicio pasa a la fila 5 (libre: el
+   .ve-route-btn que la ocupaba se retiro en v3) y el aside a la fila 6
+   a ancho completo (sin colocacion explicita caeria en la columna 1).
+   Ojo de especificidad: la regla v1 del indicio es
+   `...>.section-card:first-child>p.small` (1,3,3) con !important, asi
+   que el selector v9 lleva tambien `p.small` (1,4,3) para ganarle; con
+   solo `.ve-map-link-hint` (1,3,2) la v1 seguiria imponiendo la fila 4. --- */
+html body #foodDeliveryPlanner>.section-card:first-child>p.small.ve-map-link-hint{grid-column:1!important;grid-row:5!important}
+html body #foodDeliveryPlanner .section-card .ve-route-info{grid-column:1/-1!important;grid-row:6!important}
+
+/* --- 2. #foodQuote oculta SOLO en el cuadro publico.
+   El elemento SIGUE existiendo: es el ancla de insercion de
+   veShowRoutePanel (inserta tras el) y lo leen veSyncRouteInfo (v7) y
+   veResetMap. El checkout no lee el DOM: lee variables (v5Quote /
+   lastQuote / checkout.distance / checkout.shipping), asi que ocultar
+   su render no rompe el pago. #distanceInfo (carrito/checkout) NO se
+   toca: el precio SI debe verse al pagar. --- */
+html body #foodDeliveryPlanner .ve-route-info #foodQuote{display:none!important}
+
+/* --- 1. Movil (<=740px): la tarjeta es flex en columna. La nota y el
+   indicio ya compartian order:4 (regla `>p`) y se apilan en orden DOM
+   sin solaparse, pero el aside no tenia order (0 por defecto) y se
+   colaba tras el encabezado, antes de la fila de entrega. Con order
+   5 (indicio) y 6 (aside) las filas se apilan 1->6 en orden, igual que
+   en escritorio: encabezado 0, guardados 1, fila 2, mapa 3, nota 4,
+   indicio 5, cuadro 6. --- */
+@media(max-width:740px){
+  html body #foodDeliveryPlanner>.section-card:first-child>p.small.ve-map-link-hint{order:5!important}
+  html body #foodDeliveryPlanner .section-card .ve-route-info{order:6!important}
+}
+</style>
 </head>
 <body>
 <div class="topbar"><div class="container header">
@@ -17915,26 +17955,23 @@ window.veHandleMapLink=async function(value,choose,host,input,isCurrent){
    y oculto hasta que haya un resultado (cotizacion o panel de ruta). */
 (function(){
 'use strict';
-/* Textos de #foodQuote SIN resultado: placeholder inicial / de reseteo,
-   calculando, y "confirma el nuevo destino". Cualquier otro texto
-   (cotizacion con lineas, distancia de referencia o error) es un
-   resultado y muestra el cuadro. */
-var __veQuoteEmpty=[
-  'Utiliza tu ubicación para localizar el establecimiento.',
-  'Confirma el nuevo destino para calcular el recorrido.',
-  'Calculando recorrido…',
-  'Calculando precios y recorrido…'
-];
+/* v9: visibilidad SOLO por el panel de rutas (#veRoutePanel).
+   #foodQuote queda oculta por CSS en el cuadro publico y su contenido
+   (cotizacion y precio) nunca debe mostrar el cuadro: sin panel, el
+   cuadro estaria vacio. Por eso ya no se lee #foodQuote aqui
+   (__veQuoteEmpty se retira). Se sustituye la definicion v7 EN SU
+   SITIO (no basta redefinir window.veSyncRouteInfo): el
+   MutationObserver de veSetupRouteInfo cierra sobre esta funcion, asi
+   que solo cambiando su cuerpo el observador usa la logica nueva.
+   veResetMap() ya elimina #veRoutePanel y resetea #foodQuote, asi que
+   el cuadro se oculta al restablecer. */
 var __veRouteInfoTries=0;
 function veSyncRouteInfo(){
   try{
     var aside=document.querySelector('#foodDeliveryPlanner .ve-route-info');
     if(!aside)return;
-    var q=document.getElementById('foodQuote');
-    var txt=q?q.textContent.replace(/\s+/g,' ').trim():'';
-    var hasQuote=!!(q&&(q.children.length>0||(txt&&__veQuoteEmpty.indexOf(txt)<0)));
     var hasPanel=!!document.getElementById('veRoutePanel');
-    aside.hidden=!(hasQuote||hasPanel);
+    aside.hidden=!hasPanel;
   }catch(e){}
 }
 window.veSyncRouteInfo=veSyncRouteInfo;
@@ -18432,5 +18469,117 @@ if(typeof mountTripWorkspace==='function'){
   var __veMountTripOrig=mountTripWorkspace;
   mountTripWorkspace=function(host){__veMountTripOrig(host);veSetupTripSemov(host);veSetupTripQuoteSave(host);veSetupTripOriginHint(host);};
 }
+</script>
+<script id="ve-uniform-v9">
+/* VE-UNIFORM v9: cuadro publico "Informacion de la ruta" sin cotizacion
+   ni precio: solo las vias de llegada (hasta 3) desde el local hasta
+   el destino. El calculo de la cotizacion (quoteFoodRoute) y sus
+   variables NO se tocan: el checkout sigue leyendo v5Quote/lastQuote/
+   checkout.distance/checkout.shipping y #distanceInfo sigue mostrando
+   el envio al pagar. "Como llegar" (v17RouteToBusiness, usuario->local)
+   tampoco se toca: ya llama a veShowRoutePanel con su titulo propio. */
+(function(){
+'use strict';
+/* ---------- 2. Vias de llegada local -> destino (flujo de entrega) ---------- */
+var __vePublicRouteSerial=0;
+/* Quita la linea teal de la cotizacion (publicFoodRoute) cuando ya hay
+   rutas vino dibujadas: es la misma carretera dos veces. Si la
+   cotizacion termina DESPUES de dibujar las rutas, el envoltorio de
+   setCustomerDestination vuelve a llamarla al resolverse la promesa. */
+function veDropTealRoute(){
+  try{
+    var layers=window.__veRouteLayers||[];
+    if(!layers.length)return;
+    var teal=null;try{teal=publicFoodRoute;}catch(e){teal=null;}
+    if(!teal)return;
+    var map=null;try{map=publicFoodMap;}catch(e){map=null;}
+    if(map){try{map.removeLayer(teal);}catch(e){}}
+    try{publicFoodRoute=null;}catch(e){}
+  }catch(e){}
+}
+/* Error amable SIN texto de cotizacion/precio, con Reintentar que
+   re-ejecuta el flujo completo (cotizacion + rutas) para el destino
+   actual. Id propio (#vePublicRouteRetry): el de v3 (#veRouteRetry)
+   reintenta "Como llegar", no este flujo. */
+function veShowPublicRouteError(){
+  try{
+    var quote=document.getElementById('foodQuote');
+    if(!quote||!quote.parentNode)return;
+    var panel=document.getElementById('veRoutePanel');
+    if(!panel){
+      panel=document.createElement('div');panel.id='veRoutePanel';
+      quote.parentNode.insertBefore(panel,quote.nextSibling);
+    }
+    panel.innerHTML='<h4>Vías de llegada</h4><p class="small muted">No se encontró una ruta disponible. Revisa tu conexión e inténtalo de nuevo.</p><button type="button" class="btn secondary" id="vePublicRouteRetry">Reintentar</button>';
+    var b=document.getElementById('vePublicRouteRetry');
+    if(b)b.onclick=function(){
+      try{
+        var lat=null,lng=null,addr='';
+        try{lat=checkout.lat;lng=checkout.lng;addr=checkout.address||'';}catch(e){}
+        if(lat==null||lng==null)return;
+        if(typeof window.quoteFoodRoute==='function'){
+          try{var q=window.quoteFoodRoute();if(q&&q.then)q.catch(function(){});}catch(e){}
+        }
+        vePublicRoutes({lat:lat,lng:lng,address:addr});
+      }catch(e){}
+    };
+    if(typeof window.veSyncRouteInfo==='function'){try{window.veSyncRouteInfo();}catch(e){}}
+  }catch(e){}
+}
+async function vePublicRoutes(p){
+  var serial=++__vePublicRouteSerial;
+  try{
+    var o=null;try{o=state&&state.config&&state.config.origin;}catch(e){}
+    if(!o||o.lat==null||o.lng==null||!p||p.lat==null||p.lng==null)return;
+    var map=null;try{map=publicFoodMap;}catch(e){map=null;}
+    if(!map||typeof window.veGetRoutes!=='function'
+      ||typeof window.veDrawBusinessRoutes!=='function'
+      ||typeof window.veShowRoutePanel!=='function')return;
+    /* Quita el panel anterior (de otro destino o de "Como llegar"):
+       hasta que lleguen las rutas nuevas no hay resultado que mostrar. */
+    try{var old=document.getElementById('veRoutePanel');if(old)old.remove();}catch(e){}
+    if(typeof window.veSyncRouteInfo==='function'){try{window.veSyncRouteInfo();}catch(e){}}
+    var routes=await window.veGetRoutes({lat:o.lat,lng:o.lng},{lat:p.lat,lng:p.lng});
+    if(serial!==__vePublicRouteSerial)return;
+    if(!routes||!routes.length)throw new Error('No se encontró una ruta disponible.');
+    veDropTealRoute();
+    var first=window.veDrawBusinessRoutes(map,routes);
+    try{if(first&&map)map.fitBounds(first.getBounds(),{padding:[35,35]});}catch(e){}
+    var km=(routes[0].distance/1000).toFixed(1),mins=Math.max(1,Math.round(routes[0].duration/60));
+    window.veShowRoutePanel({lat:o.lat,lng:o.lng},{lat:p.lat,lng:p.lng},routes,km,mins);
+    if(serial!==__vePublicRouteSerial)return;
+    /* El panel es local->destino, no usuario->local: su titulo fijo
+       ("Tu ruta al local") no vale en este flujo. */
+    try{var panel=document.getElementById('veRoutePanel');var h=panel&&panel.querySelector('h4');if(h)h.textContent='Vías de llegada';}catch(e){}
+    if(typeof window.veSyncRouteInfo==='function'){try{window.veSyncRouteInfo();}catch(e){}}
+  }catch(e){
+    if(serial!==__vePublicRouteSerial)return;
+    veShowPublicRouteError();
+  }
+}
+/* ---------- 2a. Envolver setCustomerDestination SOLO para 'public' ----------
+   Todos los disparadores de destino (busqueda, enlace, clic en el mapa,
+   "Mi ubicacion", domicilios guardados, arrastre del pin) llegan aqui
+   via chooseFoodDestination -> setCustomerDestination(p,'public') o
+   directo con target 'public'. Las rutas se calculan EN PARALELO a la
+   cotizacion (sin esperar a que el servidor responda). El GPS del
+   carrito (target 'cart') nunca dispara el panel publico: solo se
+   delega en la funcion original. */
+if(typeof setCustomerDestination==='function'){
+  var __veSetCustomerOrig=setCustomerDestination;
+  setCustomerDestination=function(p,target){
+    var routesStarted=false;
+    if(target==='public'){
+      try{vePublicRoutes(p);routesStarted=true;}catch(e){}
+    }
+    var r=__veSetCustomerOrig.apply(this,arguments);
+    if(routesStarted&&r&&typeof r.then==='function'){
+      return r.then(function(v){veDropTealRoute();return v;},
+        function(e){veDropTealRoute();throw e;});
+    }
+    return r;
+  };
+}
+})();
 </script>
 </html>
